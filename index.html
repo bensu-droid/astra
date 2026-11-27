@@ -1943,14 +1943,11 @@ function renderHome(){
   const tj=dJd(n.getFullYear(),n.getMonth(),n.getDate()),st=startsOn(hn,tj).slice().sort((a,b)=>(b.i>5)-(a.i>5)||Math.abs(wt(b))-Math.abs(wt(a)));sel.homeSt=st;
   box.innerHTML=kick("03","Bugün başlayanlar")+(st.length?st.map((x,i)=>trRow(hn,x,tj,i)).join(""):`<p class="meta">Bugün doğum haritanda yeni bir transit başlamıyor.</p>`);
 }
-function paintSum(){const{s,c}=sumData();$("sum").innerHTML=kick("02","Günün teması")+`<p class="quote">${esc(s.tema)}</p><p class="body dropcap">${esc(s.icgoru)}</p><div class="cols"><div><h4>Yap</h4><ul>${liOf(s.yap)}</ul></div><div><h4>Yapma</h4><ul>${liOf(s.yapma)}</ul></div></div>${c?"":`<a href="#" class="lnk" data-a="gen">Claude ile bana özel yaz</a>`}`;}
+function paintSum(){const{s}=sumData();$("sum").innerHTML=kick("02","Günün teması")+`<p class="quote">${esc(s.tema)}</p><p class="body dropcap">${esc(s.icgoru)}</p><div class="cols"><div><h4>Yap</h4><ul>${liOf(s.yap)}</ul></div><div><h4>Yapma</h4><ul>${liOf(s.yapma)}</ul></div></div>`;}
 function topTransit(){const n=nat(P[0]);if(!n)return null;const td=new Date(),jd=dJd(td.getFullYear(),td.getMonth(),td.getDate());return evAt(n,jd).sort((a,b)=>Math.abs(wt(b))-Math.abs(wt(a)))[0]||null;}
-function sumData(){const n=new Date(),mi=moonInfo(jdOf(n.getTime())),key=`astra-sum-${n.toDateString()}-${P[0]?P[0].id:0}`,c=ld(key,null);
-  const t=topTransit(),s=c||Object.assign({},SUM[mi.ms%4]);if(!c&&t)s.icgoru+=` Bugünün en belirgin etkisi: ${TN[t.i]} ${AS_SYM[t.k]} doğum ${TN[t.j]}.`;return{s,key,mi,t,c:!!c};}
-async function genSum(){const{key,mi,t}=sumData();
-  try{const sm=window.claude&&await claude.use("sample");if(!sm)throw 0;
-    const r=await sm.json(`Co-Star tarzı günlük astroloji özeti yaz. Bugün Ay ${SG[mi.ms]} burcunda, evre: ${mi.ph}. ${t?`Kişinin doğum haritasına göre en belirgin transit: ${TN[t.i]} ${AS_SYM[t.k]} doğum ${TN[t.j]}.`:""} Türkçe, çarpıcı ve dolaysız ol; yumuşatma ama saygılı kal. Kesin kader, tıbbi veya finansal garanti verme. Yalnızca şu JSON'u döndür: {"tema":"tek vurucu cümle","icgoru":"3-4 cümlelik keskin paragraf","yap":["3 kısa madde"],"yapma":["3 kısa madde"]}`);
-    if(r&&r.tema&&r.icgoru&&Array.isArray(r.yap)&&Array.isArray(r.yapma)){sv(key,r);paintSum();}}catch(e){}}
+/* günün teması: hazır metin (SUM, Ay burcunun elementine göre) + varsa günün en belirgin transiti. Claude ile üretme 27 Kas 2026'da kaldırıldı. */
+function sumData(){const mi=moonInfo(jdOf(Date.now())),t=topTransit(),s=Object.assign({},SUM[mi.ms%4]);
+  if(t)s.icgoru+=` Bugünün en belirgin etkisi: ${TN[t.i]} ${AS_SYM[t.k]} doğum ${TN[t.j]}.`;return{s,mi,t};}
 /* ═══ Ay takvimi ═══ */
 function renderAy(){
   const n=new Date(),s=sel.ay||(sel.ay={y:n.getFullYear(),m:n.getMonth(),d:n.getDate()}),mi=moonInfo(jdOf(n.getTime())),vn=vocNow();
@@ -1993,8 +1990,8 @@ const txGet=x=>LIB.tx&&LIB.tx[`${TXK[x.i]}|${TXK[x.j]}|${txCat(x.k)}`]||null;
 const TXH=`<p class="sh3" style="margin-top:4px">Günlük hayatta</p>`;
 function txList(x){const t=txGet(x);if(t)return `<p class="body">${esc(t[0])}</p>${TXH}<ul class="txl">${liOf(t[1])}</ul>`;
   return `${TXH}<ul class="txl">${liOf([SRCT[x.i]].concat(EFF[kind(x.k)].map(z=>rep(z,x.i,x.j))))}</ul>`;}
-/* eski Claude transit yorumları (astra-tx1-*) artık kullanılmıyor: bir kez temizle */
-try{Object.keys(localStorage).filter(k=>k.indexOf("astra-tx1-")===0).forEach(k=>localStorage.removeItem(k));}catch(e){}
+/* eski Claude kayıtları artık kullanılmıyor: transit yorumları (astra-tx1-*) ve günlük özetler (astra-sum-*) açılışta temizlenir */
+try{Object.keys(localStorage).filter(k=>k.indexOf("astra-tx1-")===0||k.indexOf("astra-sum-")===0).forEach(k=>localStorage.removeItem(k));}catch(e){}
 /* ═══ transit satırı (liste) ve pencere bölümü ═══ */
 const trTitle=x=>x.i===x.j&&x.k===0?`${TN[x.i]} dönüşü`:`${TN[x.i]} ${AS_SYM[x.k]} ${TN[x.j]}`;
 const trDur=wn=>wn.hrs!=null?"yaklaşık "+Math.round(wn.hrs)+" saat":durTxt(wn.days);
@@ -2214,7 +2211,7 @@ async function askPlaces(){const q=$("pc").value.trim().replace(/["<>&]/g,""),b=
   catch(e){b.innerHTML='<div class="mu">Arama şu an kullanılamıyor. Listeden yakın bir şehir seç.</div>';}}
 /* olaylar */
 const ACTS={
-  mode:v=>{sv("astra-mode",v);applyTheme();renderProfil();},go:v=>go(v),skip:()=>{skip=true;sv("astra-skip2",true);go("home");},psheet:(v,t)=>openSheet(v,t),gen:()=>genSum(),
+  mode:v=>{sv("astra-mode",v);applyTheme();renderProfil();},go:v=>go(v),skip:()=>{skip=true;sv("astra-skip2",true);go("home");},psheet:(v,t)=>openSheet(v,t),
   shx:v=>shClose(v),
   aynav:v=>{const s=sel.ay;s.m+=+v;if(s.m<0){s.m=11;s.y--;}if(s.m>11){s.m=0;s.y++;}s.d=null;renderAy();},ayd:v=>{sel.ay.d=+v;renderAy();},
   rt:v=>{sel.rt=sel.rt===+v?null:+v;renderRetro();const b=document.querySelector(`#v-retro [data-a="rt"][data-v="${+v}"]`);if(b)b.focus({preventScroll:true});},
