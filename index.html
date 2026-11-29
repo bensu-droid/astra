@@ -91,6 +91,18 @@ p{margin:0 0 8px}
 .dots{display:flex;justify-content:center;gap:6px;margin-top:-4px}
 .dots span{width:6px;height:6px;border-radius:3px;background:var(--rule);transition:width var(--m-snappy),background-color var(--m-snappy)}
 .dots span.on{width:18px;background:var(--accent)}
+/* ana sayfa retro uyarısı */
+.rtw{padding:4px 16px}
+.rtr{display:grid;grid-template-columns:24px 1fr 14px;align-items:center;gap:12px;width:100%;min-height:56px;padding:8px 0;border:0;border-top:1px solid var(--rule);background:none;color:var(--ink);text-align:left;cursor:pointer}
+.rtr:first-child{border-top:0}
+.rtr .ic{color:var(--accent);display:flex}
+.rtr b{display:block;font:800 15px/1.3 var(--sans)}
+.rtr small{display:block;font:600 12.5px var(--sans);color:var(--mute);margin-top:2px}
+/* Astralingo günlük seri */
+.streak{display:inline-flex;align-items:center;gap:8px;margin:14px 0 0;padding:8px 14px;border-radius:999px;background:var(--card);box-shadow:var(--shadow);font:600 13.5px/1.3 var(--sans);color:var(--ink2)}
+.streak b{font-weight:800;color:var(--ink)}
+.streak .ico{color:var(--mute);flex:none}
+.streak.on{background:var(--accent-soft);box-shadow:none;color:var(--deep)}.streak.on b{color:var(--deep)}.streak.on .ico{color:var(--accent)}
 /* keşfet */
 .kesf{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .kesf button{display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-height:104px;padding:16px;border:0;border-radius:20px;text-align:left;font:800 15px/1.25 var(--sans);color:var(--ink);cursor:pointer}
@@ -2170,11 +2182,12 @@ function renderHome(){
   $("v-home").innerHTML=`<div class="dateline"><span>${cap(n.toLocaleDateString("tr-TR",{weekday:"long",day:"numeric",month:"long",year:"numeric"}))}</span><span>Yılın ${doy}. günü</span></div>
   <section class="card moon">${moonArt(mi.e,112,mi.ph)}<div><p class="lab dp">Bugün gökyüzü</p><h1>Ay ${SGLOC[mi.ms]}</h1><p class="meta">${mi.ph} · Ayın ${mi.day}. günü</p></div></section>
   ${vn?`<p class="note">Ay boşlukta · ${ft(vn.s)} – ${ft(vn.e)}</p>`:""}
+  <div id="rtw"></div>
   <section class="card hsec" id="sum"></section>
   <section class="hsec" id="stt"></section>
   <section class="hsec"><p class="lab">Keşfet</p><div class="kesf">${KESF.map(([v,t,ic],i)=>`<button class="k${i+1}" data-a="go" data-v="${v}"><svg viewBox="0 0 28 28" aria-hidden="true">${ic}</svg>${t}</button>`).join("")}</div></section>
   <section class="hsec"><a class="blog" href="${BLOG.url}" target="_blank" rel="noopener"><small>bensu.blog · Yeni yazı</small><h3>${BLOG.title}</h3><span>Oku →</span></a></section>`;
-  paintSum();
+  paintSum();setTimeout(paintRetro,0); /* retro uyarısı çizimden hemen sonra: açılış süresine eklenmez */
   const hn=nat(P[0]),box=$("stt");
   if(!hn){sel.homeSt=[];box.innerHTML=`<p class="lab">Bugünün transitleri</p><div class="card"><p class="meta" style="margin:0">Doğum bilgisi eklersen, bugün başlayan transitlerin burada görünür.</p><button class="ghost" data-a="psheet" data-v="new" style="margin-top:12px">Doğum bilgisi ekle</button></div>`;return;}
   const tj=dJd(n.getFullYear(),n.getMonth(),n.getDate()),st=startsOn(hn,tj).slice().sort((a,b)=>(b.i>5)-(a.i>5)||Math.abs(wt(b))-Math.abs(wt(a)));sel.homeSt=st;
@@ -2191,6 +2204,27 @@ const KESF=[["ay","Ay takvimi",'<path d="M17.5 4.5a9.5 9.5 0 1 0 6 12.5a7.5 7.5 
 function trCardH(n,x,jd,i){const wn=winOf(n,x,jd),dt=trDur(wn),g=isGood(x),t=txGet(x),its=(t?t[1]:[SRCT[x.i]].concat(EFF[kind(x.k)].map(z=>rep(z,x.i,x.j)))).slice(0,3);
   return`<article class="tcard${i?"":" first"}"><div class="tch"><span class="tg ${g?"g":"r"}">${g?"Uyumlu açı":"Zorlayıcı açı"}</span><span class="td">${fdt(wn.lo)} – ${fdt(wn.hi)} · ${dt}</span></div>
   <p class="tcs">Bugün <b>${TN[x.i]}</b>, doğum haritandaki <b>${TN[x.j]}</b> ile ${aspTx(x.k)} Bu açının etkisi ${dt} sürecek.</p><ul class="txl">${liOf(its)}</ul><button class="more" data-a="tro" data-v="${i}">Tüm yorumu oku</button></article>`;}
+/* ═══ ana sayfa retro uyarısı (29 Kas 2026) ═══
+   retros() 600 gün taradığı için ana sayfada kullanılmaz; her gezegen için bugünün çevresinde kısa tarama yapılır.
+   Örnekleme retros() ile aynı (tam JD'ler; j günü geri = boylam(j+1) < boylam(j)) → tarihler retro takvimiyle birebir.
+   Gösterilen: Merkür/Venüs/Mars 7 gün içinde başlıyorsa ya da şu an retrodaysa; dış gezegenler yalnızca 7 gün içinde başlıyor ya da bitiyorsa. */
+const rtc={};
+function retroSoon(){const j0=Math.floor(jdOf(Date.now()));if(rtc[j0])return rtc[j0];
+  const rx=(i,j)=>((pl1(i,j+1)-pl1(i,j)+540)%360)-180<0,t0=new Date();t0.setHours(0,0,0,0);
+  const din=j=>{const d=dOf(j);d.setHours(0,0,0,0);return Math.round((d-t0)/864e5);},out=[];
+  RB.forEach(([i,name])=>{let s=null,e=null,k=0;
+    if(rx(i,j0)){s=j0;while(rx(i,s-1)&&k++<400)s--;e=j0;while(rx(i,e+1)&&k++<800)e++;}
+    else for(let d=1;d<=8&&s===null;d++)if(rx(i,j0+d)){s=j0+d;e=s;while(rx(i,e+1)&&k++<400)e++;}
+    if(s===null)return;const a=din(s),b=din(e),pers=i<=4;
+    if(a>=0){if(a<=7)out.push({i,name,s,e,txt:`${name} retrosu ${a===0?"bugün":a===1?"yarın":a+" gün sonra"} başlıyor`});}
+    else if(b<=7)out.push({i,name,s,e,txt:b<=0?`${name} retrosu bugün bitiyor`:`${name} retrosu ${b===1?"yarın":b+" gün sonra"} bitiyor`});
+    else if(pers)out.push({i,name,s,e,txt:`${name} şu an retroda`});});
+  return rtc[j0]=out.sort((x,y)=>x.s-y.s);}
+const fRange=(s,e)=>{const a=dOf(s),b=dOf(e),y=new Date().getFullYear(),yr=b.getFullYear()!==y?" "+b.getFullYear():"";
+  return a.getMonth()===b.getMonth()&&a.getFullYear()===b.getFullYear()?`${a.getDate()}–${b.getDate()} ${MON[b.getMonth()]}${yr}`:`${a.getDate()} ${MON[a.getMonth()]} – ${b.getDate()} ${MON[b.getMonth()]}${yr}`;};
+function paintRetro(){const box=$("rtw");if(!box)return;let L=[];try{L=retroSoon();}catch(e){L=[];}
+  box.className=L.length?"card hsec rtw":"";
+  box.innerHTML=L.length?L.map(r=>`<button class="rtr" data-a="rtgo" data-v="${r.name}|${r.s}"><span class="ic">${pI(r.i)}</span><span><b>${r.txt}</b><small>${fRange(r.s,r.e)}</small></span>${chrSvg}</button>`).join(""):"";}
 function paintSum(){const{s}=sumData();$("sum").innerHTML=`<p class="lab dp">Günün teması</p><p class="quote">${esc(s.tema)}</p><p class="body">${esc(s.icgoru)}</p><div class="cols"><div><h4>Yap</h4><ul>${liOf(s.yap)}</ul></div><div><h4>Yapma</h4><ul>${liOf(s.yapma)}</ul></div></div>`;}
 function topTransit(){const n=nat(P[0]);if(!n)return null;const td=new Date(),jd=dJd(td.getFullYear(),td.getMonth(),td.getDate());return evAt(n,jd).sort((a,b)=>Math.abs(wt(b))-Math.abs(wt(a)))[0]||null;}
 /* günün teması: hazır metin (SUM, Ay burcunun elementine göre) + varsa günün en belirgin transiti. Claude ile üretme 27 Kas 2026'da kaldırıldı. */
@@ -2214,6 +2248,7 @@ function ayDetail(y,m,d){const mi=moonInfo(dJd(y,m,d)),ev=moonEv(y,m).filter(x=>
 /* ═══ retro takvimi (açılır-kapanır satırlar) ═══ */
 function renderRetro(){
   const R=retros(Date.now()),nj=jdOf(Date.now()),n=nat(P[0]);
+  if(sel.rtFind){const f=sel.rtFind;sel.rt=R.findIndex(r=>r.name===f.name&&Math.abs(r.s-f.s)<2);if(sel.rt<0)sel.rt=null;sel.rtFind=null;}
   $("v-retro").innerHTML=back+`<section class="sec top"><h1>Retro takvimi<small>Önümüzdeki bir yıl içindeki geri hareketler</small></h1></section><section class="sec"><ul class="acc-l">`+R.map((r,i)=>{const pi=RB.find(x=>x[1]===r.name)[0],a=sg(pj(r.s)[pi]),b=sg(pj(r.e)[pi]),act=r.s<=nj&&r.e>=nj,open=sel.rt===i;
     let hs=[];if(n){for(let t=r.s;t<=r.e;t+=3){const h=houseOf(pj(Math.round(t))[pi],n.cusp);if(!hs.includes(h))hs.push(h);}const h2=houseOf(pj(r.e)[pi],n.cusp);if(!hs.includes(h2))hs.push(h2);}
     return `<li><button class="acc-h" data-a="rt" data-v="${i}" aria-expanded="${open}" aria-controls="rtp-${i}"><span><span class="tt">${pI(pi,"pi xs")} ${r.name} retrosu${act?'<span class="pill">şu an</span>':""}</span><small>${dOf(r.s).getDate()} ${MON[dOf(r.s).getMonth()]} – ${dOf(r.e).getDate()} ${MON[dOf(r.e).getMonth()]} ${dOf(r.e).getFullYear()} · ${SG[a]}${a!==b?" → "+SG[b]:""} burcunda</small></span>${chvSvg}</button>${open?`<div class="acc-p in" id="rtp-${i}"><p class="body">${r.txt}</p>${n?`<p class="body"><b>Doğum haritanda:</b> ${hs.map(h=>`${h}. ev (${HK[h-1]})`).join(", ")} alanlarını tetikliyor. Bu konularda eski meseleler, geri dönen kişiler ve yeniden değerlendirmeler öne çıkabilir.</p>`:`<p class="meta">Doğum bilgisi eklersen hangi evlerini tetiklediğini gösteririm.</p>`}</div>`:""}</li>`;}).join("")+`</ul></section>`+(n?"":need);
@@ -2460,12 +2495,24 @@ const UN=[
 {t:"Açılar",c:[["Açı nedir?","Açı, iki gezegenin gökyüzündeki uzaklığıdır (derece cinsinden) ve aralarındaki ilişkinin türünü gösterir. Tam açıdan izin verilen sapmaya orb denir; orb küçüldükçe etki güçlenir."],["Uyumlu ve gerilimli açılar","Üçgen (120°) ve sekstil (60°) uyumlu, akıcı açılardır. Kare (90°) ve karşıt (180°) gerilimli, yüzleştiren açılardır; gelişim fırsatı da getirir. Kavuşum (0°) iki enerjiyi birleştirir ve yoğunlaştırır."],["Transit açıları","Gökyüzündeki gezegenlerin doğum haritandaki gezegenlere yaptığı açılara transit denir. Hızlı gezegenlerin transiti birkaç gün, yavaş gezegenlerinki aylar sürer."]],
  q:[["Kare açı kaç derecedir?",["90°","120°","60°"],"Kare 90 derecedir."],["Üçgen açı kaç derecedir?",["120°","90°","180°"],"Üçgen 120 derecedir."],["Orb nedir?",["Tam açıdan izin verilen sapma","Gezegenin hızı","Burcun elementi"],"Orb, açının tam değerinden kabul edilen sapmadır."],["Karşıt açı kaç derecedir?",["180°","0°","60°"],"Karşıt 180 derecedir."],["Hangisi uyumlu bir açıdır?",["Üçgen","Kare","Karşıt"],"Üçgen ve sekstil uyumlu açılardır."]]}
 ];
+/* ═══ Astralingo günlük seri (29 Kas 2026): astra-streak = {last:"YYYY-AA-GG", n} (telefonun yerel günü).
+   Bir ünitenin sorularını sonuna kadar çözmek (geçse de geçmese de, tekrar da) "ders bitirmek" sayılır.
+   Son ders dün → n+1; bugün → değişmez; daha eski → 1. Gösterirken son ders dünden eskiyse seri 0. ═══ */
+const dayKey=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const dayDiff=(a,b)=>{const p=k=>{const[y,m,d]=k.split("-").map(Number);return new Date(y,m-1,d,12);};return Math.round((p(b)-p(a))/864e5);};
+function streakGet(){const s=ld("astra-streak",null);if(!s||typeof s.last!=="string"||!(s.n>0))return{n:0,today:false};const df=dayDiff(s.last,dayKey());
+  return df===0?{n:s.n,today:true}:df===1?{n:s.n,today:false}:{n:0,today:false};}
+function streakHit(){const s=ld("astra-streak",null),t=dayKey();if(s&&s.last===t)return;const df=s&&typeof s.last==="string"?dayDiff(s.last,t):99;
+  sv("astra-streak",{last:t,n:df===1&&s.n>0?s.n+1:1});}
+const FLAME='<svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5c.6 3.2-3.6 4.8-3.6 8.9a3.6 3.6 0 0 0 7.2 0c0-1.8-.9-2.8-1.4-3.6.1 1.2-.5 2.1-1.2 2.4.4-3.1-.4-5.7-1-7.7z"/></svg>';
+function streakHtml(){const s=streakGet();
+  return `<p class="streak${s.today?" on":""}">${FLAME}<span>${s.n?`<b>${s.n} günlük seri</b> · ${s.today?"bugün tamam":"bugün bir ders bitir, seri sürsün"}`:"Bugün bir ders bitirerek seri başlat"}</span></p>`;}
 function renderOgren(){
   const g=sel.og||(sel.og={m:"list"}),o=ld("astra-og2",{done:[],xp:0}),bar=(a,b)=>`<div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="${b}" aria-valuenow="${a}"><div style="width:${Math.round(a/b*100)}%"></div></div>`;let h="";
-  if(g.m==="list")h=`<section class="sec top"><h1>Astralingo<small>${o.xp} puan · ${o.done.length}/${UN.length} ünite</small></h1></section><section class="sec">${kick("01","Üniteler")}`+UN.map((u,i)=>{const dn=o.done.includes(i),lk=i>0&&!o.done.includes(i-1)&&!dn;return `<button class="unit${dn?" dn":""}" ${lk?"disabled":`data-a="ogu" data-v="${i}"`}><span class="no">${dn?"✓":lk?"·":i+1}</span><b>${u.t}</b><small>${lk?"Önceki üniteyi bitir":`${u.c.length} ders kartı · ${u.q.length} soru`}</small></button>`;}).join("")+`</section>`;
+  if(g.m==="list")h=`<section class="sec top"><h1>Astralingo<small>${o.xp} puan · ${o.done.length}/${UN.length} ünite</small></h1>${streakHtml()}</section><section class="sec">${kick("01","Üniteler")}`+UN.map((u,i)=>{const dn=o.done.includes(i),lk=i>0&&!o.done.includes(i-1)&&!dn;return `<button class="unit${dn?" dn":""}" ${lk?"disabled":`data-a="ogu" data-v="${i}"`}><span class="no">${dn?"✓":lk?"·":i+1}</span><b>${u.t}</b><small>${lk?"Önceki üniteyi bitir":`${u.c.length} ders kartı · ${u.q.length} soru`}</small></button>`;}).join("")+`</section>`;
   else if(g.m==="lesson"){const u=UN[g.u],c=u.c[g.c];h=`<button class="back" data-a="ogl">‹ Üniteler</button>${bar(g.c+1,u.c.length+u.q.length)}<section class="sec top">${kick(`${g.c+1}/${u.c.length}`,`${u.t} · Ders`)}<h2>${c[0]}</h2><p class="body">${c[1]}</p><div class="row2">${g.c?`<button class="ghost" data-a="ogb" style="margin-top:12px">Geri</button>`:""}<button class="btn" data-a="ogc">${g.c===u.c.length-1?"Sorulara geç":"Devam"}</button></div></section>`;}
   else if(g.m==="quiz"){const u=UN[g.u],q=u.q[g.q],ok=g.a!=null&&g.o[g.a][1]===0;h=`<button class="back" data-a="ogl">‹ Üniteler</button>${bar(u.c.length+g.q,u.c.length+u.q.length)}<section class="sec top">${kick(`Soru ${g.q+1}/${u.q.length}`,u.t)}<h2>${q[0]}</h2>`+g.o.map((x,k)=>`<button class="opt${g.a==null?"":x[1]===0?" ok":k===g.a?" bad":""}" ${g.a==null?`data-a="oga" data-v="${k}"`:"disabled"}>${x[0]}</button>`).join("")+(g.a==null?"":`<div class="fb ${ok?"okc":"badc"}"><b>${ok?"Doğru!":"Yanlış."}</b><p class="body">${q[2]}</p></div><button class="btn" data-a="ogn">${g.q===u.q.length-1?"Bitir":"Devam"}</button>`)+`</section>`;}
-  else{const n=UN[g.u].q.length,pass=g.sc>=Math.ceil(n*.6);h=`<section class="sec top"><h1>${pass?"Ünite tamamlandı":"Biraz daha çalışalım"}</h1><p class="lede" style="margin-top:14px">${g.sc} / ${n} doğru</p><p class="meta">+${g.sc*10+(pass?20:0)} puan · toplam ${o.xp} puan</p><div class="row2">${pass?"":`<button class="btn" data-a="ogu" data-v="${g.u}">Üniteyi tekrar et</button>`}<button class="${pass?"btn":"ghost"}" data-a="ogl"${pass?"":' style="margin-top:12px"'}>${pass?"Devam et":"Üniteler"}</button></div></section>`;}
+  else{const n=UN[g.u].q.length,pass=g.sc>=Math.ceil(n*.6);h=`<section class="sec top"><h1>${pass?"Ünite tamamlandı":"Biraz daha çalışalım"}</h1><p class="lede" style="margin-top:14px">${g.sc} / ${n} doğru</p><p class="meta">+${g.sc*10+(pass?20:0)} puan · toplam ${o.xp} puan</p>${(()=>{const s=streakGet();return s.n?`<p class="meta">Günlük seri: <b>${s.n} gün</b></p>`:"";})()}<div class="row2">${pass?"":`<button class="btn" data-a="ogu" data-v="${g.u}">Üniteyi tekrar et</button>`}<button class="${pass?"btn":"ghost"}" data-a="ogl"${pass?"":' style="margin-top:12px"'}>${pass?"Devam et":"Üniteler"}</button></div></section>`;}
   $("v-ogren").innerHTML=h;
 }
 function ogStartQ(){const g=sel.og,q=UN[g.u].q[g.q];g.o=q[1].map((t,i)=>[t,i]).sort(()=>Math.random()-.5);g.a=null;}
@@ -2502,6 +2549,7 @@ const ACTS={
   tm:v=>{sel.tk.m=+v;sel.tk.mode="ay";sel.tk.d=null;renderTakvim();},
   tro:(v,b)=>{const x=(sel.homeSt||[])[+v],n=nat(P[0]);if(!x||!n)return;const d=new Date();trSheet([x],n,dJd(d.getFullYear(),d.getMonth(),d.getDate()),d.getFullYear(),d.getMonth(),d.getDate(),b);},
   htab:v=>hTab(v),stab:v=>sTab(v),
+  rtgo:v=>{const[name,s]=String(v).split("|");sel.rtFind={name,s:+s};go("retro");const b=document.querySelector('#v-retro .acc-h[aria-expanded="true"]');if(b){b.scrollIntoView({block:"center"});b.focus({preventScroll:true});}},
   htog:(v,b)=>{const i=+v,p=$("evp-"+i),on=!sel.hopen.has(i);if(!p)return;
     /* açılış: kısa solma + 4 px kayma; kapanış anında; yükseklik animasyonu yok */
     if(on){sel.hopen.add(i);p.hidden=false;p.classList.remove("in");p.getBoundingClientRect();p.classList.add("in");}else{sel.hopen.delete(i);p.hidden=true;}
@@ -2510,7 +2558,7 @@ const ACTS={
   ogu:v=>{sel.og={m:"lesson",u:+v,c:0};renderOgren();},ogl:()=>{sel.og={m:"list"};renderOgren();},ogb:()=>{sel.og.c--;renderOgren();},
   ogc:()=>{const g=sel.og;if(g.c<UN[g.u].c.length-1)g.c++;else{g.m="quiz";g.q=0;g.sc=0;ogStartQ();}renderOgren();},
   oga:v=>{const g=sel.og;g.a=+v;if(g.o[+v][1]===0){g.sc++;const o=ld("astra-og2",{done:[],xp:0});o.xp+=10;sv("astra-og2",o);}renderOgren();},
-  ogn:()=>{const g=sel.og,n=UN[g.u].q.length;if(g.q<n-1){g.q++;ogStartQ();}else{const o=ld("astra-og2",{done:[],xp:0}),pass=g.sc>=Math.ceil(n*.6);if(pass&&!o.done.includes(g.u)){o.done.push(g.u);o.xp+=20;sv("astra-og2",o);}g.m="res";}renderOgren();}
+  ogn:()=>{const g=sel.og,n=UN[g.u].q.length;if(g.q<n-1){g.q++;ogStartQ();}else{const o=ld("astra-og2",{done:[],xp:0}),pass=g.sc>=Math.ceil(n*.6);if(pass&&!o.done.includes(g.u)){o.done.push(g.u);o.xp+=20;sv("astra-og2",o);}streakHit();g.m="res";}renderOgren();}
 };
 document.addEventListener("click",e=>{
   const w=e.target.closest("[data-w]"),i=e.target.closest("#pcs [data-i]"),k=e.target.closest("#pcs [data-ask]");
