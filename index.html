@@ -184,6 +184,12 @@ td:first-child{font:400 12px var(--sans);color:var(--mute);white-space:nowrap}
 .w p b{display:inline;font:inherit;font-weight:500;color:var(--ink)}
 .bar{margin:12px 0}.bl{display:flex;justify-content:space-between;align-items:baseline;font:400 17px var(--serif)}.bl b{font:500 13px var(--sans);color:var(--accent)}
 .bt{height:2px;background:var(--rule);margin-top:6px}.bt div{height:100%;background:var(--accent)}
+/* sinastri uyum/gerilim göstergesi: iki dikey çubuk (0–10) + "Haritaların uyumu" kutusu */
+.ug{display:flex;justify-content:center;gap:64px;margin:6px 0 22px}.ugc{display:flex;flex-direction:column;align-items:center;gap:8px;font:500 13px var(--sans);color:var(--ink2)}
+.ugc b{font:400 30px var(--serif);color:var(--ink);line-height:1}.ugc b small{font:400 13px var(--sans);color:var(--mute)}
+.ugt{width:30px;height:150px;background:var(--paper2);border:1px solid var(--rule);display:flex;align-items:flex-end}.ugt div{width:100%}
+.ugk{border:1px solid var(--rule);padding:14px 16px}.ugk h3{font:400 19px var(--serif);margin:0 0 6px;color:var(--ink)}
+.ugk p{display:flex;justify-content:space-between;gap:12px;margin:8px 0 0;font:400 15px var(--sans);color:var(--ink2)}.ugk .g{color:var(--good);font-weight:500}.ugk .r{color:var(--bad);font-weight:500}
 /* alttan açılan yarım sayfa pencere */
 .sw{position:fixed;inset:0;z-index:30}
 .sw[hidden]{display:none}
@@ -2152,12 +2158,22 @@ function renderSin(){
   const bi=Math.min(sel.s||0,others.length-1),A=nat(P[0]),B=nat(others[bi]);
   const pr=[];for(let i=0;i<10;i++)for(let j=0;j<10;j++){let d=Math.abs(A.pos[i]-B.pos[j]);if(d>180)d=360-d;ASP.forEach((a,k)=>{const orb=Math.abs(d-a[1]);if(orb<=Math.min(6,a[2]))pr.push({i,j,k,orb,m:Math.min(6,a[2])});});}
   const bars=SC.map(([nm2,pairs],ci)=>{let s=0;pr.forEach(x=>{if(pairs.some(p=>(p[0]===x.i&&p[1]===x.j)||(p[0]===x.j&&p[1]===x.i))){const w=x.k===1||x.k===3?1:x.k===0?.7:(ci===3?.3:-.5);s+=w*(1-x.orb/x.m);}});const pc=Math.round(50+45*Math.tanh(s/2));return `<div class="bar"><div class="bl"><span>${nm2}</span><b>%${pc}</b></div><div class="bt" role="img" aria-label="${nm2} yüzde ${pc}"><div style="width:${pc}%"></div></div></div>`;}).join("");
+  /* Uyum ve Gerilim: kavuşum/sekstil/üçgen = uyum, kare/karşıt = gerilim; Uranüs–Neptün–Plüton kendi aralarında (kuşak açısı) sayılmaz.
+     Evler: karşılıklı 20 yerleşim; 1-5-7-11 pozitif, 6-8-12 negatif. Puan: açı 0,3–1 (tam isabete yakınlık), ev 0,5; 10·(1−e^(−s/12)). */
+  const ug={pa:0,na:0,pe:0,ne:0,ps:0,ns:0};
+  pr.forEach(x=>{if(x.i>=7&&x.j>=7)return;const w=.3+.7*(1-x.orb/x.m);if(x.k===2||x.k===4){ug.na++;ug.ns+=w;}else{ug.pa++;ug.ps+=w;}});
+  [[A,B],[B,A]].forEach(([X,Y])=>{for(let j=0;j<10;j++){const hh=houseOf(Y.pos[j],X.cusp);if(hh===1||hh===5||hh===7||hh===11){ug.pe++;ug.ps+=.5;}else if(hh===6||hh===8||hh===12){ug.ne++;ug.ns+=.5;}}});
+  const ugv=s=>Math.round(100*(1-Math.exp(-s/12)))/10,f1=v=>v.toLocaleString("tr-TR",{minimumFractionDigits:1,maximumFractionDigits:1});
+  const ugBar=(nm2,v,c)=>`<div class="ugc"><b>${f1(v)}<small> /10</small></b><div class="ugt" role="img" aria-label="${nm2} 10 üzerinden ${f1(v)}"><div style="height:${v*10}%;background:var(${c})"></div></div><span>${nm2}</span></div>`;
+  const ugH=`<section class="sec">${kick("01","Uyum ve Gerilim")}<div class="ug">${ugBar("Uyum",ugv(ug.ps),"--good")}${ugBar("Gerilim",ugv(ug.ns),"--bad")}</div>
+  <div class="ugk"><h3>Haritaların uyumu</h3><p><span class="g">Pozitif</span><span>${ug.pe} ev · ${ug.pa} gezegen açısı</span></p><p><span class="r">Negatif</span><span>${ug.ne} ev · ${ug.na} gezegen açısı</span></p></div></section>`;
   const ov=(X,Y,nmY)=>[0,1,2,3,4].map(j=>{const hh=houseOf(Y.pos[j],X.cusp);return `<div class="w"><p><b>${nmY} kişisinin ${TN[j]} gezegeni ${X===A?"senin":"onun"} ${hh}. evinde:</b> ${PK[j]} konuları ${HK[hh-1]} alanını etkiler.</p></div>`;}).join("");
   $("v-sin").innerHTML=h+`<div class="pick"><span class="chip">Sen</span><span class="mu">&amp;</span>${pSel("ssel",others,bi)}<button class="ghost" data-a="psheet" data-v="${esc(others[bi].id)}">Düzenle</button><button class="ghost" data-a="psheet" data-v="new">Ekle</button></div>
   <div class="wheelbox">${wheel(A,B)}</div><p class="meta" style="text-align:center">İç halka: sen · dış halka: ${esc(others[bi].n)}</p></section>
-  <section class="sec">${kick("01","Uyumluluk")}${bars}<p class="meta sm">Eğlence ve rehberlik amaçlıdır; ilişkinin kaderini belirlemez.</p></section>
-  <section class="sec">${kick("02","Açı yorumları")}${pr.sort((a,b)=>a.orb/a.m-b.orb/b.m).slice(0,6).map(x=>`<div class="w"><b>Senin ${TN[x.i]} ${AS_SYM[x.k]} onun ${TN[x.j]}</b><p>${rep(AT[x.k],x.i,x.j)}</p></div>`).join("")||"<p class='meta'>Belirgin açı yok.</p>"}</section>
-  <section class="sec">${kick("03","Ev yerleşimleri")}${ov(A,B,esc(others[bi].n))}${ov(B,A,"Senin")}</section>`;
+  ${ugH}
+  <section class="sec">${kick("02","Uyumluluk")}${bars}<p class="meta sm">Eğlence ve rehberlik amaçlıdır; ilişkinin kaderini belirlemez.</p></section>
+  <section class="sec">${kick("03","Açı yorumları")}${pr.sort((a,b)=>a.orb/a.m-b.orb/b.m).slice(0,6).map(x=>`<div class="w"><b>Senin ${TN[x.i]} ${AS_SYM[x.k]} onun ${TN[x.j]}</b><p>${rep(AT[x.k],x.i,x.j)}</p></div>`).join("")||"<p class='meta'>Belirgin açı yok.</p>"}</section>
+  <section class="sec">${kick("04","Ev yerleşimleri")}${ov(A,B,esc(others[bi].n))}${ov(B,A,"Senin")}</section>`;
 }
 /* öğren */
 const UN=[
