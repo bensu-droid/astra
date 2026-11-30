@@ -122,6 +122,17 @@ p{margin:0 0 8px}
 .ghost{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:1px solid var(--rule);border-radius:999px;background:var(--card);color:var(--ink);font:700 13px var(--sans);cursor:pointer}
 .back{display:inline-flex;align-items:center;min-height:44px;border:0;background:none;color:var(--accent);font:700 14px var(--sans);padding:0;cursor:pointer}
 .row2{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+/* doğum haritası kişi seçici (30 Kas 2026): yana kayan yuvarlak düğmeler; sayfa değil yalnızca sıra kayar, kenarlarda solma */
+.psel{display:flex;gap:8px;overflow-x:auto;margin:0 -16px 16px;padding:4px 16px 8px;scroll-snap-type:x proximity;scrollbar-width:none;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 22px),transparent)}
+.psel::-webkit-scrollbar{display:none}
+.psel button{flex:none;min-height:44px;max-width:62vw;padding:0 18px;border:0;border-radius:999px;background:var(--card);box-shadow:var(--shadow);color:var(--ink2);font:700 14px var(--sans);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;scroll-snap-align:start;transition:background-color var(--m-snappy),color var(--m-snappy)}
+.psel button[aria-pressed="true"]{background:var(--accent);color:var(--on-acc)}
+.psel .add{color:var(--accent)}
+.hhead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.hhead h1{flex:1;min-width:0;overflow-wrap:anywhere}
+#h-body{transition:opacity var(--m-standard)}
 .pick{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:14px 0 0}
 .pick select{flex:1;min-width:150px;margin:0}
 .chip{font:800 16px var(--sans);color:var(--ink)}
@@ -2523,14 +2534,21 @@ function renderHarita(){
   if(!P.length){$("v-harita").innerHTML=back+`<section class="sec top"><h1>Doğum haritası</h1></section>`+need;return;}
   if(!sel.hopen)sel.hopen=new Set();
   const hi=Math.min(sel.h||0,P.length-1),p=P[hi],A=nat(p),tab=sel.htab||"pl";
-  $("v-harita").innerHTML=back+`<section class="sec top"><h1>${esc(p.n)}<small>${esc(String(p.d).split("-").reverse().join("."))} · ${esc(p.t)} · ${esc(p.c)}</small></h1>
-    <div class="pick">${pSel("hsel",P,hi)}<button class="ghost" data-a="psheet" data-v="${esc(p.id)}">Düzenle</button><button class="ghost" data-a="psheet" data-v="new">Ekle</button></div>
+  /* kişi seçici: ilk kayıt kullanıcının kendisi ("Ben"); seçim oturum boyunca sel.h'de kalır, uygulama açılışında 0 */
+  $("v-harita").innerHTML=back+`<div class="psel" role="group" aria-label="Kişi seç">${P.map((q,i)=>`<button data-a="hpick" data-v="${i}" aria-pressed="${i===hi}">${i===0?"Ben":esc(q.n)}</button>`).join("")}<button class="add" data-a="psheet" data-v="new">+ Ekle</button></div>
+    <div id="h-body"><section class="sec top"><div class="hhead"><h1>${esc(p.n)}<small>${esc(String(p.d).split("-").reverse().join("."))} · ${esc(p.t)} · ${esc(p.c)}</small></h1><button class="ghost" data-a="psheet" data-v="${esc(p.id)}">Düzenle</button></div>
     <p class="meta"><b>Yükselen</b> ${SG[sg(A.cusp[0])]} ${dm(A.cusp[0])} · <b>MC</b> ${SG[sg(A.cusp[9])]} ${dm(A.cusp[9])} · Placidus evleri</p>
     <div class="wheelbox">${wheel(A)}</div></section>
   ${sumHtml(A)}
   <section class="sec" style="padding-top:0"><div class="tabsel" role="tablist" aria-label="Harita listesi">${[["pl","Gezegenler"],["ev","Evler"],["ac","Açılar"]].map(([k,t])=>`<button role="tab" id="tab-${k}" data-a="htab" data-v="${k}" aria-selected="${tab===k}" tabindex="${tab===k?0:-1}" aria-controls="h-panel">${t}</button>`).join("")}</div>
-  <ul class="hl" id="h-panel" role="tabpanel" aria-labelledby="tab-${tab}">${HR[tab](A)}</ul></section>`;
+  <ul class="hl" id="h-panel" role="tabpanel" aria-labelledby="tab-${tab}">${HR[tab](A)}</ul></section></div>`;
 }
+/* kişi değiştir: sekme korunur, sıranın kaydırma konumu korunur, odak seçilen düğmede kalır, harita kısa solmayla gelir */
+function hPick(i){if(!(i>=0&&i<P.length)||i===Math.min(sel.h||0,P.length-1))return;
+  const sx=(document.querySelector("#v-harita .psel")||{}).scrollLeft||0;sel.h=i;renderHarita();
+  const ps=document.querySelector("#v-harita .psel"),b=ps&&ps.querySelector(`[data-v="${i}"]`),hb=$("h-body");
+  if(ps){ps.scrollLeft=sx;if(b){const r=b.getBoundingClientRect(),q=ps.getBoundingClientRect();if(r.left<q.left||r.right>q.right)ps.scrollLeft+=r.left<q.left?r.left-q.left-16:r.right-q.right+16;b.focus({preventScroll:true});}}
+  if(hb){hb.style.transition="none";hb.style.opacity="0";hb.getBoundingClientRect();hb.style.transition="";hb.style.opacity="1";}}
 function hTab(k,focus){sel.htab=k;const A=hA(),pn=$("h-panel");if(!pn)return;
   document.querySelectorAll("#v-harita [role=tab]").forEach(t=>{const on=t.dataset.v===k;t.setAttribute("aria-selected",on);t.tabIndex=on?0:-1;if(on&&focus)t.focus();});
   pn.setAttribute("aria-labelledby","tab-"+k);pn.innerHTML=HR[k](A);
@@ -2730,7 +2748,7 @@ const ACTS={
   tday:(v,b)=>{sel.tk.d=+v;document.querySelectorAll("#v-takvim .cal .d").forEach(x=>x.classList.toggle("sel",+x.dataset.v===+v));tsSheet(b);},
   tm:v=>{sel.tk.m=+v;sel.tk.mode="ay";sel.tk.d=null;renderTakvim();},
   tro:(v,b)=>{const x=(sel.homeSt||[])[+v],n=nat(P[0]);if(!x||!n)return;const d=new Date();trSheet([x],n,dJd(d.getFullYear(),d.getMonth(),d.getDate()),d.getFullYear(),d.getMonth(),d.getDate(),b);},
-  htab:v=>hTab(v),stab:v=>sTab(v),
+  htab:v=>hTab(v),hpick:v=>hPick(+v),stab:v=>sTab(v),
   rtgo:v=>{const[name,s]=String(v).split("|");sel.rtFind={name,s:+s};go("retro");const b=document.querySelector('#v-retro .acc-h[aria-expanded="true"]');if(b){b.scrollIntoView({block:"center"});b.focus({preventScroll:true});}},
   htog:(v,b)=>{const i=+v,p=$("evp-"+i),on=!sel.hopen.has(i);if(!p)return;
     /* açılış: kısa solma + 4 px kayma; kapanış anında; yükseklik animasyonu yok */
@@ -2752,7 +2770,7 @@ document.addEventListener("click",e=>{
 /* harita sekmeleri: sol/sağ ok tuşları */
 document.addEventListener("keydown",e=>{const t=e.target.closest&&e.target.closest('#v-harita [role="tab"], #v-sin [role="tab"]');if(!t)return;const d=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0;if(!d)return;
   e.preventDefault();const sn=!!t.closest("#v-sin"),ks=sn?STABS.map(x=>x[0]):["pl","ev","ac"],nx=ks[(ks.indexOf(t.dataset.v)+d+3)%3];sn?sTab(nx,true):hTab(nx,true);});
-document.addEventListener("change",e=>{if(e.target.id==="hsel"){sel.h=+e.target.value;renderHarita();}if(e.target.id==="ssel"){sel.s=+e.target.value;renderSin();}});
+document.addEventListener("change",e=>{if(e.target.id==="ssel"){sel.s=+e.target.value;renderSin();}});
 $("pc").oninput=()=>{pick=null;const raw=$("pc").value.trim(),q=nz(raw),b=$("pcs");if(!q){b.classList.add("hide");return;}
   const L=CITY.map((c,i)=>[c,i,nz(c[0])]).filter(x=>x[2].includes(q)).sort((a,b)=>b[2].startsWith(q)-a[2].startsWith(q)).slice(0,6);
   b.innerHTML=L.map(x=>`<div data-i="${x[1]}">${esc(x[0][0])}</div>`).join("")+(q.length>=3?`<div data-ask="1" class="mu">Dünya genelinde ara: ${esc(raw)}</div>`:"");b.classList.remove("hide");};
