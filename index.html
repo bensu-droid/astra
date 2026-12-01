@@ -1841,13 +1841,19 @@ function voc(j0, days){
   const st=1/48, n=days*48, P=[], out=[], Dd=[], Wd=x=>((x+540)%360)-180;for(let q=0;q<=days+1;q++)Dd.push(pj(j0+q));
   for(let k=0;k<=n;k++){const t=j0+k*st,q=Math.floor(k/48),f=(k-q*48)/48,A0=Dd[q],A1=Dd[q+1];P.push(A0.map((v,i)=>i===1?moonLon(t):nm(v+f*Wd(A1[i]-v))));}
   const sgn=l=>Math.floor(l/30), AN=[0,60,90,120,180,240,270,300]; let last=null, ss=null;
-  for(let k=1;k<=n;k++){const a=P[k-1], b=P[k];
-    if(sgn(a[1])!==sgn(b[1])){
-      const t=j0+(k-1+nm(30*sgn(b[1])-a[1])/nm(b[1]-a[1]))*st, from=last!==null?last:ss;
-      if(from!==null&&t>from) out.push({s:from,e:t}); last=null; ss=t; continue;}
+  /* 30 Kas 2026 düzeltmesi (Swiss testiyle bulundu): her yarım saatte açılar burç değişen dilimde de taranır
+     (değişimden önceki açılar eski burcun, sonrakiler yeni burcun son açısı sayılır) ve aynı dilimde birden çok açı varsa zamanca en geç olanı alınır. */
+  const sonAl=t=>{if(last===null||t>last)last=t;};
+  for(let k=1;k<=n;k++){const a=P[k-1], b=P[k], ac=[];
     [0,2,3,4,5,6,7,8,9].forEach(j=>AN.forEach(A=>{
       const ga=((a[1]-a[j]-A+540)%360)-180, gb=((b[1]-b[j]-A+540)%360)-180;
-      if(ga<0&&gb>=0&&gb-ga<90) last=j0+(k-1-ga/(gb-ga))*st;}));}
+      if(ga<0&&gb>=0&&gb-ga<90) ac.push(j0+(k-1-ga/(gb-ga))*st);}));
+    if(sgn(a[1])===sgn(b[1])){ac.forEach(sonAl);continue;}
+    const t=j0+(k-1+nm(30*sgn(b[1])-a[1])/nm(b[1]-a[1]))*st;
+    ac.filter(x=>x<t).forEach(sonAl);
+    const from=last!==null?last:ss;
+    if(from!==null&&t>from) out.push({s:from,e:t}); last=null; ss=t;
+    ac.filter(x=>x>=t).forEach(sonAl);}
   return out;
 }
 
