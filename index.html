@@ -2729,7 +2729,7 @@ function renderProfil(){const md=ld("astra-mode","light");
   <section class="sec">${kick("03","Hakkında")}<p class="meta">Hesaplamalar cihazda yapılır ve yaklaşıktır: gezegenler birkaç yay dakikası, Ay saatleri ±1–2 saat, retro tarihleri ±1 gün. Tüm yorumlar rehberlik amaçlıdır.</p></section>`;
 }
 /* form + şehir */
-let ed=null,pick=null,WR=[];
+let ed=null,pick=null;
 const nz=s=>s.toLocaleLowerCase("tr").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ı/g,"i");
 function openSheet(id,from){ed=id==="new"?null:P.find(p=>p.id===id);pick=null;$("shT").textContent=ed?"Kişiyi düzenle":(P.length?"Kişi ekle":"Doğum bilgilerin");
   $("pn").value=ed?ed.n:(P.length?"":"Ben");$("pd").value=ed?ed.d:"";$("pt").value=ed?ed.t:"";$("pc").value=ed?ed.c:"";if(ed)pick=[ed.c,ed.lat,ed.lon,ed.z];
@@ -2738,12 +2738,6 @@ function saveSheet(){const n=$("pn").value.trim();if(!n||!$("pd").value||!$("pt"
   const p={id:ed?ed.id:"p"+Date.now(),n,d:$("pd").value,t:$("pt").value,c:pick[0],lat:pick[1],lon:pick[2],z:pick[3]};
   if(ed)P[P.indexOf(ed)]=p;else P.push(p);sv("astra-p2",P);shClose("sheet");syncTheme();go(V==="welcome"?"home":V);}
 const okTz2=z=>{try{new Intl.DateTimeFormat("en",{timeZone:z});return true;}catch(e){return false;}};
-async function askPlaces(){const q=$("pc").value.trim().replace(/["<>&]/g,""),b=$("pcs");b.innerHTML='<div class="mu">Aranıyor…</div>';
-  try{const sm=window.claude&&await claude.use("sample");if(!sm)throw 0;
-    const r=await sm.json(`Kullanıcı doğum yeri olarak "${q}" yazdı. Bu ada uyan en fazla 5 gerçek yer için yalnızca JSON dizisi döndür: [{"ad":"yer adı","bolge":"il veya eyalet","ulke":"ülke (Türkçe)","lat":ondalık enlem,"lon":ondalık boylam,"tz":"IANA saat dilimi adı"}]. Koordinatlar yerin merkezi olsun. Emin değilsen boş dizi döndür.`);
-    WR=(Array.isArray(r)?r:[]).filter(x=>x&&Math.abs(+x.lat)<=90&&Math.abs(+x.lon)<=180&&okTz2(x.tz)).slice(0,5).map(x=>[[x.ad,x.bolge,x.ulke].filter(Boolean).join(", "),+x.lat,+x.lon,x.tz]);
-    b.innerHTML=WR.length?WR.map((w,k)=>`<div data-w="${k}">${esc(w[0])}</div>`).join(""):'<div class="mu">Sonuç bulunamadı</div>';}
-  catch(e){b.innerHTML='<div class="mu">Arama şu an kullanılamıyor. Listeden yakın bir şehir seç.</div>';}}
 /* olaylar */
 const ACTS={
   mode:v=>{sv("astra-mode",v);applyTheme();renderProfil();},go:v=>go(v),skip:()=>{skip=true;sv("astra-skip2",true);go("home");},psheet:(v,t)=>openSheet(v,t),
@@ -2767,10 +2761,8 @@ const ACTS={
   ogn:()=>{const g=sel.og,n=UN[g.u].q.length;if(g.q<n-1){g.q++;ogStartQ();}else{const o=ld("astra-og2",{done:[],xp:0}),pass=g.sc>=Math.ceil(n*.6);if(pass&&!o.done.includes(g.u)){o.done.push(g.u);o.xp+=20;sv("astra-og2",o);}streakHit();g.m="res";}renderOgren();}
 };
 document.addEventListener("click",e=>{
-  const w=e.target.closest("[data-w]"),i=e.target.closest("#pcs [data-i]"),k=e.target.closest("#pcs [data-ask]");
-  if(w){pick=WR[+w.dataset.w];$("pc").value=pick[0];$("pcs").classList.add("hide");return;}
+  const i=e.target.closest("#pcs [data-i]");
   if(i){pick=CITY[+i.dataset.i];$("pc").value=pick[0];$("pcs").classList.add("hide");return;}
-  if(k){askPlaces();return;}
   const t=e.target.closest("[data-a]");if(!t){if(!e.target.closest(".ac"))$("pcs").classList.add("hide");return;}
   if(t.tagName==="A")e.preventDefault();ACTS[t.dataset.a](t.dataset.v,t);});
 /* harita sekmeleri: sol/sağ ok tuşları */
@@ -2779,7 +2771,7 @@ document.addEventListener("keydown",e=>{const t=e.target.closest&&e.target.close
 document.addEventListener("change",e=>{if(e.target.id==="ssel"){sel.s=+e.target.value;renderSin();}});
 $("pc").oninput=()=>{pick=null;const raw=$("pc").value.trim(),q=nz(raw),b=$("pcs");if(!q){b.classList.add("hide");return;}
   const L=CITY.map((c,i)=>[c,i,nz(c[0])]).filter(x=>x[2].includes(q)).sort((a,b)=>b[2].startsWith(q)-a[2].startsWith(q)).slice(0,6);
-  b.innerHTML=L.map(x=>`<div data-i="${x[1]}">${esc(x[0][0])}</div>`).join("")+(q.length>=3?`<div data-ask="1" class="mu">Dünya genelinde ara: ${esc(raw)}</div>`:"");b.classList.remove("hide");};
+  b.innerHTML=L.map(x=>`<div data-i="${x[1]}">${esc(x[0][0])}</div>`).join("")+(L.length?"":`<div class="mu">Listede yok. Yakın bir il yaz.</div>`);b.classList.remove("hide");};
 /* pencereler: aşağı sürükleyerek ve Esc ile kapatma */
 document.querySelectorAll(".sw").forEach(w=>{const s=w.querySelector(".sh");let y0=null,dy=0;
   const dn=e=>{if(e.target.closest(".x"))return;y0=e.clientY;dy=0;s.classList.add("dragging");e.currentTarget.setPointerCapture(e.pointerId);};
