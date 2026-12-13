@@ -2787,7 +2787,7 @@ let delT=null;
 function delReset(){clearTimeout(delT);delT=null;const b=$("pdel");if(!b.dataset.c)return;delete b.dataset.c;b.textContent="Sil";b.classList.remove("danger");$("pe").textContent="";}
 $("pdel").onclick=()=>{if(!ed)return;const b=$("pdel");
   if(!b.dataset.c){b.dataset.c="1";b.textContent="Evet, sil";b.classList.add("danger");
-    $("pe").textContent=`${ed.n} silinsin mi? Bu işlem geri alınamaz.`+(P.length===1?" Başka kişi kalmadığı için uygulama başlangıç ekranına döner.":"");
+    $("pe").textContent=`${ed.n} silinsin mi?`;
     clearTimeout(delT);delT=setTimeout(delReset,6000);return;}
   delReset();P=P.filter(p=>p!==ed);sv("astra-p2",P);shClose("sheet");syncTheme();go(P.length?V:"welcome");};
 const VIEWS=["welcome","home","ay","retro","sin","harita","takvim","ogren","profil"],SUBT={home:"Günlük gökyüzü",ay:"Ay takvimi",retro:"Retro takvimi",sin:"Sinastri",harita:"Doğum haritası",takvim:"Transit takvimi",ogren:"Astralingo",profil:"Profil"};
