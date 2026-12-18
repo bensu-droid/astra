@@ -403,6 +403,103 @@ input,select{border-radius:14px}
 .psw{display:flex;flex-direction:column;align-items:center;gap:6px;min-height:44px;border:0;background:none;padding:0;color:var(--ink);font:500 11.5px var(--sans);cursor:pointer}
 .psw span{width:40px;height:40px;border-radius:20px}
 .psw[aria-pressed="true"]{font-weight:700}
+/* ── Tasarım v3, ikinci adım (18 Ara 2026): Yıl görünümü, Retro, Ay takvimi, Doğum haritası, Sinastri ── */
+.h2s{font:700 21px/1.2 var(--disp);letter-spacing:-.015em;margin:24px 0 12px}
+.sec.top.pt h1 small{font:500 15px/1.4 var(--sans);color:var(--mute);margin-top:6px}
+/* yıl görünümü */
+.yleg{margin:14px 0 0}
+.yleg span{display:inline-flex;align-items:center;gap:6px}
+.ygrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:6px}
+.ymc{display:flex;flex-direction:column;gap:10px;padding:14px 14px 12px;border:0;border-radius:20px;background:var(--card);color:var(--ink);text-align:left;cursor:pointer}
+.ymc.cur{box-shadow:inset 0 0 0 1.5px var(--deep)}
+.ymh{display:flex;align-items:baseline;justify-content:space-between;gap:6px}
+.ymh b{font:700 17px var(--disp);letter-spacing:-.01em}
+.ymh small{display:flex;gap:6px;font:600 12.5px var(--sans)}
+.ydots{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));row-gap:5px;justify-items:center}
+.yd{display:inline-block;width:12px;height:12px;border-radius:6px;background:var(--rule)}
+.yd.e{background:none}.yd.g{background:#2F9E5F}.yd.r{background:#D4553F}.yd.b{background:linear-gradient(90deg,#2F9E5F 50%,#D4553F 50%)}
+.yd.td{box-shadow:0 0 0 2px var(--card),0 0 0 3.5px var(--deep)}
+.yleg .yd{width:10px;height:10px}
+/* retro */
+.rtcs{display:flex;flex-direction:column;gap:12px}
+.rtc{display:flex;flex-direction:column;gap:14px;width:100%;padding:18px;border:0;border-radius:24px;background:var(--card);color:var(--ink);text-align:left;cursor:pointer}
+.rtc.on{background:var(--accent);color:var(--on-acc)}
+.rth{display:flex;align-items:center;gap:14px}
+.rtg{flex:none;width:48px;height:48px;border-radius:16px;background:var(--accent-soft);color:var(--deep);display:flex;align-items:center;justify-content:center}
+.rtc.on .rtg{background:var(--panel);color:inherit}
+.rth b{display:block;font:700 20px/1.2 var(--disp);letter-spacing:-.01em}
+.rth small{display:block;font:500 14.5px/1.4 var(--sans);opacity:.85;margin-top:2px}
+.rtp{display:block;height:8px;border-radius:4px;background:#E9EBEF;overflow:hidden}
+.rtc.on .rtp{background:rgba(255,255,255,.5)}
+.rtp span{display:block;height:100%;border-radius:4px;background:var(--deep)}
+.rtn{display:flex;justify-content:space-between;font:600 14px var(--sans);margin-top:-6px}
+.gcard{background:var(--card);border-radius:22px;padding:16px 14px 14px;display:flex;flex-direction:column;gap:9px}
+.gr{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;min-height:22px}
+.gn{font:600 13.5px var(--sans)}
+.gm{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));font:600 11.5px var(--sans);color:var(--mute)}
+.gt{position:relative;height:22px;border-radius:6px;background:repeating-linear-gradient(90deg,var(--paper) 0 1px,transparent 1px calc(100% / 12))}
+.gb{position:absolute;top:4px;bottom:4px;border:0;padding:0;border-radius:7px;background:var(--accent);cursor:pointer}
+.gb.on{background:var(--deep)}
+.gnow{position:absolute;top:-2px;bottom:-2px;width:2px;border-radius:1px;background:var(--deep);pointer-events:none}
+.rtul{list-style:none;margin:0;padding:0;background:var(--card);border-radius:22px;overflow:hidden}
+.rtl{display:flex;align-items:center;gap:14px;width:100%;min-height:68px;padding:12px 16px;border:0;border-bottom:1px solid var(--rule);background:none;color:var(--ink);text-align:left;cursor:pointer}
+.rtul li:last-child .rtl{border-bottom:0}
+.rtd{flex:none;width:46px;display:flex;flex-direction:column;align-items:center;line-height:1.05}
+.rtd b{font:700 22px var(--disp)}.rtd small{font:600 12.5px var(--sans);color:var(--mute)}
+.rtm{flex:1;min-width:0}.rtm b{display:block;font:600 16px var(--sans)}.rtm small{display:block;font:500 14px/1.4 var(--sans);color:var(--mute);margin-top:2px}
+.rte{flex:none;font:600 13.5px/1.35 var(--sans);color:var(--mute);text-align:right}
+.rte.now{color:var(--deep);font-weight:700}
+/* ay takvimi */
+.ayh{margin-top:2px}
+.ayh .moon svg{margin:-8px -6px -8px 0}
+.ayh h1{font-size:28px}
+.ayh .cols{margin-top:16px}
+.ayh .cols h4{font:600 13px var(--sans);opacity:.85}
+.ayh .cols li{font:700 15px var(--sans)}
+.vnote{margin:14px 0 0;padding:12px 14px;border-radius:16px;background:var(--panel);font:600 14px/1.45 var(--sans)}
+.ayc{margin-top:22px;align-items:center}
+.ayc .mh{font-size:21px}
+.cal .d.am{height:56px;padding-top:8px}
+.cal .d.am .s{margin-top:6px}
+.mm .lit{fill:#FFFFFF;stroke:var(--rule);stroke-width:1.2}.mm .dk{fill:#3C4352}
+.cal .d.sel .mm .lit{stroke:none}.cal .d.sel .mm .dk{fill:var(--deep)}
+.mm.big .lit{fill:var(--accent);stroke:none}.mm.big .dk{fill:var(--deep);opacity:.85}
+.ring{border-color:var(--mute)}
+.ring.lg{position:static;display:inline-block;width:8px;height:8px;margin-right:4px;vertical-align:0}
+.phg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.phc{display:flex;align-items:center;gap:12px;padding:14px;border-radius:20px;background:var(--card)}
+.phc b{display:block;font:700 15px var(--sans)}.phc small{display:block;font:500 13.5px var(--sans);color:var(--mute);margin-top:1px}
+.sgr{cursor:default}
+.sgc{flex:none;width:40px;height:40px;border-radius:12px;background:var(--accent-soft);color:var(--deep);display:flex;align-items:center;justify-content:center;font-size:18px}
+.sgc.on{background:var(--accent)}
+.pcard.ayd{margin-top:14px}
+/* doğum haritası: büyük üçlü */
+.big3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0 4px}
+.big3>div{background:var(--card);border-radius:18px;padding:12px}
+.big3>div.on{background:var(--accent);color:var(--on-acc)}
+.big3 small{display:block;font:600 13px var(--sans);color:var(--mute)}.big3 .on small{color:inherit;opacity:.85}
+.big3 b{display:block;font:700 19px var(--disp);margin-top:2px}
+.wheelbox{margin-top:14px}
+/* sinastri */
+.sinp{display:flex;gap:14px;overflow-x:auto;margin:14px -16px 0;padding:4px 16px 6px;scrollbar-width:none}
+.sinp::-webkit-scrollbar{display:none}
+.sinp button{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:60px;border:0;background:none;padding:0;color:var(--ink);font:500 14px var(--sans);cursor:pointer}
+.sinp button>span{width:60px;height:60px;border-radius:30px;display:flex;align-items:center;justify-content:center;font:700 22px var(--disp)}
+.sinp button[aria-pressed="true"]{font-weight:700}
+.sinp button[aria-pressed="true"]>span{box-shadow:0 0 0 3px var(--paper),0 0 0 5px var(--deep)}
+.sinp .add>span{border:1.5px dashed var(--mute);color:var(--mute);font:400 26px var(--sans)}
+.sinp .add{color:var(--mute)}
+.sinc{background:var(--card);border-radius:26px;padding:20px;margin-top:14px;display:flex;flex-direction:column;gap:16px}
+.sinh{display:flex;align-items:center;gap:14px}
+.sinh>span:nth-child(2){flex:1;min-width:0}
+.sinh b{display:block;font:700 21px/1.2 var(--disp);letter-spacing:-.015em}.sinh small{display:block;font:500 14px var(--sans);color:var(--mute);margin-top:2px}
+.sinv{flex:none;display:flex}.sinv i{width:42px;height:42px;border-radius:21px}.sinv i+i{margin-left:-15px;mix-blend-mode:multiply}
+.ugh{display:flex;flex-direction:column;gap:8px}
+.ugl{display:flex;justify-content:space-between;font:600 15px var(--sans)}
+.ugs{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+.ugs i{height:10px;border-radius:5px;background:#E9EBEF}
+.ugs.g i.on{background:#2F9E5F}.ugs.r i.on{background:#D4553F}
+.ugk{margin-top:4px}
 </style>
 </head><body>
 <!-- İnce çizgili gezegen ikonları (20×20, çizgi 1,25). Sıra TN ile aynı: Güneş, Ay, Merkür, Venüs, Mars, Jüpiter, Satürn, Uranüs, Neptün, Plüton, Kuzey Düğümü, Yükselen, MC -->
@@ -2417,6 +2514,9 @@ const chvSvg='<svg class="chv" viewBox="0 0 18 18" aria-hidden="true"><path d="M
 const fmtOrb=o=>o.toLocaleString("tr-TR",{minimumFractionDigits:1,maximumFractionDigits:1})+"°";
 const isTodayYMD=(y,m,d)=>{const t=new Date();return t.getFullYear()===y&&t.getMonth()===m&&t.getDate()===d;};
 /* Ay evresi: ince çizgili daire, aydınlık yüz --accent-soft */
+function mMoon(e,S,cls){const c=S/2,r=S/2-1,wax=e<180,k=Math.cos(e*rad),rx=Math.abs(r*k),f=n=>n.toFixed(2),ts=wax?(k>0?0:1):(k>0?1:0);
+  const d=`M${f(c)},${f(c-r)} A${f(r)},${f(r)} 0 0 ${wax?0:1} ${f(c)},${f(c+r)} A${f(rx)},${f(r)} 0 0 ${ts} ${f(c)},${f(c-r)}Z`;
+  return`<svg class="${cls||"mm"}" viewBox="0 0 ${S} ${S}" width="${S}" height="${S}" aria-hidden="true"><circle class="lit" cx="${c}" cy="${c}" r="${f(r)}"/><path class="dk" d="${d}"/></svg>`;}
 function phaseIcon(e,S){const c=S/2,r=S/2-1,wax=e<180,k=Math.cos(e*rad),rx=Math.abs(r*k),f=n=>n.toFixed(2);
   const d=`M${f(c)},${f(c-r)} A${f(r)},${f(r)} 0 0 ${wax?1:0} ${f(c)},${f(c+r)} A${f(rx)},${f(r)} 0 0 ${wax?(k>0?0:1):(k>0?1:0)} ${f(c)},${f(c-r)}Z`;
   return`<svg class="ph" viewBox="0 0 ${S} ${S}" width="${S}" height="${S}" aria-hidden="true"><path d="${d}" fill="var(--accent-soft)" stroke="currentColor" stroke-width="1" stroke-linejoin="round"/><circle cx="${c}" cy="${c}" r="${f(r)}" fill="none" stroke="currentColor" stroke-width="1"/></svg>`;}
@@ -2504,28 +2604,53 @@ function topTransit(){const n=nat(P[0]);if(!n)return null;const td=new Date(),jd
 /* günün teması: hazır metin (SUM, Ay burcunun elementine göre) + varsa günün en belirgin transiti. Claude ile üretme 27 Kas 2026'da kaldırıldı. */
 function sumData(){const mi=moonInfo(jdOf(Date.now())),t=topTransit(),s=Object.assign({},SUM[mi.ms%4]);
   if(t)s.icgoru+=` Bugünün en belirgin etkisi: ${TN[t.i]} ${AS_SYM[t.k]} doğum ${TN[t.j]}.`;return{s,mi,t};}
-/* ═══ Ay takvimi ═══ */
+/* ═══ Ay takvimi (Tasarım v3) ═══ */
 function renderAy(){
-  const n=new Date(),s=sel.ay||(sel.ay={y:n.getFullYear(),m:n.getMonth(),d:n.getDate()}),mi=moonInfo(jdOf(n.getTime())),vn=vocNow();
+  const n=new Date(),s=sel.ay||(sel.ay={y:n.getFullYear(),m:n.getMonth(),d:n.getDate()}),nj=jdOf(n.getTime()),mi=moonInfo(nj),vn=vocNow(),ill=Math.round((1-Math.cos(mi.e*rad))/2*100);
   const off=(new Date(s.y,s.m,1).getDay()+6)%7,dn=new Date(s.y,s.m+1,0).getDate();let g=WD.map(x=>`<span class="wd">${x}</span>`).join("")+'<span class="out" aria-hidden="true"></span>'.repeat(off);
   for(let d=1;d<=dn;d++){const m2=moonInfo(dJd(s.y,s.m,d)),v=vocDay(s.y,s.m,d).length;
-    g+=`<button class="d${s.d===d?" sel":""}${isTodayYMD(s.y,s.m,d)?" today":""}" data-a="ayd" data-v="${d}" aria-label="${d} ${MON[s.m]}, ${m2.ph}${v?", Ay boşlukta":""}" aria-pressed="${s.d===d}">${d}<span class="s">${phaseIcon(m2.e,13)}</span>${v?'<u class="ring"></u>':""}</button>`;}
+    g+=`<button class="d am${s.d===d?" sel":""}${isTodayYMD(s.y,s.m,d)?" today":""}" data-a="ayd" data-v="${d}" aria-label="${d} ${MON[s.m]}, ${m2.ph}${v?", Ay boşlukta":""}" aria-pressed="${s.d===d}">${d}<span class="s">${mMoon(m2.e,16)}</span>${v?'<u class="ring"></u>':""}</button>`;}
   const ev=moonEv(s.y,s.m),det=s.d?ayDetail(s.y,s.m,s.d):"";
-  $("v-ay").innerHTML=back+`<section class="sec top"><h1>Ay takvimi<small>Bugün Ay ${SG[mi.ms]} burcunda · ${mi.ph}</small></h1>${vn?`<p class="note">Ay boşlukta: ${ft(vn.s)} – ${ft(vn.e)}. Bu sırada başlanan işler ve verilen sözler askıda kalabilir.</p>`:`<p class="meta">Ay şu an boşlukta değil.</p>`}</section>
-  <section class="sec"><div class="cal-head"><h2 class="mh">${MON[s.m]} ${s.y}</h2><div class="arrows"><button data-a="aynav" data-v="-1" aria-label="Önceki ay">‹</button><button data-a="aynav" data-v="1" aria-label="Sonraki ay">›</button></div></div>
-  <div class="cal">${g}</div><p class="legend"><span>${phaseIcon(90,12)} evre</span><span>○ Ay boşlukta olan gün</span></p></section>${det}
-  <section class="sec">${kick("02","Bu ayın evreleri")}${table(ev.filter(x=>x.n).map(x=>[new Date((x.t-2440587.5)*864e5).getDate()+" "+MON[s.m],x.n,ht(x.t)]))}<p class="sh3">Burç geçişleri</p>${table(ev.filter(x=>x.s!==undefined).map(x=>[dOf(x.t).getDate()+" "+MON[s.m],"Ay → "+SG[x.s],ht(x.t)]))}</section>`;
+  const fut=[...moonEv(n.getFullYear(),n.getMonth()),...moonEv(n.getMonth()===11?n.getFullYear()+1:n.getFullYear(),(n.getMonth()+1)%12)].filter(x=>x.t>nj);
+  const np=fut.find(x=>x.n),ns=fut.find(x=>x.s!==undefined),fdt2=j=>{const d=dOf(j);return d.getDate()+" "+MON[d.getMonth()];};
+  const EP={"Yeniay":2,"İlk dördün":90,"Dolunay":180,"Son dördün":270};
+  const curS=ev.filter(x=>x.s!==undefined&&x.t<=nj).pop();
+  $("v-ay").innerHTML=back+`<section class="sec top pt"><h1>Ay takvimi</h1></section>
+  <section class="hero2 ayh"><div class="moon"><div><h1>Ay bugün ${SGLOC[mi.ms]}</h1><p class="meta">${mi.ph}, %${ill} aydınlık</p></div>${moonArt(mi.e,96,mi.ph)}</div>
+  ${vn?`<p class="vnote">Ay boşlukta: ${ft(vn.s)} – ${ft(vn.e)}. Bu sırada başlanan işler ve verilen sözler askıda kalabilir.</p>`:""}
+  <div class="cols">${np?`<div><h4>Sıradaki evre</h4><ul><li>${np.n}, ${fdt2(np.t)}</li></ul></div>`:""}${ns?`<div><h4>${SG[ns.s]} burcuna geçiyor</h4><ul><li>${fdt2(ns.t)}, ${ht(ns.t)}</li></ul></div>`:""}</div></section>
+  <div class="cal-head ayc"><h2 class="mh">${MON[s.m]} ${s.y}</h2><div class="arrows"><button data-a="aynav" data-v="-1" aria-label="Önceki ay">‹</button><button data-a="aynav" data-v="1" aria-label="Sonraki ay">›</button></div></div>
+  <div class="cal">${g}</div><p class="legend"><span><u class="ring lg"></u>Ay'ın boşlukta olduğu saatler olan gün</span></p>${det}
+  <h2 class="h2s">Bu ayın evreleri</h2><div class="phg">${ev.filter(x=>x.n).map(x=>`<div class="phc">${mMoon(EP[x.n],36,"mm big")}<span><b>${x.n}</b><small>${fdt2(x.t)}, ${ht(x.t)}</small></span></div>`).join("")}</div>
+  <h2 class="h2s">Ay'ın burç geçişleri</h2><ul class="rtul">${ev.filter(x=>x.s!==undefined).map(x=>{const on=curS===x;return`<li><div class="rtl sgr"><span class="sgc${on?" on":""}" aria-hidden="true">${SGL[x.s]}</span><span class="rtm"><b>Ay ${SGLOC[x.s]}</b><small>${fdt2(x.t)}, ${ht(x.t)}</small></span>${on?'<span class="rte now">Şimdi</span>':""}</div></li>`;}).join("")}</ul>`;
 }
 function ayDetail(y,m,d){const mi=moonInfo(dJd(y,m,d)),ev=moonEv(y,m).filter(x=>dOf(x.t).getDate()===d),vr=vocDay(y,m,d);
-  return `<section class="sec">${kick("01",d+" "+MON[m])}<p class="lede"><b>Ay ${SG[mi.ms]} burcunda</b> · ${mi.ph}</p>${ev.map(x=>`<p class="meta">${ht(x.t)}: ${x.s!==undefined?"Ay "+SG[x.s]+" burcuna geçiyor.":x.n}</p>`).join("")}${vr.map(v=>`<p class="note">Ay boşlukta: ${ft(v.s)} – ${ft(v.e)}. Bu sırada verilen sözler ve başlanan işler askıda kalabilir.</p>`).join("")}<p class="body" style="margin-top:12px">${MN[mi.ms]}</p></section>`;}
+  return `<section class="pcard pad ayd"><h2 class="ph2">${d} ${MON[m]}</h2><p class="lede"><b>Ay ${SG[mi.ms]} burcunda</b>, ${mi.ph.toLocaleLowerCase("tr")}</p>${ev.map(x=>`<p class="meta">${ht(x.t)}: ${x.s!==undefined?"Ay "+SG[x.s]+" burcuna geçiyor.":x.n}</p>`).join("")}${vr.map(v=>`<p class="note">Ay boşlukta: ${ft(v.s)} – ${ft(v.e)}. Bu sırada verilen sözler ve başlanan işler askıda kalabilir.</p>`).join("")}<p class="body" style="margin-top:12px">${MN[mi.ms]}</p></section>`;}
 
-/* ═══ retro takvimi (açılır-kapanır satırlar) ═══ */
+/* ═══ retro takvimi (Tasarım v3): şu an retroda olanlar, 12 aylık çizelge, yaklaşanlar; dokununca yarım sayfa pencere ═══ */
+const fdS=j=>{const d=dOf(j);return d.getDate()+" "+MON[d.getMonth()];};
+const MSH=["Oca","Şub","Mar","Nis","May","Haz","Tem","Ağu","Eyl","Eki","Kas","Ara"];
+function rtSign(r){const pi=RB.find(x=>x[1]===r.name)[0],a=sg(pj(r.s)[pi]),b=sg(pj(r.e)[pi]);return{pi,txt:a!==b?`${SG[a]} ve ${SG[b]}`:`${SG[a]} burcunda`};}
+function rtOpen(i,from){const r=(sel.rtL||[])[i];if(!r)return;const n=nat(P[0]),{pi,txt}=rtSign(r);let hs=[];
+  if(n){for(let t=r.s;t<=r.e;t+=3){const h=houseOf(pj(Math.round(t))[pi],n.cusp);if(!hs.includes(h))hs.push(h);}const h2=houseOf(pj(r.e)[pi],n.cusp);if(!hs.includes(h2))hs.push(h2);}
+  shOpen("tsh",`${r.name} retrosu`,`<section><div class="bdg"><span class="badge">${fdS(r.s)} – ${fdS(r.e)} ${dOf(r.e).getFullYear()}</span><span class="badge">${txt}</span></div><p class="body">${r.txt}</p>${n?`<p class="body"><b>Doğum haritanızda:</b> ${hs.map(h=>`${h}. ev (${HK[h-1]})`).join(", ")} alanlarını tetikliyor. Bu konularda eski meseleler, geri dönen kişiler ve yeniden değerlendirmeler öne çıkabilir.</p>`:`<p class="meta">Doğum bilgisi eklerseniz hangi evlerinizi tetiklediğini gösteririm.</p>`}</section>`,from);}
 function renderRetro(){
-  const R=retros(Date.now()),nj=jdOf(Date.now()),n=nat(P[0]);
-  if(sel.rtFind){const f=sel.rtFind;sel.rt=R.findIndex(r=>r.name===f.name&&Math.abs(r.s-f.s)<2);if(sel.rt<0)sel.rt=null;sel.rtFind=null;}
-  $("v-retro").innerHTML=back+`<section class="sec top"><h1>Retro takvimi<small>Önümüzdeki bir yıl içindeki geri hareketler</small></h1></section><section class="sec"><ul class="acc-l">`+R.map((r,i)=>{const pi=RB.find(x=>x[1]===r.name)[0],a=sg(pj(r.s)[pi]),b=sg(pj(r.e)[pi]),act=r.s<=nj&&r.e>=nj,open=sel.rt===i;
-    let hs=[];if(n){for(let t=r.s;t<=r.e;t+=3){const h=houseOf(pj(Math.round(t))[pi],n.cusp);if(!hs.includes(h))hs.push(h);}const h2=houseOf(pj(r.e)[pi],n.cusp);if(!hs.includes(h2))hs.push(h2);}
-    return `<li><button class="acc-h" data-a="rt" data-v="${i}" aria-expanded="${open}" aria-controls="rtp-${i}"><span><span class="tt">${pI(pi,"pi xs")} ${r.name} retrosu${act?'<span class="pill">şu an</span>':""}</span><small>${dOf(r.s).getDate()} ${MON[dOf(r.s).getMonth()]} – ${dOf(r.e).getDate()} ${MON[dOf(r.e).getMonth()]} ${dOf(r.e).getFullYear()} · ${SG[a]}${a!==b?" → "+SG[b]:""} burcunda</small></span>${chvSvg}</button>${open?`<div class="acc-p in" id="rtp-${i}"><p class="body">${r.txt}</p>${n?`<p class="body"><b>Doğum haritanda:</b> ${hs.map(h=>`${h}. ev (${HK[h-1]})`).join(", ")} alanlarını tetikliyor. Bu konularda eski meseleler, geri dönen kişiler ve yeniden değerlendirmeler öne çıkabilir.</p>`:`<p class="meta">Doğum bilgisi eklersen hangi evlerini tetiklediğini gösteririm.</p>`}</div>`:""}</li>`;}).join("")+`</ul></section>`+(n?"":need);
+  const R=retros(Date.now()),nj=jdOf(Date.now()),n=nat(P[0]);sel.rtL=R;
+  let find=null;if(sel.rtFind){const f=sel.rtFind;find=R.findIndex(r=>r.name===f.name&&Math.abs(r.s-f.s)<2);sel.rtFind=null;}
+  const now=R.map((r,i)=>({r,i})).filter(o=>o.r.s<=nj&&o.r.e>=nj).sort((a,b)=>b.r.s-a.r.s);
+  const up=R.map((r,i)=>({r,i})).filter(o=>o.r.s>nj).slice(0,8);
+  const d0=new Date();d0.setDate(1);d0.setHours(0,0,0,0);const j0=jdOf(d0.getTime()),d1=new Date(d0);d1.setMonth(d1.getMonth()+12);const j1=jdOf(d1.getTime()),ps=j=>Math.max(0,Math.min(1,(j-j0)/(j1-j0)));
+  const card=(o,k)=>{const{pi,txt}=rtSign(o.r),tot=Math.round(o.r.e-o.r.s)+1,day=Math.max(1,Math.round(nj-o.r.s)+1),left=Math.max(0,Math.round(o.r.e-nj));
+    return`<button class="rtc${k?"":" on"}" data-a="rts" data-v="${o.i}"><span class="rth"><span class="rtg">${pI(pi,"pi lg")}</span><span><b>${o.r.name} retrosu</b><small>${fdS(o.r.s)} – ${fdS(o.r.e)}, ${txt}</small></span></span><span class="rtp" role="img" aria-label="${tot} günün ${day}. günü"><span style="width:${Math.round(day/tot*100)}%"></span></span><span class="rtn"><span>${day}. gün</span><span>${left} gün kaldı</span></span></button>`;};
+  const names=RB.map(x=>x[1]).filter(nm=>R.some(r=>r.name===nm&&r.e>=j0&&r.s<=j1));
+  const ax=[...Array(12).keys()].map(k=>{const d=new Date(d0);d.setMonth(d.getMonth()+k);return MON[d.getMonth()][0];}).map(x=>`<span>${x}</span>`).join("");
+  const gantt=names.map(nm=>`<div class="gr"><span class="gn">${nm}</span><span class="gt">${R.map((r,i)=>({r,i})).filter(o=>o.r.name===nm&&o.r.e>=j0&&o.r.s<=j1).map(o=>`<button class="gb${o.r.s<=nj&&o.r.e>=nj?" on":""}" data-a="rts" data-v="${o.i}" style="left:${(ps(o.r.s)*100).toFixed(2)}%;width:${Math.max(2,(ps(o.r.e)-ps(o.r.s))*100).toFixed(2)}%" aria-label="${nm} retrosu, ${fdS(o.r.s)} – ${fdS(o.r.e)}"></button>`).join("")}<i class="gnow" style="left:${(ps(nj)*100).toFixed(2)}%"></i></span></div>`).join("");
+  const row=o=>{const{txt}=rtSign(o.r),a=dOf(o.r.s),b=dOf(o.r.e);return`<li><button class="rtl" data-a="rts" data-v="${o.i}"><span class="rtd"><b>${a.getDate()}</b><small>${MSH[a.getMonth()]}</small></span><span class="rtm"><b>${o.r.name} retrosu</b><small>${txt}, ${Math.round(o.r.e-o.r.s)+1} gün</small></span><span class="rte">${b.getDate()} ${MSH[b.getMonth()]}<br>bitiyor</span></button></li>`;};
+  $("v-retro").innerHTML=back+`<section class="sec top pt"><h1>Retro takvimi<small>Gezegenlerin geri hareketleri, önümüzdeki 12 ay</small></h1></section>
+  ${now.length?`<h2 class="h2s">Şu an retroda</h2><div class="rtcs">${now.map(card).join("")}</div>`:""}
+  <h2 class="h2s">Yıl boyunca</h2><section class="gcard"><div class="gr gax"><span></span><span class="gm">${ax}</span></div>${gantt}</section>
+  ${up.length?`<h2 class="h2s">Yaklaşan</h2><ul class="rtul">${up.map(row).join("")}</ul>`:""}`+(n?"":need);
+  if(find!=null&&find>=0)setTimeout(()=>rtOpen(find),0);
 }
 /* takvim + yıllık */
 const sharp=x=>true;
@@ -2566,7 +2691,7 @@ function tsSheet(from){const t=sel.tk,n=nat(P[0]);if(!t||!t.d||!n)return;
 /* ═══ transit takvimi ═══ */
 function renderTakvim(){
   const t=sel.tk||(sel.tk={y:new Date().getFullYear(),m:new Date().getMonth(),mode:"ay",d:null,o:0}),n=nat(P[0]),ay=t.mode==="ay";
-  let h=`<section class="sec top"><div class="cal-head"><h1>${ay?MON[t.m]:t.y}<small>${ay?t.y+" · ":""}doğum haritana göre</small></h1><div class="arrows"><button data-a="tnav" data-v="-1" aria-label="${ay?"Önceki ay":"Önceki yıl"}">‹</button><button data-a="tnav" data-v="1" aria-label="${ay?"Sonraki ay":"Sonraki yıl"}">›</button></div></div>
+  let h=`<section class="sec top"><div class="cal-head"><h1>${ay?MON[t.m]:t.y}<small>${ay?t.y+", ":""}doğum haritanıza göre</small></h1><div class="arrows"><button data-a="tnav" data-v="-1" aria-label="${ay?"Önceki ay":"Önceki yıl"}">‹</button><button data-a="tnav" data-v="1" aria-label="${ay?"Sonraki ay":"Sonraki yıl"}">›</button></div></div>
   <div class="seg" role="group" aria-label="Görünüm"><button data-a="tmode" data-v="ay" aria-pressed="${ay}">Ay</button><button data-a="tmode" data-v="yil" aria-pressed="${!ay}">Yıl</button></div>`;
   h+=ay?monthHtml(t,n):yearHtml(t,n);if(!n)h+=need;$("v-takvim").innerHTML=h;
 }
@@ -2578,12 +2703,14 @@ function monthHtml(t,n){
   return `<div class="cal">${g}</div><p class="legend"><span><span class="g">▲</span> uyumlu açı başlıyor</span><span><span class="r">▼</span> zorlu açı başlıyor</span></p><p class="meta sm">Renkli günler, o gün yeni bir transitin başladığı günlerdir; güne dokununca o gün başlayan transitler ve süreleri pencerede açılır.</p></section>`;
 }
 function yearHtml(t,n){
-  if(!n)return"</section>";let h=`</section><section class="sec">${kick("01",t.y+" yılı")}<ul class="yl">`;
-  for(let m=0;m<12;m++){const dn=new Date(t.y,m+1,0).getDate(),bars=[],agg={};let pos=0,neg=0;
-    for(let d=1;d<=dn;d++){const r=dayScore(n,dJd(t.y,m,d));bars.push(r.w);if(r.g)pos++;if(r.b)neg++;r.ev.filter(sharp).forEach(x=>{const k=x.i+"-"+x.j+"-"+x.k,a=agg[k]||(agg[k]={x,d:[],s:0});a.d.push(d);a.s+=Math.abs(wt(x));});}
-    const top=Object.values(agg).sort((a,b)=>b.s-a.s).slice(0,2),bw=120/dn;
-    h+=`<li><button data-a="tm" data-v="${m}"><span class="ym">${MON[m]}<small><span class="g">▲</span> ${pos} · <span class="r">▼</span> ${neg}</small></span><svg viewBox="0 0 120 28" width="100%" height="28" preserveAspectRatio="none" aria-hidden="true">${bars.map((w,i)=>{const hh=Math.min(13,Math.abs(w)*9);return w?`<rect x="${i*bw}" y="${w>0?14-hh:14}" width="${bw*.7}" height="${Math.max(1,hh)}" fill="${w>0?GR:RD}"/>`:`<rect x="${i*bw}" y="13.5" width="${bw*.7}" height="1" fill="var(--rule)"/>`;}).join("")}</svg>${top.map(a=>`<span class="yt"><span class="${wt(a.x)>0?"g":"r"}">${wt(a.x)>0?"▲":"▼"}</span> ${a.d[0]}${a.d.length>1?"–"+a.d[a.d.length-1]:""} ${MON[m]}: ${TN[a.x.i]} ${AS_SYM[a.x.k]} doğum ${TN[a.x.j]}</span>`).join("")||`<span class="yt mu">Belirgin transit yok.</span>`}</button></li>`;}
-  return h+`</ul><p class="meta sm">Bir aya dokununca o ayın takvimi açılır. Kritik dönemler, doğum haritanla en güçlü açı yapan transitlerdir.</p></section>`;
+  if(!n)return"</section>";const now=new Date();
+  let h=`<p class="legend yleg"><span><i class="yd g"></i>Destekleyici açı başlıyor</span><span><i class="yd r"></i>Zorlayıcı</span></p></section><div class="ygrid">`;
+  for(let m=0;m<12;m++){const dn=new Date(t.y,m+1,0).getDate(),off=(new Date(t.y,m,1).getDay()+6)%7;let pos=0,neg=0,dots='<i class="yd e"></i>'.repeat(off);
+    for(let d=1;d<=dn;d++){const r=dayScore(n,dJd(t.y,m,d));if(r.g)pos++;if(r.b)neg++;
+      const c=r.g&&r.b?"b":r.g?"g":r.b?"r":"n",td=isTodayYMD(t.y,m,d);dots+=`<i class="yd ${c}${td?" td":""}"></i>`;}
+    const cur=now.getFullYear()===t.y&&now.getMonth()===m;
+    h+=`<button class="ymc${cur?" cur":""}" data-a="tm" data-v="${m}" aria-label="${MON[m]}: ${pos} gün destekleyici, ${neg} gün zorlayıcı açı başlıyor"><span class="ymh"><b>${MON[m]}</b><small><span class="g">▲ ${pos}</span><span class="r">▼ ${neg}</span></small></span><span class="ydots" aria-hidden="true">${dots}</span></button>`;}
+  return h+`</div><p class="meta sm" style="margin-top:14px">Bir aya dokununca o ayın takvimi açılır.</p>`;
 }
 
 /* ═══ çember: Yükselen solda, ince çizgiler, gezegenler ince ikonlarla (B varsa sinastri: dış halka) ═══ */
@@ -2624,8 +2751,9 @@ function renderHarita(){
   const hi=Math.min(sel.h||0,P.length-1),p=P[hi],A=nat(p),tab=sel.htab||"pl";
   /* kişi seçici: ilk kayıt kullanıcının kendisi ("Ben"); seçim oturum boyunca sel.h'de kalır, uygulama açılışında 0 */
   $("v-harita").innerHTML=back+`<div class="psel" role="group" aria-label="Kişi seç">${P.map((q,i)=>`<button data-a="hpick" data-v="${i}" aria-pressed="${i===hi}">${i===0?"Ben":esc(q.n)}</button>`).join("")}<button class="add" data-a="psheet" data-v="new">+ Ekle</button></div>
-    <div id="h-body"><section class="sec top"><div class="hhead"><h1>${esc(p.n)}<small>${esc(String(p.d).split("-").reverse().join("."))} · ${esc(p.t)} · ${esc(p.c)}</small></h1><button class="ghost" data-a="psheet" data-v="${esc(p.id)}">Düzenle</button></div>
-    <p class="meta"><b>Yükselen</b> ${SG[sg(A.cusp[0])]} ${dm(A.cusp[0])} · <b>MC</b> ${SG[sg(A.cusp[9])]} ${dm(A.cusp[9])} · Placidus evleri</p>
+    <div id="h-body"><section class="sec top"><div class="hhead"><h1>${esc(p.n)}<small>${esc(String(p.d).split("-").reverse().join("."))}, ${esc(p.t)}, ${esc(p.c)}</small></h1><button class="ghost" data-a="psheet" data-v="${esc(p.id)}">Düzenle</button></div>
+    <div class="big3"><div class="on"><small>Güneş</small><b>${SG[A.sun]}</b></div><div><small>Ay</small><b>${SG[sg(A.pos[1])]}</b></div><div><small>Yükselen</small><b>${SG[sg(A.cusp[0])]}</b></div></div>
+    <p class="meta">Yükselen ${dm(A.cusp[0])}, MC ${SG[sg(A.cusp[9])]} ${dm(A.cusp[9])}, Placidus evleri</p>
     <div class="wheelbox">${wheel(A)}</div></section>
   ${sumHtml(A)}
   <section class="sec" style="padding-top:0"><div class="tabsel" role="tablist" aria-label="Harita listesi">${[["pl","Gezegenler"],["ev","Evler"],["ac","Açılar"]].map(([k,t])=>`<button role="tab" id="tab-${k}" data-a="htab" data-v="${k}" aria-selected="${tab===k}" tabindex="${tab===k?0:-1}" aria-controls="h-panel">${t}</button>`).join("")}</div>
@@ -2716,7 +2844,7 @@ function hSum(v,from){const A=hA(),S=chartSum(A),[k,x]=v.split("-"),n=+x,names=L
 /* ═══ sinastri ═══ */
 function renderSin(){
   if(!P.length){$("v-sin").innerHTML=back+`<section class="sec top"><h1>Sinastri</h1></section>`+need;return;}
-  const others=P.slice(1);let h=back+`<section class="sec top"><h1>Sinastri<small>İki doğum haritasının karşılaştırması</small></h1>`;
+  const others=P.slice(1);let h=back+`<section class="sec top"><h1>Sinastri</h1>`;
   if(!others.length){$("v-sin").innerHTML=h+`</section><section class="sec">${kick("—","Kişi ekle")}<p class="body">Uyumu görmek için ikinci bir kişinin doğum bilgisi gerekli.</p><button class="btn" data-a="psheet" data-v="new">Kişi ekle</button></section>`;return;}
   const bi=Math.min(sel.s||0,others.length-1),A=nat(P[0]),B=nat(others[bi]);
   const pr=[];for(let i=0;i<10;i++)for(let j=0;j<10;j++){if(i>=7&&j>=7)continue;/* Ö-18: kuşak açıları (Uranüs–Neptün–Plüton kendi aralarında) puanda da çubuklarda da sayılmaz */let d=Math.abs(A.pos[i]-B.pos[j]);if(d>180)d=360-d;ASP.forEach((a,k)=>{const orb=Math.abs(d-a[1]);if(orb<=Math.min(6,a[2]))pr.push({i,j,k,orb,m:Math.min(6,a[2])});});}
@@ -2727,16 +2855,16 @@ function renderSin(){
   pr.forEach(x=>{const w=.3+.7*(1-x.orb/x.m);if(x.k===2||x.k===4){ug.na++;ug.ns+=w;}else{ug.pa++;ug.ps+=w;}});
   [[A,B],[B,A]].forEach(([X,Y])=>{for(let j=0;j<10;j++){const hh=houseOf(Y.pos[j],X.cusp);if(hh===1||hh===5||hh===7||hh===11){ug.pe++;ug.ps+=.5;}else if(hh===6||hh===8||hh===12){ug.ne++;ug.ns+=.5;}}});
   const ugv=s=>Math.round(100*(1-Math.exp(-s/12)))/10,f1=v=>v.toLocaleString("tr-TR",{minimumFractionDigits:1,maximumFractionDigits:1});
-  const ugBar=(nm2,v,c)=>`<div class="ugc"><b>${f1(v)}<small> /10</small></b><div class="ugt" role="img" aria-label="${nm2} 10 üzerinden ${f1(v)}"><div style="height:${v*10}%;background:var(${c})"></div></div><span>${nm2}</span></div>`;
-  const ugH=`<div>${kick("","Uyum ve Gerilim")}<div class="ug">${ugBar("Uyum",ugv(ug.ps),"--good")}${ugBar("Gerilim",ugv(ug.ns),"--bad")}</div>
-  <div class="ugk"><h3>Haritaların uyumu</h3><p><span class="g">Pozitif</span><span>${ug.pe} ev · ${ug.pa} gezegen açısı</span></p><p><span class="r">Negatif</span><span>${ug.ne} ev · ${ug.na} gezegen açısı</span></p></div></div>`;
+  const ugBar=(nm2,v,c)=>`<div class="ugh"><div class="ugl"><span>${nm2}</span><span>${f1(v)}/10</span></div><div class="ugs ${c}" role="img" aria-label="${nm2} 10 üzerinden ${f1(v)}">${[...Array(10).keys()].map(k=>`<i${k<Math.round(v)?' class="on"':""}></i>`).join("")}</div></div>`;
+  const ugH=`<div class="ugk"><h3>Haritaların uyumu</h3><p><span class="g">Pozitif</span><span>${ug.pe} ev, ${ug.pa} gezegen açısı</span></p><p><span class="r">Negatif</span><span>${ug.ne} ev, ${ug.na} gezegen açısı</span></p></div>`;
+  const sumC=`<section class="sinc"><div class="sinh"><span class="sinv" aria-hidden="true"><i style="background:var(--accent)"></i><i style="background:${PAL[B.sun][0]}"></i></span><span><b>Siz ve ${esc(others[bi].n)}</b><small>${SG[A.sun]} ve ${SG[B.sun]}</small></span><button class="ghost" data-a="psheet" data-v="${esc(others[bi].id)}">Düzenle</button></div>${ugBar("Uyum",ugv(ug.ps),"g")}${ugBar("Gerilim",ugv(ug.ns),"r")}</section>`;
   const L=synAsp(A,B),EV=synHouses(A,B);sel.sinL={L,EV,nm:others[bi].n};const tab=STABS.some(x=>x[0]===sel.stab)?sel.stab:"uyum";
   const evRow=(e,n)=>`<li><button class="hr" data-a="sev" data-v="${n}"><span class="ic">${pI(e.j)}</span><span><span class="nm">${synHT(e)}</span><small>${HN[e.h-1]}</small></span>${chrSvg}</button></li>`;
-  sel.sinP={uyum:ugH+`<div style="margin-top:26px">${kick("","Uyumluluk")}${bars}<p class="meta sm">Eğlence ve rehberlik amaçlıdır; ilişkinin kaderini belirlemez.</p></div>`,
+  sel.sinP={uyum:ugH+`<div style="margin-top:22px">${kick("","Uyumluluk")}${bars}<p class="meta sm">Eğlence ve rehberlik amaçlıdır; ilişkinin kaderini belirlemez.</p></div>`,
     ac:`<ul class="hl">${L.length?L.map((a,n)=>`<li><button class="hr ac" data-a="sac" data-v="${n}"><span><span class="nm">${pI(a[0],"pi xs")}${P2N[a[0]]}<span class="op" aria-label="${ASP[a[2]][0]}">${AS_SYM[a[2]]}</span>${pI(a[1],"pi xs")}onun ${P3N[a[1]]}</span><small>${ASP[a[2]][0]} · ${fmtOrb(a[3])}</small></span>${symG(isGood({k:a[2]}))}</button></li>`).join(""):`<li class="empty">Belirgin açı yok.</li>`}</ul>`,
     ev:`<p class="sh3" style="margin-top:4px">Onun gezegenleri sizin evlerinizde</p><ul class="hl">${EV.map((e,n)=>e.o?"":evRow(e,n)).join("")}</ul><p class="sh3">Sizin gezegenleriniz onun evlerinde</p><ul class="hl">${EV.map((e,n)=>e.o?evRow(e,n):"").join("")}</ul>`};
-  $("v-sin").innerHTML=h+`<div class="pick"><span class="chip">Sen</span><span class="mu">&amp;</span>${pSel("ssel",others,bi)}<button class="ghost" data-a="psheet" data-v="${esc(others[bi].id)}">Düzenle</button><button class="ghost" data-a="psheet" data-v="new">Ekle</button></div>
-  <div class="wheelbox">${wheel(A,B)}</div><p class="meta" style="text-align:center">İç halka: sen · dış halka: ${esc(others[bi].n)}</p></section>
+  $("v-sin").innerHTML=h+`<div class="sinp" role="group" aria-label="Kişi seç">${others.map((q,i)=>{const nq=nat(q),c=nq?PAL[nq.sun]:PAL0;return`<button data-a="spick" data-v="${i}" aria-pressed="${i===bi}"><span style="background:${c[1]};color:${c[2]}">${esc((q.n.trim()[0]||"?").toLocaleUpperCase("tr"))}</span>${esc(q.n)}</button>`;}).join("")}<button class="add" data-a="psheet" data-v="new"><span aria-hidden="true">+</span>Kişi ekle</button></div>
+  ${sumC}<div class="wheelbox">${wheel(A,B)}</div><p class="meta" style="text-align:center">İç halka: siz, dış halka: ${esc(others[bi].n)}</p></section>
   <section class="sec" style="padding-top:0"><div class="tabsel" role="tablist" aria-label="Sinastri bölümleri">${STABS.map(([k,t])=>`<button role="tab" id="stab-${k}" data-a="stab" data-v="${k}" aria-selected="${tab===k}" tabindex="${tab===k?0:-1}" aria-controls="s-panel">${t}</button>`).join("")}</div>
   <div id="s-panel" role="tabpanel" aria-labelledby="stab-${tab}" style="padding-top:8px;transition:opacity var(--m-snappy)">${sel.sinP[tab]}</div></section>`;
 }
@@ -2798,7 +2926,7 @@ const ACTS={
   tm:v=>{sel.tk.m=+v;sel.tk.mode="ay";sel.tk.d=null;renderTakvim();},
   tro:(v,b)=>{const x=(sel.homeSt||[])[+v],n=nat(P[0]);if(!x||!n)return;const d=new Date();trSheet([x],n,dJd(d.getFullYear(),d.getMonth(),d.getDate()),d.getFullYear(),d.getMonth(),d.getDate(),b);},
   htab:v=>hTab(v),hpick:v=>hPick(+v),stab:v=>sTab(v),
-  rtgo:v=>{const[name,s]=String(v).split("|");sel.rtFind={name,s:+s};go("retro");const b=document.querySelector('#v-retro .acc-h[aria-expanded="true"]');if(b){b.scrollIntoView({block:"center"});b.focus({preventScroll:true});}},
+  rtgo:v=>{const[name,s]=String(v).split("|");sel.rtFind={name,s:+s};go("retro");},rts:(v,t)=>rtOpen(+v,t),spick:v=>{sel.s=+v;renderSin();},
   htog:(v,b)=>{const i=+v,p=$("evp-"+i),on=!sel.hopen.has(i);if(!p)return;
     /* açılış: kısa solma + 4 px kayma; kapanış anında; yükseklik animasyonu yok */
     if(on){sel.hopen.add(i);p.hidden=false;p.classList.remove("in");p.getBoundingClientRect();p.classList.add("in");}else{sel.hopen.delete(i);p.hidden=true;}
