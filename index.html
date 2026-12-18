@@ -103,6 +103,16 @@ p{margin:0 0 8px}
 .kesf .k2{background:var(--t2)}.kesf .k2 svg{color:var(--t2i)}
 .kesf .k3{background:var(--t3)}.kesf .k3 svg{color:var(--t3i)}
 .kesf .k4{background:var(--t4)}.kesf .k4 svg{color:var(--t4i)}
+/* uzun süreli transitler */
+.ltl{list-style:none;margin:0;padding:0;background:var(--card);border-radius:22px;overflow:hidden}
+.ltr{display:flex;align-items:center;gap:14px;width:100%;min-height:76px;padding:14px 16px;border:0;border-bottom:1px solid var(--rule);background:none;color:var(--ink);text-align:left;cursor:pointer;font:inherit}
+.ltl li:last-child .ltr{border-bottom:0}
+.ltr .ic{flex:none;width:30px;display:flex;justify-content:center}
+.ltm{flex:1;min-width:0}.ltm b{display:block;font:600 16px/1.3 var(--sans)}.ltm small{display:block;font:500 14px/1.4 var(--sans);color:var(--mute);margin-top:3px}
+.ltk{display:inline-block;margin-right:6px;font:700 12px var(--sans);padding:3px 9px;border-radius:10px;margin-top:6px}
+.ltk.g{background:var(--good-bg);color:var(--good)}.ltk.r{background:var(--bad-bg);color:var(--bad)}
+.ltb{display:block;height:5px;border-radius:3px;background:var(--paper2);margin-top:10px;overflow:hidden}.ltb i{display:block;height:5px;border-radius:3px;background:var(--accent)}
+.lth{margin:26px 0 10px}
 /* retro: ev ev yorumlar */
 .rt-h{list-style:none;margin:6px 0 0;padding:0}.rt-h li{padding:10px 0;border-top:1px solid var(--rule)}.rt-h b{display:block;font:700 14px var(--sans);color:var(--ink);margin-bottom:3px}.rt-h span{font:400 15px/1.5 var(--sans);color:var(--ink2)}
 /* blog kartı: sade */
@@ -525,6 +535,7 @@ input,select{border-radius:14px}
 <section id="v-welcome" class="hide"></section>
 <section id="v-home" class="hide"></section>
 <section id="v-menu" class="hide"></section>
+<section id="v-uzun" class="hide"></section>
 <section id="v-ay" class="hide"></section>
 <section id="v-retro" class="hide"></section>
 <section id="v-sin" class="hide"></section>
@@ -2581,10 +2592,12 @@ function renderMenu(){const jd=jdOf(Date.now()),mi=moonInfo(jd);let rt=[];try{rt
   <button class="mt big" data-a="go" data-v="ay"><span class="mph" aria-hidden="true">${ph}</span><span><b>Ay takvimi</b><small>Bugün Ay ${SG[mi.ms]} burcunda, ${mi.ph.toLocaleLowerCase("tr")}</small></span></button>
   <button class="mt" data-a="go" data-v="retro">${ic(1)}<span><b>Retro takvimi</b><small>${rt.length?esc(rt[0].txt):"Yaklaşan retroları gör"}</small></span></button>
   <button class="mt" data-a="go" data-v="harita">${ic(2)}<span><b>Doğum haritası</b><small>Gezegen, ev ve açılar</small></span></button>
-  <button class="mt wide" data-a="go" data-v="sin">${ic(3)}<span><b>Sinastri</b><small>${nO?nO+" kişiyle uyumunuz":"Bir kişi ekleyin, uyumunuzu görün"}</small></span></button></div>`;}
+  <button class="mt wide" data-a="go" data-v="sin">${ic(3)}<span><b>Sinastri</b><small>${nO?nO+" kişiyle uyumunuz":"Bir kişi ekleyin, uyumunuzu görün"}</small></span></button>
+  <button class="mt wide" data-a="go" data-v="uzun"><span class="mic"><svg viewBox="0 0 28 28" aria-hidden="true">${LT_IC}</svg></span><span><b>Uzun süreli transitler</b><small>${ltSub()}</small></span></button></div>`;}
 /* Keşfet kutuları: [ekran, ad, ince çizgi simge (28×28, kalınlık 1.8)] */
 const KESF=[["ay","Ay takvimi",'<path d="M17.5 4.5a9.5 9.5 0 1 0 6 12.5a7.5 7.5 0 0 1-6-12.5z"/>'],["retro","Retro takvimi",'<path d="M5 14a9 9 0 1 0 2.6-6.4"/><path d="M7.5 3.5v4.4h4.4"/><path d="M14 9.5V14l3 2"/>'],
   ["harita","Doğum haritası",'<circle cx="14" cy="14" r="10"/><circle cx="14" cy="14" r="4.5"/><path d="M4 14h5.5M18.5 14H24M14 4v5.5M14 18.5V24"/>'],["sin","Sinastri",'<circle cx="10.5" cy="14" r="6.5"/><circle cx="17.5" cy="14" r="6.5"/>']];
+const LT_IC='<path d="M4 8h13M4 14h20M4 20h9"/><circle cx="20" cy="8" r="2"/><circle cx="16" cy="20" r="2"/>';
 /* ana sayfa transit kartı: etiket, tarih · süre, cümle, 3 madde, "Tüm yorumu oku" (yarım sayfa pencere) */
 function trCardH(n,x,jd,i){const wn=winOf(n,x,jd),dt=trDur(wn),g=isGood(x),t=txGet(x),its=(t?t[1]:[SRCT[x.i]].concat(EFF[kind(x.k)].map(z=>rep(z,x.i,x.j)))).slice(0,3);
   return`<article class="tcard${i?"":" first"}"><div class="tch"><span class="tg ${g?"g":"r"}">${g?"Uyumlu açı":"Zorlayıcı açı"}</span><span class="td">${fdt(wn.lo)} – ${fdt(wn.hi)} · ${dt}</span></div>
@@ -2713,6 +2726,30 @@ function trSheet(list,n,jd,y,m,d,from){const lead=isTodayYMD(y,m,d)?"Bugün":"Bu
   shOpen("tsh",`${d} ${MON[m]} Transit Yorumu`,list.length?list.map(x=>trSection(n,x,jd,lead)).join(""):`<p class="lede">Bu gün doğum haritanızda yeni bir transit başlamıyor.</p>`,from);}
 function tsSheet(from){const t=sel.tk,n=nat(P[0]);if(!t||!t.d||!n)return;
   const jd=dJd(t.y,t.m,t.d),ev=dayScore(n,jd).ev.slice().sort((a,b)=>Math.abs(wt(b))-Math.abs(wt(a)));trSheet(ev,n,jd,t.y,t.m,t.d,from);}
+
+/* ═══ Uzun süreli transitler (18 Ara 2026): Jüpiter–Plüton'un doğum haritasına açıları tek yerde.
+   Şu an etkili olanlar (bitişe göre) + önümüzdeki 12 ayda başlayacaklar. Pencere/isabet hesapları transit takvimiyle aynı (winOf). ═══ */
+const LT_SL=[5,6,7,8,9];
+function ltCalc(){const n=nat(P[0]);if(!n)return null;const td=new Date(),j0=dJd(td.getFullYear(),td.getMonth(),td.getDate());
+  if(sel.ltc&&sel.ltc.j0===j0&&sel.ltc.pid===P[0].id)return sel.ltc;
+  const seen=new Set(),now=[],soon=[],key=x=>x.i+"|"+x.j+"|"+x.k;
+  evAt(n,j0).filter(x=>LT_SL.includes(x.i)).forEach(x=>{if(seen.has(key(x)))return;seen.add(key(x));const w=winOf(n,x,j0);now.push({x,w});});
+  for(let d=1;d<=365;d++)evAt(n,j0+d).filter(x=>LT_SL.includes(x.i)).forEach(x=>{if(seen.has(key(x)))return;seen.add(key(x));const w=winOf(n,x,j0+d);(w.lo<=j0?now:soon).push({x,w});});
+  now.sort((a,b)=>a.w.hi-b.w.hi);soon.sort((a,b)=>a.w.lo-b.w.lo);
+  return sel.ltc={j0,pid:P[0].id,now,soon,all:now.concat(soon)};}
+const ltSub=()=>{const c=sel.ltc;return c&&c.pid===(P[0]||{}).id?(c.now.length?c.now.length+" uzun transit şu an etkili":"Şu an etkili uzun transit yok"):"Aylarca süren açılar tek yerde";};
+function ltRow(e,idx,j0,on){const{x,w}=e,g=isGood(x),pr=on?Math.min(1,Math.max(0,(j0-w.lo)/Math.max(1,w.hi-w.lo))):0,kal=Math.max(0,w.hi-j0);
+  return`<li><button class="ltr" data-a="lto" data-v="${idx}"><span class="ic">${pI(x.i)}</span><span class="ltm"><b>${TN[x.i]}, doğum ${TN[x.j]} ile ${ASP[x.k][0].toLocaleLowerCase("tr")}</b>
+  <small>${fdt(w.lo)} – ${fdt(w.hi)}, ${on?"bitmesine "+durTxt(kal):"toplam "+durTxt(w.days)}</small><span class="ltk ${g?"g":"r"}">${g?"Uyumlu açı":"Zorlayıcı açı"}</span>${on?`<span class="ltb" aria-hidden="true"><i style="width:${Math.round(pr*100)}%"></i></span>`:""}</span>${chrSvg}</button></li>`;}
+function renderUzun(){const v=$("v-uzun"),head=`<section class="sec top"><h1>Uzun süreli transitler<small>Jüpiter, Satürn, Uranüs, Neptün ve Plüton’un doğum haritanıza yaptığı açılar</small></h1>`;
+  if(!P.length){v.innerHTML=head+`</section>`+need;return;}
+  if(!sel.ltc||sel.ltc.pid!==P[0].id){v.innerHTML=head+`<p class="meta">Hesaplanıyor…</p></section>`;setTimeout(()=>{ltCalc();if(!$("v-uzun").classList.contains("hide"))renderUzun();},30);return;}
+  const c=ltCalc();
+  v.innerHTML=head+`<p class="body" style="margin-top:14px">Bu açılar aylarca, bazen yıllarca sürer ve hayatınızın arka planındaki büyük temaları gösterir. Birine dokununca yorumu açılır.</p></section>
+  <section class="sec" style="padding-top:0;border:0"><h2 class="h2s lth">Şu an etkili</h2>${c.now.length?`<ul class="ltl">${c.now.map((e,i)=>ltRow(e,i,c.j0,true)).join("")}</ul>`:`<p class="meta">Şu an etkisi süren uzun transit yok.</p>`}
+  <h2 class="h2s lth">Önümüzdeki 12 ayda başlayacak</h2>${c.soon.length?`<ul class="ltl">${c.soon.map((e,i)=>ltRow(e,c.now.length+i,c.j0,false)).join("")}</ul>`:`<p class="meta">Önümüzdeki 12 ayda yeni bir uzun transit başlamıyor.</p>`}</section>`;}
+function ltOpen(i,from){const c=sel.ltc,n=nat(P[0]);if(!c||!n||!c.all[i])return;const{x,w}=c.all[i];
+  shOpen("tsh",`${TN[x.i]} ve doğum ${TN[x.j]}`,trSection(n,x,Math.max(w.lo,Math.min(c.j0,w.hi)),w.lo>c.j0?"Bu dönemde":"Şu an"),from);}
 
 /* ═══ transit takvimi ═══ */
 function renderTakvim(){
@@ -2949,6 +2986,7 @@ const ACTS={
   tmode:v=>{sel.tk.mode=v;renderTakvim();},tnav:v=>{const t=sel.tk;if(t.mode==="yil")t.y+=+v;else{t.m+=+v;if(t.m<0){t.m=11;t.y--;}if(t.m>11){t.m=0;t.y++;}t.d=null;}renderTakvim();},
   tday:(v,b)=>{sel.tk.d=+v;document.querySelectorAll("#v-takvim .cal .d").forEach(x=>x.classList.toggle("sel",+x.dataset.v===+v));tsSheet(b);},
   tm:v=>{sel.tk.m=+v;sel.tk.mode="ay";sel.tk.d=null;renderTakvim();},
+  lto:(v,b)=>ltOpen(+v,b),
   tro:(v,b)=>{const x=(sel.homeSt||[])[+v],n=nat(P[0]);if(!x||!n)return;const d=new Date();trSheet([x],n,dJd(d.getFullYear(),d.getMonth(),d.getDate()),d.getFullYear(),d.getMonth(),d.getDate(),b);},
   htab:v=>hTab(v),hpick:v=>hPick(+v),stab:v=>sTab(v),
   rtgo:v=>{const[name,s]=String(v).split("|");sel.rtFind={name,s:+s};go("retro");},rts:(v,t)=>rtOpen(+v,t),spick:v=>{sel.s=+v;renderSin();},
@@ -2986,10 +3024,10 @@ $("pdel").onclick=()=>{if(!ed)return;const b=$("pdel");
     $("pe").textContent=`${ed.n} silinsin mi?`;
     clearTimeout(delT);delT=setTimeout(delReset,6000);return;}
   delReset();P=P.filter(p=>p!==ed);sv("astra-p2",P);shClose("sheet");syncTheme();go(P.length?V:"welcome");};
-const VIEWS=["welcome","home","menu","ay","retro","sin","harita","takvim","profil"],SUBT={home:"Günlük gökyüzü",menu:"Menü",ay:"Ay takvimi",retro:"Retro takvimi",sin:"Sinastri",harita:"Doğum haritası",takvim:"Transit takvimi",profil:"Profil"};
-const RN={welcome:renderWelcome,home:renderHome,menu:renderMenu,ay:renderAy,retro:renderRetro,sin:renderSin,harita:renderHarita,takvim:renderTakvim,profil:renderProfil};
+const VIEWS=["welcome","home","menu","ay","retro","sin","harita","uzun","takvim","profil"],SUBT={home:"Günlük gökyüzü",menu:"Menü",uzun:"Uzun transitler",ay:"Ay takvimi",retro:"Retro takvimi",sin:"Sinastri",harita:"Doğum haritası",takvim:"Transit takvimi",profil:"Profil"};
+const RN={welcome:renderWelcome,home:renderHome,menu:renderMenu,ay:renderAy,retro:renderRetro,sin:renderSin,harita:renderHarita,uzun:renderUzun,takvim:renderTakvim,profil:renderProfil};
 function go(v){if(!P.length&&!skip)v="welcome";V=v;VIEWS.forEach(x=>$("v-"+x).classList.toggle("hide",x!==v));const w=v==="welcome";$("hdr").classList.toggle("hide",w);$("tabs").classList.toggle("hide",w);
-  const cur=["ay","retro","sin","harita"].includes(v)?"menu":v;document.querySelectorAll("#tabs button").forEach(b=>b.dataset.v===cur?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
+  const cur=["ay","retro","sin","harita","uzun"].includes(v)?"menu":v;document.querySelectorAll("#tabs button").forEach(b=>b.dataset.v===cur?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
   $("sub").textContent=SUBT[v]||"";RN[v]();window.scrollTo(0,0);}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden){applyTheme();if(V==="home")renderHome();}});
 try{localStorage.removeItem("astra-mode");}catch(e){}
