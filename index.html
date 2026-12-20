@@ -540,6 +540,7 @@ input,select{border-radius:14px}
 <section id="v-retro" class="hide"></section>
 <section id="v-sin" class="hide"></section>
 <section id="v-harita" class="hide"></section>
+<section id="v-sr" class="hide"></section>
 <section id="v-takvim" class="hide"></section>
 <section id="v-profil" class="hide"></section>
 </main>
@@ -2105,6 +2106,27 @@ function nat(p){if(!p)return null;const k=[p.id,p.d,p.t,p.lat,p.lon,p.z].join("|
   const [y,mo,d]=p.d.split("-").map(Number),[hh,mi]=p.t.split(":").map(Number),off=offsetAt(p.z,y,mo,d,hh,mi),jd=(Date.UTC(y,mo-1,d,hh,mi)-off*36e5)/864e5+2440587.5,pos=planets(jd);
   const cusp=houses(jd,p.lat,p.lon);return NC[k]={p,jd,pos,pos2:[...pos,cusp[0],cusp[9]],cusp,sun:sg(pos[0])};}
 function syncTheme(){const n=nat(P[0]);sunSign=n?n.sun:null;applyTheme();}
+/* Güneş dönüşü (Solar Return): Güneş'in doğumdaki tam derecesine geri döndüğü an için çizilen harita.
+   Bu sürümde doğum yeri kullanılır (yer değiştirme/relocation henüz yok). */
+const SRN={};
+function sunRet(natalLon,year,bm,bd){
+  let jd=jdOf(Date.UTC(year,bm-1,bd,12,0,0));
+  for(let k=0;k<8;k++){const diff=((planets(jd)[0]-natalLon+540)%360)-180;if(Math.abs(diff)<1e-6)break;jd-=diff/0.9856002;}
+  return jd;
+}
+function srCalc(p,year){
+  if(!p)return null;const key=[p.id,p.d,p.t,p.lat,p.lon,year].join("|");if(SRN[key])return SRN[key];
+  const n=nat(p);if(!n)return null;const[by,bm,bd]=p.d.split("-").map(Number);
+  const jd=sunRet(n.pos[0],year,bm,bd),pos=planets(jd),cusp=houses(jd,p.lat,p.lon);
+  return SRN[key]={p,jd,pos,pos2:[...pos,cusp[0],cusp[9]],cusp,year,age:year-by};
+}
+function srDefY(p){const[,bm,bd]=p.d.split("-").map(Number),t=new Date(),y=t.getFullYear();
+  const passed=(t.getMonth()+1>bm)||(t.getMonth()+1===bm&&t.getDate()>=bd);return passed?y:y-1;}
+function srA(){if(!P.length)return null;const i=Math.min(sel.sr||0,P.length-1),p=P[i];
+  if(sel.srY==null||sel.srPid!==p.id){sel.srY=srDefY(p);sel.srPid=p.id;}return srCalc(p,sel.srY);}
+function srMoment(A){const d=dOf(A.jd);
+  try{return cap(d.toLocaleString("tr-TR",{timeZone:A.p.z,day:"numeric",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit"}));}
+  catch(e){return cap(d.toLocaleString("tr-TR",{day:"numeric",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit"}));}}
 /* ay bilgisi */
 function phase(e){return e<10||e>350?"Yeniay":e<80?"Büyüyen hilal":e<=100?"İlk dördün":e<170?"Büyüyen şişkin Ay":e<=190?"Dolunay":e<260?"Küçülen şişkin Ay":e<=280?"Son dördün":"Küçülen hilal";}
 const PE={"Yeniay":"🌑","Büyüyen hilal":"🌒","İlk dördün":"🌓","Büyüyen şişkin Ay":"🌔","Dolunay":"🌕","Küçülen şişkin Ay":"🌖","Son dördün":"🌗","Küçülen hilal":"🌘"};
@@ -2593,10 +2615,12 @@ function renderMenu(){const jd=jdOf(Date.now()),mi=moonInfo(jd);let rt=[];try{rt
   <button class="mt" data-a="go" data-v="retro">${ic(1)}<span><b>Retro takvimi</b><small>${rt.length?esc(rt[0].txt):"Yaklaşan retroları gör"}</small></span></button>
   <button class="mt" data-a="go" data-v="harita">${ic(2)}<span><b>Doğum haritası</b><small>Gezegen, ev ve açılar</small></span></button>
   <button class="mt wide" data-a="go" data-v="sin">${ic(3)}<span><b>Sinastri</b><small>${nO?nO+" kişiyle uyumunuz":"Bir kişi ekleyin, uyumunuzu görün"}</small></span></button>
+  <button class="mt" data-a="go" data-v="sr">${ic(4)}<span><b>Güneş dönüşü</b><small>Bu yılın teması</small></span></button>
   <button class="mt wide" data-a="go" data-v="uzun"><span class="mic"><svg viewBox="0 0 28 28" aria-hidden="true">${LT_IC}</svg></span><span><b>Uzun süreli transitler</b><small>${ltSub()}</small></span></button></div>`;}
 /* Keşfet kutuları: [ekran, ad, ince çizgi simge (28×28, kalınlık 1.8)] */
 const KESF=[["ay","Ay takvimi",'<path d="M17.5 4.5a9.5 9.5 0 1 0 6 12.5a7.5 7.5 0 0 1-6-12.5z"/>'],["retro","Retro takvimi",'<path d="M5 14a9 9 0 1 0 2.6-6.4"/><path d="M7.5 3.5v4.4h4.4"/><path d="M14 9.5V14l3 2"/>'],
-  ["harita","Doğum haritası",'<circle cx="14" cy="14" r="10"/><circle cx="14" cy="14" r="4.5"/><path d="M4 14h5.5M18.5 14H24M14 4v5.5M14 18.5V24"/>'],["sin","Sinastri",'<circle cx="10.5" cy="14" r="6.5"/><circle cx="17.5" cy="14" r="6.5"/>']];
+  ["harita","Doğum haritası",'<circle cx="14" cy="14" r="10"/><circle cx="14" cy="14" r="4.5"/><path d="M4 14h5.5M18.5 14H24M14 4v5.5M14 18.5V24"/>'],["sin","Sinastri",'<circle cx="10.5" cy="14" r="6.5"/><circle cx="17.5" cy="14" r="6.5"/>'],
+  ["sr","Güneş dönüşü",'<circle cx="14" cy="14" r="4"/><circle cx="14" cy="14" r="9.5" stroke-dasharray="2.6 2.6"/><path d="M14 3.3v3M12.3 4.6l1.7 1.7l1.7-1.7"/>']];
 const LT_IC='<path d="M4 8h13M4 14h20M4 20h9"/><circle cx="20" cy="8" r="2"/><circle cx="16" cy="20" r="2"/>';
 /* ana sayfa transit kartı: etiket, tarih · süre, cümle, 3 madde, "Tüm yorumu oku" (yarım sayfa pencere) */
 function trCardH(n,x,jd,i){const wn=winOf(n,x,jd),dt=trDur(wn),g=isGood(x),t=txGet(x),its=(t?t[1]:[SRCT[x.i]].concat(EFF[kind(x.k)].map(z=>rep(z,x.i,x.j)))).slice(0,3);
@@ -2903,6 +2927,52 @@ function hSum(v,from){const A=hA(),S=chartSum(A),[k,x]=v.split("-"),n=+x,names=L
   if(k==="ss")return shOpen("tsh",`${SG[n]} stelyumu`,`<p class="meta" style="margin:0 0 12px">${names(S.bs[n])}</p>${P_(LIB.stS[n])}`,from);
   if(k==="sh")return shOpen("tsh",`${n}. ev stelyumu`,`<p class="meta" style="margin:0 0 12px">${names(S.bh[n])}</p>${P_(LIB.stH[n-1])}`,from);}
 
+/* ═══ Güneş dönüşü (Solar Return): çember + Gezegenler · Evler · Açılar ═══
+   Hesaplama fonksiyonları (sunRet, srCalc, srDefY, srA, srMoment) nat() fonksiyonunun hemen altındadır.
+   Yorumlar LIB sözlüğü yerine PK/HK/SK anahtar kelimelerinden türetilir (doğum haritasının "eski biçim" yedek metniyle aynı mantık). */
+const ANGH=[0,3,6,9]; /* açısal evler: 1, 4, 7, 10 (0 tabanlı index) */
+const SR={
+  pl:A=>{const rx=rxOf(A);return A.pos2.map((l,i)=>{const s=sg(l);return`<li><button class="hr" data-a="srpl" data-v="${i}"><span class="ic">${pI(i)}</span><span><span class="nm">${TN[i]}</span><small>${dm(l)}</small></span><span class="right"><span class="tag"><span class="sgg" aria-hidden="true">${SGL[s]}</span>${SG[s]}</span>${rx[i]?'<span class="rx" aria-label="geri hareket">℞</span>':""}</span></button></li>`;}).join("");},
+  ev:A=>{const rx=rxOf(A);return A.cusp.map((c,i)=>{const s=sg(c),inH=inHouse(A,i),op=sel.sropen.has(i);
+    return`<li><button class="acc-h" data-a="srtog" data-v="${i}" aria-expanded="${op}" aria-controls="srevp-${i}"><span><span class="tt">${HN[i]}</span><small>${i+1}. ev · <span aria-hidden="true">${SGL[s]}</span> ${SG[s]}</small></span><span class="right">${inH.length?`<span class="pis" aria-label="Evdeki gezegenler: ${inH.map(k=>TN[k]).join(", ")}">${inH.map(k=>pI(k,"pi sm")).join("")}</span>`:""}${chvSvg}</span></button>
+    <div class="acc-p" id="srevp-${i}" role="group" aria-label="${HN[i]}"${op?"":" hidden"}><button class="sub" data-a="srhs" data-v="${i}"><span class="sg2" aria-hidden="true">${SGL[s]}</span><span><span class="nm2">${i+1}. ev · ${SG[s]}</span><small>evin burcu · ${dm(c)}</small></span><span></span>${chrSvg}</button>${
+      inH.length?inH.map(k=>{const ps=sg(A.pos[k]);return`<button class="sub" data-a="srpl" data-v="${k}"><span class="ic">${pI(k,"pi sm")}</span><span><span class="nm2">${TN[k]}${rx[k]?'<span class="rx" aria-label="geri hareket">℞</span>':""}</span><small>${dm(A.pos[k])}</small></span><span class="tag"><span class="sgg" aria-hidden="true">${SGL[ps]}</span>${SG[ps]}</span>${chrSvg}</button>`;}).join("")
+      :`<p class="empty">Bu evde gezegen yok.</p>`}</div></li>`;}).join("");},
+  ac:A=>{const L=aspectsAll(A.pos2);return L.length?L.map((a,n)=>`<li><button class="hr ac" data-a="srac" data-v="${n}"><span><span class="nm">${pI(a[0],"pi xs")}${TN[a[0]]}<span class="op" aria-label="${ASP[a[2]][0]}">${AS_SYM[a[2]]}</span>${pI(a[1],"pi xs")}${TN[a[1]]}</span><small>${ASP[a[2]][0]} · ${fmtOrb(a[3])}</small></span>${symG(isGood({k:a[2]}))}</button></li>`).join(""):`<li class="empty">Belirgin açı yok.</li>`;}
+};
+function renderSR(){
+  if(!P.length){$("v-sr").innerHTML=back+`<section class="sec top"><h1>Güneş dönüşü</h1></section>`+need;return;}
+  if(!sel.sropen)sel.sropen=new Set();
+  const si=Math.min(sel.sr||0,P.length-1),p=P[si],A=srA(),tab=sel.srtab||"pl";
+  if(!A){$("v-sr").innerHTML=back+`<section class="sec top"><h1>Güneş dönüşü</h1><p class="body">Bu kişi için hesaplanamadı.</p></section>`;return;}
+  $("v-sr").innerHTML=back+`<div class="psel" role="group" aria-label="Kişi seç">${P.map((q,i)=>`<button data-a="srpick" data-v="${i}" aria-pressed="${i===si}">${i===0?"Ben":esc(q.n)}</button>`).join("")}<button class="add" data-a="psheet" data-v="new">+ Ekle</button></div>
+  <div id="sr-body"><section class="sec top"><div class="hhead"><h1>${esc(p.n)} · ${A.age}. yaş<small>Güneş dönüşü, ${esc(p.c)}</small></h1><div class="arrows"><button data-a="srnav" data-v="-1" aria-label="Önceki yıl">‹</button><button data-a="srnav" data-v="1" aria-label="Sonraki yıl">›</button></div></div>
+  <p class="meta">Dönüş anı: ${srMoment(A)}</p>
+  <p class="body" style="margin-top:8px">Güneş dönüşü, Güneş'in doğumdaki tam derecesine geri döndüğü an için çizilen haritadır; bir sonraki doğum gününe kadar süren dönemin genel temalarını gösterir. Doğum yerinize göre hesaplanmıştır.</p>
+  <div class="big3"><div class="on"><small>Yükselen</small><b>${SG[sg(A.cusp[0])]}</b></div><div><small>MC</small><b>${SG[sg(A.cusp[9])]}</b></div><div><small>Güneş</small><b>${houseOf(A.pos[0],A.cusp)}. ev</b></div></div>
+  <div class="wheelbox">${wheel(A)}</div></section>
+  <section class="sec" style="padding-top:0"><div class="tabsel" role="tablist" aria-label="Güneş dönüşü listesi">${[["pl","Gezegenler"],["ev","Evler"],["ac","Açılar"]].map(([k,t])=>`<button role="tab" id="srtab-${k}" data-a="srtab" data-v="${k}" aria-selected="${tab===k}" tabindex="${tab===k?0:-1}" aria-controls="sr-panel">${t}</button>`).join("")}</div>
+  <ul class="hl" id="sr-panel" role="tabpanel" aria-labelledby="srtab-${tab}">${SR[tab](A)}</ul></section></div>`;
+}
+function srPick(i){if(!(i>=0&&i<P.length))return;sel.sr=i;sel.srY=null;sel.sropen=new Set();renderSR();}
+function srNav(d){const p=P[Math.min(sel.sr||0,P.length-1)];if(!p)return;sel.srY=(sel.srY==null?srDefY(p):sel.srY)+d;sel.sropen=new Set();renderSR();}
+function srTabFn(k,focus){sel.srtab=k;const A=srA();if(!A)return;const pn=$("sr-panel");if(!pn)return;
+  document.querySelectorAll("#v-sr [role=tab]").forEach(t=>{const on=t.dataset.v===k;t.setAttribute("aria-selected",on);t.tabIndex=on?0:-1;if(on&&focus)t.focus();});
+  pn.setAttribute("aria-labelledby","srtab-"+k);pn.innerHTML=SR[k](A);
+  pn.style.transition="none";pn.style.opacity="0";pn.getBoundingClientRect();pn.style.transition="";pn.style.opacity="1";}
+function srPlanet(i,from){const A=srA();if(!A)return;const l=A.pos2[i],s=sg(l),h=houseOf(l,A.cusp),rx=rxOf(A)[i],ang=ANGH.includes(h-1);
+  const title=i===11?`Yükselen ${SGLOC[s]}`:i===12?`MC ${SGLOC[s]}`:`${TN[i]} · ${SGLOC[s]}, ${h}. evde${rx?" ℞":""}`;
+  let b=`<p class="sh-ico">${pI(i,"pi lg")}</p><p class="meta" style="margin:0 0 12px">${dm(l)} ${SG[s]}${rx?" · geri hareket (℞)":""}</p>`;
+  if(i<11){b+=`<p class="lede">${TN[i]} bu yılki ${h}. evde: ${PK[i]} teması ${HK[h-1]} alanında öne çıkıyor.</p><p class="body">${SG[s]} burcundaki ${TN[i]}, ${SK[s]} bir tonla kendini gösterir.</p>`;
+    if(ang)b+=`<p class="note" style="margin-top:10px">Açısal evlerden biri (1, 4, 7, 10): bu yerleşim, güneş dönüşü yorumlamasında yılın en belirgin temalarından biri sayılır.</p>`;
+    if(rx)b+=`<p class="note" style="margin-top:10px">Güneş dönüşü anında geri harekette (℞): bu alandaki konular daha içe dönük, düşünülerek ve zamanla olgunlaşarak yaşanabilir.</p>`;}
+  else b+=`<p class="lede">${i===11?"Yılın genel tonu":"Yılın kariyer/yön teması"} ${SGLOC[s]}: ${SK[s]}.</p>`;
+  shOpen("tsh",title,b,from);}
+function srHouse(i,from){const A=srA();if(!A)return;const s=sg(A.cusp[i]),ang=ANGH.includes(i);
+  shOpen("tsh",`${i+1}. Ev · ${SG[s]}`,`<p class="sh-ico sg3" aria-hidden="true">${SGL[s]}</p><p class="meta" style="margin:0 0 12px">${HN[i]} · ${dm(A.cusp[i])} ${SG[s]}</p><p class="lede">${cap(HK[i])} alanına ${SK[s]} bir hava taşır.</p>${ang?'<p class="note" style="margin-top:10px">Açısal bir ev (1, 4, 7, 10): bu alan yıl boyunca öne çıkabilir.</p>':""}`,from);}
+function srAspect(n,from){const A=srA();if(!A)return;const a=aspectsAll(A.pos2)[n];if(!a)return;
+  shOpen("tsh",`${TN[a[0]]} ${ASP[a[2]][0].toLocaleLowerCase("tr")} ${TN[a[1]]}`,`<p class="meta" style="margin:0 0 12px">${symG(isGood({k:a[2]}))}${ASP[a[2]][0]} · orb ${fmtOrb(a[3])}</p><p class="lede">${rep(AT[a[2]],a[0],a[1])}</p>`,from);}
+
 /* ═══ sinastri ═══ */
 function renderSin(){
   if(!P.length){$("v-sin").innerHTML=back+`<section class="sec top"><h1>Sinastri</h1></section>`+need;return;}
@@ -2995,6 +3065,10 @@ const ACTS={
     if(on){sel.hopen.add(i);p.hidden=false;p.classList.remove("in");p.getBoundingClientRect();p.classList.add("in");}else{sel.hopen.delete(i);p.hidden=true;}
     b.setAttribute("aria-expanded",on);},
   hpl:(v,b)=>hPlanet(+v,b),hhs:(v,b)=>hHouse(+v,b),hac:(v,b)=>hAspect(+v,b),hsum:(v,b)=>hSum(v,b),sac:(v,b)=>sinAspect(+v,b),sev:(v,b)=>sinHouse(+v,b),
+  srpick:v=>srPick(+v),srnav:v=>srNav(+v),srtab:v=>srTabFn(v),srpl:(v,b)=>srPlanet(+v,b),srhs:(v,b)=>srHouse(+v,b),srac:(v,b)=>srAspect(+v,b),
+  srtog:(v,b)=>{const i=+v,p=$("srevp-"+i),on=!sel.sropen.has(i);if(!p)return;
+    if(on){sel.sropen.add(i);p.hidden=false;p.classList.remove("in");p.getBoundingClientRect();p.classList.add("in");}else{sel.sropen.delete(i);p.hidden=true;}
+    b.setAttribute("aria-expanded",on);},
 };
 document.addEventListener("click",e=>{
   const i=e.target.closest("#pcs [data-i]");
@@ -3002,8 +3076,8 @@ document.addEventListener("click",e=>{
   const t=e.target.closest("[data-a]");if(!t){if(!e.target.closest(".ac"))$("pcs").classList.add("hide");return;}
   if(t.tagName==="A")e.preventDefault();ACTS[t.dataset.a](t.dataset.v,t);});
 /* harita sekmeleri: sol/sağ ok tuşları */
-document.addEventListener("keydown",e=>{const t=e.target.closest&&e.target.closest('#v-harita [role="tab"], #v-sin [role="tab"]');if(!t)return;const d=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0;if(!d)return;
-  e.preventDefault();const sn=!!t.closest("#v-sin"),ks=sn?STABS.map(x=>x[0]):["pl","ev","ac"],nx=ks[(ks.indexOf(t.dataset.v)+d+3)%3];sn?sTab(nx,true):hTab(nx,true);});
+document.addEventListener("keydown",e=>{const t=e.target.closest&&e.target.closest('#v-harita [role="tab"], #v-sin [role="tab"], #v-sr [role="tab"]');if(!t)return;const d=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0;if(!d)return;
+  e.preventDefault();const sn=!!t.closest("#v-sin"),sr=!!t.closest("#v-sr"),ks=sn?STABS.map(x=>x[0]):["pl","ev","ac"],nx=ks[(ks.indexOf(t.dataset.v)+d+3)%3];sn?sTab(nx,true):sr?srTabFn(nx,true):hTab(nx,true);});
 document.addEventListener("change",e=>{if(e.target.id==="ssel"){sel.s=+e.target.value;renderSin();}});
 $("pc").oninput=()=>{pick=null;const raw=$("pc").value.trim(),q=nz(raw),b=$("pcs");if(!q){b.classList.add("hide");return;}
   const L=CITY.map((c,i)=>[c,i,nz(c[0])]).filter(x=>x[2].includes(q)).sort((a,b)=>b[2].startsWith(q)-a[2].startsWith(q)).slice(0,6);
@@ -3024,10 +3098,10 @@ $("pdel").onclick=()=>{if(!ed)return;const b=$("pdel");
     $("pe").textContent=`${ed.n} silinsin mi?`;
     clearTimeout(delT);delT=setTimeout(delReset,6000);return;}
   delReset();P=P.filter(p=>p!==ed);sv("astra-p2",P);shClose("sheet");syncTheme();go(P.length?V:"welcome");};
-const VIEWS=["welcome","home","menu","ay","retro","sin","harita","uzun","takvim","profil"],SUBT={home:"Günlük gökyüzü",menu:"Menü",uzun:"Uzun transitler",ay:"Ay takvimi",retro:"Retro takvimi",sin:"Sinastri",harita:"Doğum haritası",takvim:"Transit takvimi",profil:"Profil"};
-const RN={welcome:renderWelcome,home:renderHome,menu:renderMenu,ay:renderAy,retro:renderRetro,sin:renderSin,harita:renderHarita,uzun:renderUzun,takvim:renderTakvim,profil:renderProfil};
+const VIEWS=["welcome","home","menu","ay","retro","sin","harita","sr","uzun","takvim","profil"],SUBT={home:"Günlük gökyüzü",menu:"Menü",uzun:"Uzun transitler",ay:"Ay takvimi",retro:"Retro takvimi",sin:"Sinastri",harita:"Doğum haritası",sr:"Güneş dönüşü",takvim:"Transit takvimi",profil:"Profil"};
+const RN={welcome:renderWelcome,home:renderHome,menu:renderMenu,ay:renderAy,retro:renderRetro,sin:renderSin,harita:renderHarita,sr:renderSR,uzun:renderUzun,takvim:renderTakvim,profil:renderProfil};
 function go(v){if(!P.length&&!skip)v="welcome";V=v;VIEWS.forEach(x=>$("v-"+x).classList.toggle("hide",x!==v));const w=v==="welcome";$("hdr").classList.toggle("hide",w);$("tabs").classList.toggle("hide",w);
-  const cur=["ay","retro","sin","harita","uzun"].includes(v)?"menu":v;document.querySelectorAll("#tabs button").forEach(b=>b.dataset.v===cur?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
+  const cur=["ay","retro","sin","harita","sr","uzun"].includes(v)?"menu":v;document.querySelectorAll("#tabs button").forEach(b=>b.dataset.v===cur?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
   $("sub").textContent=SUBT[v]||"";RN[v]();window.scrollTo(0,0);}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden){applyTheme();if(V==="home")renderHome();}});
 try{localStorage.removeItem("astra-mode");}catch(e){}
