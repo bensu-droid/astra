@@ -42,4 +42,4 @@ Hareket eden gezegenlerin (transit) natal noktalara yaptığı açılar; bunlar�
 - Yorum metni için `yorum-yazimi` skill'ini kullan.
 
 ## Kaynak notu
-Astra bilgi bankası F modülünden (Transit) özetlendi. Bilgi bankasının tamamı bu depoda değil.
+Ayrıntı için: `knowledge/transits/` (temeller, Satürn/Jüpiter/Chiron dönüşleri, orta yaş kümesi), orb tartışması için `knowledge/aspects/aspects_rules.json`. Hesaplama testleri: `knowledge/_audit_2026-12-21/`.

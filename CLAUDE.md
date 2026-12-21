@@ -37,6 +37,7 @@ Astra, Türkçe bir Batı astrolojisi uygulaması. Kullanıcısı ve sahibi Bens
 - Elle kontrol etmek için: `node .claude/hooks/sozdizimi-kontrol.mjs index.html`
 - Commit mesajları Türkçe; neyin neden değiştiğini anlatır.
 
-## Uzmanlık skill'leri
+## Uzmanlık skill'leri ve bilgi bankası
 
-Natal, transit, Solar Return, rektifikasyon, sinastri, prediktif teknikler ve yorum yazımı için ayrı skill'ler var. İş bunlardan birine giriyorsa ilgili skill'i kullan.
+- Natal, transit, Solar Return, rektifikasyon, sinastri, prediktif teknikler ve yorum yazımı için ayrı skill'ler var. İş bunlardan birine giriyorsa ilgili skill'i kullan.
+- Ayrıntılı bilgi `knowledge/` klasöründeki bilgi bankasında (A–J modülleri, rektifikasyon, araştırma yöntemi). Otomatik yüklenmez; skill'deki özet yetmediğinde önce `knowledge/INDEX.md` dosyasını, sonra yalnızca ilgili dosyayı oku. Bütün klasörü okuma.

@@ -38,4 +38,4 @@ Kapsam dışı: zamanlama (transit, ilerletme, profeksiyon). Bunlar için `trans
 - Teknik bir kuraldan emin değilsen kesin gibi yazma; "kaynaklar arasında farklılık var" de ya da `kaynak-arastirmaci` ajanına araştırt.
 
 ## Kaynak notu
-Bu bilgiler Bensu için hazırlanan Astra bilgi bankasının A–E ve I modüllerinden özetlendi. Bilgi bankasının tamamı bu depoda değil. Daha ayrıntılı bir kurala ihtiyaç varsa bunu Bensu'ya söyle.
+Ayrıntı için (gerektiğinde, yalnızca ilgili dosyayı oku): `knowledge/natal/`, `knowledge/planets/`, `knowledge/signs/`, `knowledge/houses/`, `knowledge/aspects/`, geleneksel kurallar için `knowledge/traditional/` (sect, yöneticilik, Whole Sign). Dizin: `knowledge/INDEX.md`.

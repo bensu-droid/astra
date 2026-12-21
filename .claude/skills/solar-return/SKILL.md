@@ -52,4 +52,4 @@ Diğer evler için Bensu henüz not vermedi; mevcut metinler Claude tarafından 
 - Metin yazımında `yorum-yazimi` skill'ini kullan.
 
 ## Kaynak notu
-Astra bilgi bankası G modülü (Solar Return) ile Bensu'nun notlarından özetlendi.
+Ayrıntı için: `knowledge/predictive/solar_return.md` ve `.json`. Katmanlama için `knowledge/predictive/annual_profections.md`. 4. ev notları Bensu'nun kendi notlarıdır.

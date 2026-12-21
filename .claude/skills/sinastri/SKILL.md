@@ -37,4 +37,4 @@ description: Sinastri (iki kişinin haritalarının karşılaştırılması), co
 - Metinler için `yorum-yazimi` skill'ini kullan.
 
 ## Kaynak notu
-Astra bilgi bankası H modülünden (İlişki Astrolojisi) özetlendi. Robert Hand ve John Townley'nin composite kitaplarına doğrudan erişilemedi; bilgiler ikincil kaynaklardan.
+Ayrıntı için: `knowledge/relationships/` (synastry, composite_chart, davison_chart). Robert Hand ve John Townley'nin composite kitaplarına doğrudan erişilemedi; bilgiler ikincil kaynaklardan.

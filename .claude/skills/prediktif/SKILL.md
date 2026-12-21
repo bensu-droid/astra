@@ -43,4 +43,4 @@ Bu tekniklerin hiçbiri henüz uygulamada hesaplanmıyor. Uygulamada yalnızca t
 - Emin olunmayan bir kural varsa `kaynak-arastirmaci` ajanına araştırt.
 
 ## Kaynak notu
-Astra bilgi bankası G (Prediktif) ve J (İleri Teknikler) modüllerinden özetlendi. Valens'e ve klasik metinlere doğrudan erişilemedi; ikincil kaynaklardan aktarıldı.
+Ayrıntı için: `knowledge/predictive/` (profeksiyon, firdaria, secondary progression) ve `knowledge/advanced/` (solar arc, zodiacal releasing, midpoint, sabit yıldızlar). Valens'e ve klasik metinlere doğrudan erişilemedi; ikincil kaynaklardan aktarıldı.

@@ -58,4 +58,4 @@ Aşırı uyum (çok teknik, çok olay, geniş orb: her saate bir şey uyar), do�
 3. Solar arc ve primer direksiyonla ince ayar; kullanılan yöntem ekranda yazılı.
 
 ## Kaynak notu
-Astra bilgi bankası rektifikasyon modülünden (21 Ara 2026) özetlendi. Bu modülün kaynakları: The Astrology Podcast 169. bölüm, kerykeion.net, stellium ampirik raporu, Rodden derecelendirmesi, Wikipedia "Ascendant" ve "Primary direction".
+Ayrıntı için: `knowledge/rectification/rektifikasyon.md` (tam metin), `rectification.json`, `rektifikasyon_kaynakca.md` (R1–R17 kaynakları ve katmanları). Araştırma yöntemi: `knowledge/_method/arastirma_yontemi.md`.
