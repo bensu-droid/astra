@@ -1,0 +1,155 @@
+{
+  "_meta": {
+    "topic": "sect",
+    "module": "I. Geleneksel Batı Astrolojisi (Traditional Western Astrology)",
+    "last_verified": "2026-12-20",
+    "source_registry": {
+      "S1": {
+        "name": "Wikipedia - Astrology of sect",
+        "url": "en.wikipedia.org/wiki/Astrology_of_sect",
+        "type": "tertiary/encyclopedia"
+      },
+      "S2": {
+        "name": "Chris Brennan - Hellenistic Astrology: The Study of Fate and Fortune (kitap, ikincil aktarım yoluyla)",
+        "type": "book/primary_classic",
+        "note": "Doğrudan erişilmedi; christydabull.substack.com üzerinden ikincil özet aktarıldı"
+      },
+      "S3": {
+        "name": "The Astrology Podcast - TAP Ep.274: Sect in Astrology (Day and Night Charts)",
+        "url": "theastrologypodcast.com/transcripts/tap-ep-274-transcript-sect-in-astrology-day-and-night-charts",
+        "type": "secondary/professional_practitioner"
+      },
+      "S4": {
+        "name": "The Astrology Podcast - Brennan Sect slayt/PDF sunumu",
+        "url": "theastrologypodcast.com/slides/brennan-sect-astrology-podcast.pdf",
+        "type": "secondary/professional_practitioner"
+      },
+      "S5": {
+        "name": "Kepler College - Introduction to Sect W101 (ders notu)",
+        "url": "library.keplercollege.org/wp-content/uploads/2022/01/Introduction-to-Sect-W101-Wk5-1.pdf",
+        "type": "secondary/academic_teaching_material"
+      },
+      "S6": {
+        "name": "Jaguar Piano (Squarespace) - Sect in Classical Astrology",
+        "url": "jaguar-piano-2422.squarespace.com/articles-/sect-in-classical-astrology",
+        "type": "secondary/practitioner_blog"
+      },
+      "S7": {
+        "name": "Kerykeion.net - Introduction to Sect in Astrology",
+        "url": "kerykeion.net/content/learn-astrology/sect-introduction",
+        "type": "secondary/software_documentation"
+      },
+      "S8": {
+        "name": "Well+Good - Do You Have a Day or Night Astrological Chart?",
+        "url": "wellandgood.com/?p=1102339",
+        "type": "secondary/popular_press"
+      }
+    }
+  },
+  "definition": {
+    "text": "Sect (Latince 'secta', 'yol/fraksiyon' kökünden), Helenistik astrolojiden (MÖ 2. yüzyıl) gelen, yedi klasik gezegeni (Güneş, Ay ve 5 görünür gezegen) iki 'takıma' — gündüz (diurnal) ve gece (nocturnal) — ayıran temel bir doktrindir.",
+    "source_ids": [
+      "S1",
+      "S6",
+      "S7"
+    ]
+  },
+  "determining_chart_sect": {
+    "rule": "Bir doğum haritasının gündüz mü gece mi olduğu, doğum anında Güneş'in gerçek astronomik ufkun üzerinde mi altında mı olduğuna bakılarak belirlenir: Güneş'in doğum konumu (enlem/boylam) ve doğum anına göre hesaplanan gerçek irtifası (altitude) pozitifse gündüz (diurnal), negatifse gece (nocturnal) haritadır. Eşdeğer olarak: Güneş'in ekliptik boylamı, gerçek Yükselen-Alçalan ekseninin (Yükselen'in TAM DERECESİ esas alınarak) üst yayındaysa gündüz, alt yayındaysa gece haritasıdır.",
+    "source_ids": [
+      "S7"
+    ],
+    "correction_log": [
+      {
+        "date": "2026-12-20",
+        "previous_claim": "Güneş ufkun üzerindeyse (7-12. evler arasında, whole sign mantığıyla) gündüz; Güneş ufkun altındaysa (1-6. evler arasında) gece.",
+        "reason_for_correction": "Whole Sign ev numarasına indirgenmiş kural bir yaklaşıklıktır: Yükselen/Alçalan burcunun TAM DERECESİ dikkate alınmadığı için, Güneş Yükselen ile aynı burçta ama Yükselen derecesinin altındaysa (veya Alçalan ile aynı burçta ama üstündeyse) yanlış sect ataması yapılabilir. Doğru yöntem gerçek ufuk/irtifa hesabına (veya Yükselen'in tam derecesine göre üst/alt yay konumuna) dayanmalıdır.",
+        "corrected_by": "uzman denetimi (kullanıcı geri bildirimi), 2026-12-20",
+        "note": "Whole Sign ev numarası pratik bir kısayol olarak hâlâ referans verilebilir ama 'kesin belirleme yöntemi' olarak sunulmamalıdır."
+      }
+    ],
+    "full_algorithm_second_audit_2026_12_21": {
+      "steps": [
+        "1. Dogum aninin UTC'ye cevrilmesi.",
+        "2. O andaki Greenwich Ortalama Yildiz Zamani'nin (GMST) hesaplanmasi, doğum yerinin coğrafi boylamiyla toplanip Yerel Yildiz Zamani'nin (LST) bulunmasi.",
+        "3. Gunes'in ekliptik boylaminin, o anki egiklik (obliquity) acisi kullanilarak ekvatoral koordinatlara (RA/Dec) cevrilmesi.",
+        "4. Saat Acisi HA = LST - RA.",
+        "5. sin(irtifa) = sin(enlem)*sin(Dec) + cos(enlem)*cos(Dec)*cos(HA). Irtifa>0 gunduz, <0 gece."
+      ],
+      "source": "Meeus, Astronomical Algorithms, Ch.12 (GMST) + Ch.13 (koordinat donusumu)",
+      "tested_in": "ASTROLOGY_CALCULATION_TESTS.md (ikinci denetim, 2026-12-21) - Istanbul, 21 Haziran 2026 ornegi",
+      "refraction_and_boundary_case_decision": "Bu bilgi bankasi GEOMETRIK (refraksiyonsuz) gercek ufku esas alir (irtifa=0 esigi). 'Gorunur' dogus/batis tanimi (refraksiyon+yaricap, ~0.8333 derece duzeltme) FARKLI bir zaman uretir - test edilen ornekte ~5 dakika fark. Evrensel bir standart yoktur; bu bilgi bankasi yalnizca kendi tercihini beyan eder."
+    }
+  },
+  "planetary_sect_assignment": {
+    "diurnal_team": {
+      "members": [
+        "Güneş",
+        "Jüpiter",
+        "Satürn"
+      ],
+      "leader": "Güneş",
+      "source_ids": [
+        "S1",
+        "S3",
+        "S6"
+      ]
+    },
+    "nocturnal_team": {
+      "members": [
+        "Ay",
+        "Venüs",
+        "Mars"
+      ],
+      "leader": "Ay",
+      "source_ids": [
+        "S1",
+        "S3",
+        "S6"
+      ]
+    },
+    "mercury_special_case": {
+      "rule": "Merkür her iki takıma da kesin olarak ait değildir; durumu Güneş'e göre konumuna bağlıdır. Merkür Güneş'ten önce doğuyorsa (sabah yıldızı/oriental) gündüz takımına, Güneş'ten sonra doğuyorsa (akşam yıldızı/occidental) gece takımına geçici olarak dahil olur.",
+      "source_ids": [
+        "S1",
+        "S5",
+        "S7"
+      ]
+    },
+    "sect_symmetry_note": "Merkür hariç her takımda bir 'ışık' (luminary — Güneş veya Ay), bir 'hayırlı/benefik' gezegen (Jüpiter veya Venüs) ve bir 'zararlı/malefik' gezegen (Satürn veya Mars) bulunur; bu simetri doktrinin yapısal temelidir.",
+    "source_ids": [
+      "S3",
+      "S4"
+    ]
+  },
+  "mars_saturn_sect_puzzle": {
+    "note": "Mars'ın neden gece takımında, Satürn'ün neden gündüz takımında olduğu (ilk bakışta sezgisel görünmeyen bir eşleştirme) bazı öğretim kaynaklarında ayrı bir açıklama konusu olarak ele alınır; bu konudaki tam tarihsel/kozmolojik gerekçe kaynaklar arasında derinlemesine detaylandırılmamıştır ve bu modülde eksik olarak işaretlenmiştir.",
+    "is_gap": true,
+    "source_ids": [
+      "S5"
+    ]
+  },
+  "interpretive_function": {
+    "core_principle": "Sect doktrini temel olarak gezegenlerin hayırlı (benefik) veya zararlı (malefik) etkilerinin gücünü/niteliğini değerlendirmek için kullanılır.",
+    "in_sect_effect": "Bir gezegen kendi takımının 'iktidarda' olduğu bir haritada (yani kendi sect'ine uygun bir haritada) bulunduğunda 'sect'e uygun' (in sect / of the sect in favor) kabul edilir. Bu durumda: hayırlı gezegenler daha hayırlı, zararlı gezegenler daha az zararlı hale gelir.",
+    "out_of_sect_effect": "Bir gezegen kendi takımının karşıt olduğu bir haritada bulunduğunda 'sect dışı' (out of sect) kabul edilir. Bu durumda: hayırlı gezegenler daha az hayırlı, zararlı gezegenler daha zararlı hale gelir.",
+    "example": "Gündüz doğan biri için: Jüpiter (gündüz takımının hayırlısı) normalden daha olumlu etki gösterirken; Mars (gece takımının zararlısı, dolayısıyla bu grafikte sect dışı) normalden daha zorlayıcı/sert etki gösterebilir.",
+    "source_ids": [
+      "S3",
+      "S4",
+      "S6"
+    ]
+  },
+  "sect_light": {
+    "definition": "Haritanın 'ışığı' (sect light), gündüz haritalarında Güneş, gece haritalarında Ay'dır. Bu, sect takımının 'lideri' olarak kabul edilir.",
+    "source_ids": [
+      "S1"
+    ]
+  },
+  "modern_relevance_debate": {
+    "note": "Sect doktrininin modern (psikolojik/Rudhyarcı) astrolojide ne ölçüde geçerli veya anlamlı olduğu tartışma konusudur; bazı modern yazarlar bu doktrinin gereksiz veya fazla katı olduğunu düşünürken, geleneksel/Helenistik astrolojiye dönüş hareketi sect'i merkezi bir yorumlama aracı olarak yeniden canlandırmıştır. Bu modülde her iki görüş de taraf tutulmadan not edilmiştir.",
+    "source_ids": [
+      "S1"
+    ]
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "_meta": {
+    "topic": "composite_chart",
+    "module": "H. İlişki Astrolojisi (Relationship Astrology)",
+    "last_verified": "2026-12-20",
+    "methodological_note": "Composite chart hesaplama yönteminde (özellikle Ascendant/MC/ev hesaplaması) 'midpoint method' ve 'reference place method' arasında kaynaklar arası gerçek bir teknik ayrım vardır; bu iki yöntem farklı sonuçlar üretebilir. Bu belgede her iki yöntem de şeffaf biçimde sunulmuştur.",
+    "source_registry": {
+      "Co1": {"name": "Astro.com (Astrodienst) FAQ - Composite Chart, Midpoint-method", "url": "astro.com/cgi/h.cgi?f=gch&h=gch621", "type": "primary/institutional", "note": "Swiss Ephemeris'in geliştiricisi Astrodienst'in resmi teknik dökümantasyonu"},
+      "Co2": {"name": "Astro.com FAQ - Composite Chart Reference Place Method", "url": "astro.com/cgi/xa.cgi/faq/fq_fh_owtype_e.htm", "type": "primary/institutional"},
+      "Co3": {"name": "Astrotheme - The Composite Chart in Astrology", "url": "astrotheme.com/composite-chart-in-astrology.php", "type": "secondary/teaching_site"},
+      "Co4": {"name": "Robert Hand - Planets in Composite: Analyzing Human Relationships (1975/1997)", "type": "book/primary_classic", "note": "Composite tekniği üzerine yazılmış ilk büyük ders kitabı; doğrudan erişilmedi, ikincil kaynaklardan (Cafe Astrology kitap incelemesi) özetlendi"},
+      "Co5": {"name": "John Townley - The Composite Chart (1973) / Composite Charts: The Astrology of Relationships", "type": "book/primary_classic", "note": "Composite tekniğinin İngilizce konuşulan astroloji dünyasına tanıtıcısı olarak kabul edilir; doğrudan erişilmedi"},
+      "Co6": {"name": "Cafe Astrology - The Composite Chart (genel yorumlama)", "url": "cafeastrology.com/compositechart.html", "type": "secondary/teaching_site"},
+      "Co7": {"name": "Cafe Astrology - Composite Chart & Synastry (karşılaştırma)", "url": "cafeastrology.com/compositechartvssynastry.html", "type": "secondary/teaching_site"},
+      "Co8": {"name": "RoxyAPI - Composite Chart Houses: Why Two Calculators Disagree", "url": "roxyapi.com/blogs/composite-chart-house-cusps-midpoint-reference-place", "type": "tertiary/developer_blog", "note": "teknik geliştirici kaynağı; sayısal örnek teyit amaçlı kullanıldı, yorumlama kaynağı olarak kullanılmadı"},
+      "Co9": {"name": "Llewellyn Journal - Working with the Composite Chart", "url": "feedback.llewellyn.com/journal/print.php?id=2210", "type": "secondary/publisher_blog"},
+      "Co10": {"name": "Reinhold Ebertin / Hamburg School - Cosmobiology, midpoint theory (1920s)", "type": "historical/school_reference", "note": "augurine.com üzerinden ikincil aktarım; doğrudan erişilmedi"},
+      "Co11": {"name": "Astro.com FAQ - Composite chart genel kavramlar ve sınırlamalar", "url": "astro.com/cgi/xa.cgi/faq/fq_fh_compo_e.htm", "type": "primary/institutional"}
+    }
+  },
+  "definition": {
+    "text": "Composite chart, iki kişinin natal haritalarındaki karşılık gelen her noktanın (gezegenler, Ascendant, Midheaven, ev kavşakları) matematiksel orta noktası (midpoint) alınarak oluşturulan, ilişkinin kendisini temsil eden üçüncü/bağımsız bir harita türüdür.",
+    "distinction_from_synastry": "Synastry iki ayrı haritayı karşılaştırırken, composite chart iki haritayı tek bir haritada birleştirir; synastry 'iki kişinin birbirini nasıl tetiklediğini' gösterirken composite 'ilişkinin kendi başına bağımsız bir varlık olarak dinamiğini' gösterdiği iddia edilir.",
+    "source_ids": ["Co3", "Co4", "Co6", "Co11"]
+  },
+  "historical_origin": {
+    "text": "Composite chart tekniği Batı astrolojisinde nispeten yeni bir tekniktir (modern köken). John Townley, tekniği 1973'te 'The Composite Chart' kitabıyla İngilizce konuşulan astroloji camiasına tanıtan kişi olarak kabul edilir. Teorik temelleri 1920'lerde Hamburg Okulu'nun midpoint (orta nokta) çalışmalarına ve daha sonra Reinhold Ebertin'in kozmobiyoloji çerçevesine dayanır. Robert Hand'in 1975 tarihli 'Planets in Composite' kitabı, teknik üzerine yazılmış ilk kapsamlı ders kitabı olarak kabul edilir.",
+    "source_ids": ["Co3", "Co4", "Co5", "Co10"]
+  },
+  "calculation_method": {
+    "planet_midpoints": {
+      "method": "Her gezegen çifti için zodyak üzerindeki orta nokta (ecliptic midpoint) hesaplanır (örn. Kişi A'nın Güneşi 10° Koç'ta, Kişi B'nin Güneşi 20° Koç'ta ise composite Güneş 15° Koç'tadır).",
+      "ambiguity_case": "İki nokta arasında zodyak çemberinde her zaman iki olası orta nokta vardır (biri diğerinin 180° karşıtı). Astrologlar genellikle 'daha kısa yay' (shorter arc) üzerindeki orta noktayı tercih eder, ancak bazı yazılımlar/astrologlar doğal burç sırasını korumak için daha uzun yayı seçebilir; bu, farklı hesaplama araçlarının bazen farklı composite Güneş/Venüs gibi noktalar üretmesine yol açabilir.",
+      "source_ids": ["Co9", "Co4"]
+    },
+    "ascendant_mc_and_houses_two_methods": {
+      "midpoint_method": {
+        "description": "Ascendant, Midheaven ve tüm 12 ev kavşağı, gezegenler gibi composite noktalar olarak (yani iki natal değerin orta noktası alınarak) hesaplanır.",
+        "source_ids": ["Co1", "Co11"]
+      },
+      "reference_place_method": {
+        "description": "Önce composite MC, iki natal MC'nin orta noktası olarak hesaplanır. Ardından bu MC'den (ilgili sidereal zaman/ARMC üzerinden), seçilen bir 'referans yer'in coğrafi enlemi kullanılarak Ascendant ve ev kavşakları hesaplanır. Referans yer olarak genellikle ilişkinin 'gerçekleştiği' yer önerilir (örn. çiftin birlikte yaşadığı şehir).",
+        "source_ids": ["Co2", "Co11"]
+      },
+      "discrepancy_note": "İki yöntem aynı gezegen orta noktalarını üretse bile, Ascendant ve ev kavşaklarında birkaç dereceden onlarca dereceye kadar farklılık gösterebilir; bu nedenle aynı çift için iki farklı yazılım/astrolog farklı composite Ascendant/ev dağılımı bulabilir. Bu, projenin kalite kontrol standardı gereği şeffaf biçimde belirtilmelidir.",
+      "is_universal_standard": false,
+      "source_ids": ["Co8", "Co1", "Co2"]
+    }
+  },
+  "nature_of_the_chart": {
+    "not_a_real_astronomical_configuration": "Astro.com'un resmi açıklamasına göre composite chart gerçek bir gök cismi konfigürasyonuna karşılık gelmez; salt matematiksel bir kurgudur (mere mathematical construction). Bu nedenle normal bir natal harita gibi transit/astromap gibi tekniklerle doğrudan kullanılamaz.",
+    "source_ids": ["Co11"]
+  },
+  "interpretation_principles": {
+    "general_approach": "Composite chart, sanki bir bireyin natal haritasıymış gibi okunur (gezegenler, evler, açılar), ancak temsil ettiği şey bir birey değil ilişkinin kendisidir.",
+    "composite_ascendant": "İlişkinin dışa dönük kimliğini ve başkalarının ilişkiyi nasıl algıladığını gösterir.",
+    "house_emphasis_romantic": {
+      "1st_house": "İlişkinin genel kimliği/dışa yansıyan karakteri.",
+      "4th_house": "İlişkinin ev/aile kurma dinamiği.",
+      "5th_house": "Romantizm ve oyunbazlığın ilişkiye nasıl girdiği.",
+      "source_ids": ["Co6"]
+    },
+    "node_axis_significance": "Composite Ay Düğümleri ekseni, bazı astrologlarca ilişkinin 'amacı' veya 'kaderî' yönü olarak özel bir öneme sahip görülür (bu yorum tüm okullarca paylaşılmaz).",
+    "single_source_caveat_nodes": true,
+    "fatalistic_potential_claim": "Cafe Astrology'ye göre composite chart, synastry'nin gösteremediği daha 'kader benzeri' (fatalistic) potansiyelleri ve zorlukları işaret etmeye yardımcı olabilir. Bu iddia tek bir ikincil kaynağa (Cafe Astrology editoryal görüşü) dayanmaktadır ve evrensel bir astrolojik kanun olarak sunulmamalıdır.",
+    "single_source_caveat_fatalistic": true,
+    "source_ids": ["Co6", "Co7"]
+  },
+  "limitations": {
+    "cannot_be_used_as_natal_chart_for_transits_directly": "Composite chart gerçek bir zaman/yer anına karşılık gelmediği için, kendisine doğrudan transit veya astrocartography uygulamak metodolojik olarak tartışmalıdır (bu konuda Davison Relationship Chart farklı bir çözüm sunar, bkz. davison_chart.json).",
+    "can_contradict_synastry": "Astro.com resmi FAQ'una göre composite chart ile synastry chart birbirini doğrudan çelişebilir; bu iki teknik ilişkiye farklı açılardan baktığı için çelişkili sonuçlar normal kabul edilir, biri diğerini 'geçersiz kılmaz'.",
+    "source_ids": ["Co11"]
+  },
+  "progressed_composite": {
+    "note": "Composite chart'ın kendisi de ilerletilebilir (progressed composite chart) ve geçmiş/gelecek dönemlerdeki temaları işaret etmek için kullanılabilir. Bu, modülün kapsamı dışında bırakılan ileri bir tekniktir (bkz. eksikler_ve_belirsizlikler_relationship.md).",
+    "out_of_scope": true,
+    "source_ids": ["Co6", "Co1"]
+  }
+}

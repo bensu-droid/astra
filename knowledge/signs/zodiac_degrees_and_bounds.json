@@ -1,0 +1,100 @@
+{
+  "_meta": {
+    "description": "Burçların derece bazlı teknik alt sistemleri: yücelme/düşüş dereceleri, Mısır terimleri (Egyptian terms/bounds) ve dekanlar (Chaldean ve Triplicity/modern sistemleri). Tüm derece aralıkları başlangıç dahil, bitiş hariç kuralıyla verilmiştir (örn. '0-6' = 0°00' dahil, 6°00' hariç; bir sonraki aralık 6°00'dan başlar).",
+    "schema_version": "1.0",
+    "last_updated": "2026-12-18",
+    "degree_convention": "start_inclusive_end_exclusive"
+  },
+
+  "exaltation_degrees": {
+    "description": "Her klasik gezegenin yücelmede olduğu TAM derece (sadece burç değil). Düşüş dereceleri çoğu kaynakta 'karşıt burcun aynı derecesi' kabul edilir, ancak bu konvansiyonun kendisi de tartışmalıdır (bazı kaynaklar düşüş için ayrı/kesin bir derece belirtmez).",
+    "source_ids": ["D1", "D2", "D3"],
+    "planets": {
+      "sun": {"exaltation_sign": "Aries", "exaltation_degree": 19, "fall_sign": "Libra", "fall_degree_convention": 19, "variant_note": "Bazı ikincil kaynaklarda 10° olarak da anılır; en yaygın tekrarlanan değer 19°'dir (Porphyry ve çoğu modern ikincil kaynak)."},
+      "moon": {"exaltation_sign": "Taurus", "exaltation_degree": 3, "fall_sign": "Scorpio", "fall_degree_convention": 3, "variant_note": null},
+      "mercury": {"exaltation_sign": "Virgo", "exaltation_degree": 15, "fall_sign": "Pisces", "fall_degree_convention": 15, "variant_note": "Bkz. Gezegenler modülü — Merkür'ün Kova'da yücelmesi iddiası bu denetimde doğrulanamadı ve reddedildi; Başak tek doğrulanabilir yücelme burcudur."},
+      "venus": {"exaltation_sign": "Pisces", "exaltation_degree": 27, "fall_sign": "Virgo", "fall_degree_convention": 27, "variant_note": "Bir kaynakta 24° olarak da geçer (küçük kaynaklar arası fark); 27° daha sık tekrarlanır."},
+      "mars": {"exaltation_sign": "Capricorn", "exaltation_degree": 28, "fall_sign": "Cancer", "fall_degree_convention": 28, "variant_note": null},
+      "jupiter": {"exaltation_sign": "Cancer", "exaltation_degree": 15, "fall_sign": "Capricorn", "fall_degree_convention": 15, "variant_note": "Bir kaynakta 5° olarak da geçer — muhtemelen farklı bir antik gelenek (ör. Valens varyantı); bu bilgi bankası 15°'yi birincil, 5°'yi varyant olarak kaydeder."},
+      "saturn": {"exaltation_sign": "Libra", "exaltation_degree": 21, "fall_sign": "Aries", "fall_degree_convention": 21, "variant_note": "Bir kaynakta 20° olarak da geçer."}
+    },
+    "scholarly_disclaimer": "Porphyry (M.S. 3. yy) bu tam derecelerin NEDENİNİ açıklamaz — yalnızca listeler. Modern araştırmacılar bu sayıların kökeni üzerine çeşitli (doğrulanmamış) teoriler üretmiştir (ör. Ay-Güneş yücelme dereceleri arası açının Ülker (Pleiades) yıldız kümesiyle ilişkisi). Bu teoriler spekülatif olarak işaretlenmiştir, kesin bilgi değildir."
+  },
+
+  "egyptian_terms_bounds": {
+    "description": "Mısır kökenli 'terms' (bounds/sınırlar) sistemi: her burç, 5 eşit olmayan dilime bölünür ve her dilim Merkür/Venüs/Mars/Jüpiter/Satürn'den (Güneş ve Ay HARİÇ) birine atanır. Bu, essential dignity hiyerarşisinde triplicity'den sonra, decan/face'den önce gelen bir 'minor dignity'dir (+2 puan).",
+    "verification_status": "Aries, Taurus, Gemini, Cancer, Leo, Scorpio, Sagittarius için bu oturumda kerykeion.net üzerinden doğrudan doğrulanmıştır (bkz. source_ids D4). Virgo, Libra, Capricorn, Aquarius, Pisces için literatürde yaygın olarak tekrarlanan standart tablo kullanılmıştır ancak bu oturumda birincil kaynaktan derece derece yeniden doğrulanmamıştır — bu açıkça işaretlenmiştir, tahmin edilmemiştir.",
+    "source_ids": ["D4", "D5"],
+    "table": {
+      "aries": {"verified_this_session": true, "bounds": [{"ruler": "Jupiter", "range": [0, 6]}, {"ruler": "Venus", "range": [6, 12]}, {"ruler": "Mercury", "range": [12, 20]}, {"ruler": "Mars", "range": [20, 25]}, {"ruler": "Saturn", "range": [25, 30]}]},
+      "taurus": {"verified_this_session": true, "bounds": [{"ruler": "Venus", "range": [0, 8]}, {"ruler": "Mercury", "range": [8, 14]}, {"ruler": "Jupiter", "range": [14, 22]}, {"ruler": "Saturn", "range": [22, 27]}, {"ruler": "Mars", "range": [27, 30]}]},
+      "gemini": {"verified_this_session": true, "bounds": [{"ruler": "Mercury", "range": [0, 6]}, {"ruler": "Jupiter", "range": [6, 12]}, {"ruler": "Venus", "range": [12, 17]}, {"ruler": "Mars", "range": [17, 24]}, {"ruler": "Saturn", "range": [24, 30]}]},
+      "cancer": {"verified_this_session": true, "bounds": [{"ruler": "Mars", "range": [0, 7]}, {"ruler": "Venus", "range": [7, 13]}, {"ruler": "Mercury", "range": [13, 19]}, {"ruler": "Jupiter", "range": [19, 26]}, {"ruler": "Saturn", "range": [26, 30]}]},
+      "leo": {"verified_this_session": true, "bounds": [{"ruler": "Jupiter", "range": [0, 6]}, {"ruler": "Venus", "range": [6, 11]}, {"ruler": "Saturn", "range": [11, 18]}, {"ruler": "Mercury", "range": [18, 24]}, {"ruler": "Mars", "range": [24, 30]}]},
+      "virgo": {"verified_this_session": "partial", "note": "0-7 Mercury ve 7-17 Venus doğrudan görüldü; kalan üç dilim standart tablodan alındı, bu oturumda ayrıca doğrulanmadı.", "bounds": [{"ruler": "Mercury", "range": [0, 7]}, {"ruler": "Venus", "range": [7, 17]}, {"ruler": "Jupiter", "range": [17, 21]}, {"ruler": "Saturn", "range": [21, 28]}, {"ruler": "Mars", "range": [28, 30]}]},
+      "libra": {"verified_this_session": false, "note": "Standart literatür tablosu; bu oturumda derece derece yeniden doğrulanmadı.", "bounds": [{"ruler": "Saturn", "range": [0, 6]}, {"ruler": "Mercury", "range": [6, 14]}, {"ruler": "Jupiter", "range": [14, 21]}, {"ruler": "Venus", "range": [21, 28]}, {"ruler": "Mars", "range": [28, 30]}]},
+      "scorpio": {"verified_this_session": true, "bounds": [{"ruler": "Mars", "range": [0, 7]}, {"ruler": "Venus", "range": [7, 11]}, {"ruler": "Mercury", "range": [11, 19]}, {"ruler": "Jupiter", "range": [19, 24]}, {"ruler": "Saturn", "range": [24, 30]}]},
+      "sagittarius": {"verified_this_session": true, "bounds": [{"ruler": "Jupiter", "range": [0, 12]}, {"ruler": "Venus", "range": [12, 17]}, {"ruler": "Mercury", "range": [17, 21]}, {"ruler": "Saturn", "range": [21, 26]}, {"ruler": "Mars", "range": [26, 30]}]},
+      "capricorn": {"verified_this_session": false, "note": "Standart literatür tablosu; bu oturumda derece derece yeniden doğrulanmadı.", "bounds": [{"ruler": "Mercury", "range": [0, 7]}, {"ruler": "Jupiter", "range": [7, 14]}, {"ruler": "Venus", "range": [14, 22]}, {"ruler": "Saturn", "range": [22, 26]}, {"ruler": "Mars", "range": [26, 30]}]},
+      "aquarius": {"verified_this_session": false, "note": "Standart literatür tablosu; bu oturumda derece derece yeniden doğrulanmadı.", "bounds": [{"ruler": "Mercury", "range": [0, 7]}, {"ruler": "Venus", "range": [7, 13]}, {"ruler": "Jupiter", "range": [13, 20]}, {"ruler": "Mars", "range": [20, 25]}, {"ruler": "Saturn", "range": [25, 30]}]},
+      "pisces": {"verified_this_session": false, "note": "Standart literatür tablosu; bu oturumda derece derece yeniden doğrulanmadı.", "bounds": [{"ruler": "Venus", "range": [0, 12]}, {"ruler": "Jupiter", "range": [12, 16]}, {"ruler": "Mercury", "range": [16, 19]}, {"ruler": "Mars", "range": [19, 28]}, {"ruler": "Saturn", "range": [28, 30]}]}
+    },
+    "ptolemaic_variant_note": "Ptolemy, Tetrabiblos'ta (sacred-texts.com/astro/ptb/ptb27.htm) 'Mısır terimlerini' eleştirip kendi düzenlemesini önerir (bazı sınırlarda farklı derece/gezegen sırası). Bu, yukarıdaki 'Egyptian/Lilly/Valens' tablosundan AYRI bir varyanttır ve bu bilgi bankasında henüz ayrı bir tablo olarak işlenmemiştir — eksiklik olarak kaydedilmiştir (bkz. eksikler_ve_belirsizlikler.md)."
+  },
+
+  "decans": {
+    "description": "Her burç 3 dekana (10'ar derecelik dilimlere) bölünür. İKİ FARKLI, birbirine karıştırılmaması gereken sistem mevcuttur.",
+    "source_ids": ["D6", "D7", "D8"],
+
+    "chaldean_system": {
+      "name": "Chaldean (Geleneksel) Dekan Sistemi",
+      "description": "Dekan yöneticileri, gezegenlerin Chaldean sırasına (Satürn, Jüpiter, Mars, Güneş, Venüs, Merkür, Ay — jeosentrik hıza göre en yavaştan en hızlıya) göre, Koç'un 1. dekanından başlayarak Mars ile, kesintisiz biçimde tüm zodyak boyunca döngüsel olarak atanır.",
+      "cycle_start_note": "Döngü, Koç'un kendi yöneticisi Mars ile başlatılır (Chaldean sırasının başından değil) — bu, dekan sisteminin burç yöneticiliğiyle en azından başlangıç noktasında bağlantılı olduğunu gösterir.",
+      "table": {
+        "aries": ["Mars", "Sun", "Venus"],
+        "taurus": ["Mercury", "Moon", "Saturn"],
+        "gemini": ["Jupiter", "Mars", "Sun"],
+        "cancer": ["Venus", "Mercury", "Moon"],
+        "leo": ["Saturn", "Jupiter", "Mars"],
+        "virgo": ["Sun", "Venus", "Mercury"],
+        "libra": ["Moon", "Saturn", "Jupiter"],
+        "scorpio": ["Mars", "Sun", "Venus"],
+        "sagittarius": ["Mercury", "Moon", "Saturn"],
+        "capricorn": ["Jupiter", "Mars", "Sun"],
+        "aquarius": ["Venus", "Mercury", "Moon"],
+        "pisces": ["Saturn", "Jupiter", "Mars"]
+      }
+    },
+
+    "triplicity_modern_system": {
+      "name": "Triplicity (Modern/Alan Leo) Dekan Sistemi",
+      "description": "20. yüzyılda İngiliz astrolog Alan Leo tarafından tanıtılan, geleneksel Chaldean sistemine göre daha yeni bir yöntemdir. Her dekanın yöneticisi, o burcun kendi element grubundaki (triplicity) üç burcun domicile yöneticileri, zodyak sırasıyla atanır: burcun kendi yöneticisi önce, sonra aynı elementteki diğer iki burcun yöneticileri sırayla gelir.",
+      "modern_outer_planet_variant_note": "Bu sistemde Kova/Balık/Akrep için modern yönetici (Uranüs/Neptün/Plüton) kullanan bir alt-varyant da yaygındır; bu bilgi bankası her ikisini de kaydeder ve hiçbirini 'tek doğru' olarak sunmaz.",
+      "table_traditional_rulers": {
+        "aries": ["Mars", "Sun", "Jupiter"],
+        "leo": ["Sun", "Jupiter", "Mars"],
+        "sagittarius": ["Jupiter", "Mars", "Sun"],
+        "taurus": ["Venus", "Mercury", "Saturn"],
+        "virgo": ["Mercury", "Saturn", "Venus"],
+        "capricorn": ["Saturn", "Venus", "Mercury"],
+        "gemini": ["Mercury", "Venus", "Saturn"],
+        "libra": ["Venus", "Saturn", "Mercury"],
+        "aquarius": ["Saturn", "Mercury", "Venus"],
+        "cancer": ["Moon", "Mars", "Jupiter"],
+        "scorpio": ["Mars", "Jupiter", "Moon"],
+        "pisces": ["Jupiter", "Moon", "Mars"]
+      },
+      "table_modern_outer_planet_variant": {
+        "gemini": ["Mercury", "Venus", "Uranus"],
+        "libra": ["Venus", "Uranus", "Mercury"],
+        "aquarius": ["Uranus", "Mercury", "Venus"],
+        "cancer": ["Moon", "Mars", "Neptune"],
+        "scorpio": ["Pluto", "Neptune", "Moon"],
+        "pisces": ["Neptune", "Moon", "Pluto"],
+        "note": "Yalnızca Kova/Balık/Akrep'in modern yöneticileri bu varyantta klasik yöneticilerin yerine geçer; diğer 9 burç her iki tabloda da aynıdır."
+      }
+    },
+
+    "which_system_this_kb_uses": "Bu bilgi bankası hangi dekan sisteminin 'doğru' olduğuna karar vermez. Her ikisi de kaynaklı biçimde kaydedilmiştir; bir AI yanıtı dekan yorumu yaparken hangi sistemi kullandığını belirtmelidir."
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "_meta": {
+    "topic": "midpoints_and_cosmobiology",
+    "module": "J. İleri Teknikler (Advanced Techniques)",
+    "last_verified": "2026-12-20",
+    "source_registry": {
+      "M1": {
+        "name": "Wikipedia - Reinhold Ebertin",
+        "url": "en.wikipedia.org/wiki/Reinhold_Ebertin",
+        "type": "tertiary/encyclopedia"
+      },
+      "M2": {
+        "name": "Wikipedia - Cosmobiology",
+        "url": "wikipedia.com/wiki/Cosmobiology",
+        "type": "tertiary/encyclopedia"
+      },
+      "M3": {
+        "name": "Wikipedia - Midpoint (astrology)",
+        "url": "wikipedia.com/wiki/Midpoint_(astrology)",
+        "type": "tertiary/encyclopedia"
+      },
+      "M4": {
+        "name": "Wikipedia - Hamburg School of Astrology / Uranian astrology",
+        "url": "wikipedia.com/wiki/Uranian_astrology",
+        "type": "tertiary/encyclopedia"
+      },
+      "M5": {
+        "name": "Kerykeion.net - Midpoints and Cosmobiology",
+        "url": "kerykeion.net/content/learn-astrology/branches-midpoints-cosmobiology",
+        "type": "secondary/software_documentation"
+      },
+      "M6": {
+        "name": "Kerykeion.net - Cosmobiology Introduction",
+        "url": "kerykeion.net/content/learn-astrology/branches-cosmobiology-introduction",
+        "type": "secondary/software_documentation"
+      },
+      "M7": {
+        "name": "Kerykeion.net - Cosmobiology vs Uranian Astrology",
+        "url": "kerykeion.net/content/learn-astrology/branches-cosmobiology-vs-uranian",
+        "type": "secondary/software_documentation"
+      },
+      "M8": {
+        "name": "Augurine - Midpoint Astrology (Uranian Astrology genel bakış)",
+        "url": "augurine.com/learn/midpoint-astrology",
+        "type": "secondary/teaching_site"
+      },
+      "M9": {
+        "name": "Reinhold Ebertin - The Combination of Stellar Influences (1940/1949 - 'The 90° Dial in Practice' olarak da bilinir)",
+        "type": "book/primary_classic",
+        "note": "Kozmobiyolojinin temel ders kitabı; doğrudan erişilmedi, ikincil özetlerden (Blackwell's yayıncı tanıtımı, Wikipedia) aktarıldı"
+      },
+      "M10": {
+        "name": "Alfred Witte - Regelwerk für Planetenbilder (1928)",
+        "type": "book/primary_classic",
+        "note": "Hamburg Okulu'nun temel midpoint araştırma eseri; doğrudan erişilmedi, ikincil kaynaklardan aktarıldı"
+      },
+      "M11": {
+        "name": "Skepdic.com - Cosmobiology (eleştirel/şüpheci bakış açısı)",
+        "url": "skepdic.com/cosmobiology.html",
+        "type": "tertiary/critical_perspective",
+        "note": "Astrolojiye şüpheci yaklaşan bir kaynak; yalnızca terminolojinin tarihsel kökeni (Friedrich Wehofer, 1914) için kullanıldı"
+      }
+    }
+  },
+  "definition": {
+    "text": "Midpoint (orta nokta), iki gezegen veya nokta arasındaki zodyak üzerindeki tam orta noktadır. Bir üçüncü gezegen veya nokta bu orta noktaya kavuşum yaptığında veya onunla sert açı (kare, karşıtlık) oluşturduğunda, üç faktör arasında sembolik bir 'bağlantı resmi' (midpoint picture) oluştuğu kabul edilir.",
+    "example": "Güneş/Ay orta noktası 15° Aslan'daysa ve natal Satürn de 15° Aslan'da (veya 90-derece dial'da aynı eksende) ise, bu 'Güneş/Ay = Satürn' bağlantı resmini oluşturur — kimliğin ve duygusal örüntünün (Güneş/Ay) Satürn tarafından yapılandırılması/disipline edilmesi olarak yorumlanır.",
+    "source_ids": [
+      "M3",
+      "M5",
+      "M8"
+    ],
+    "circular_formula": {
+      "note": "Zodyak dairesel (0-360, 360'ta kendine sarılan) bir sistem olduğundan düz aritmetik ortalama (A+B)/2 yeterli/doğru değildir; iki olası orta nokta vardır (kısa yay / uzak yay, 180 derece arayla). Standart pratik kısa yaydaki orta noktayı almaktır.",
+      "algorithm": "fark=|A-B|; fark>180 ise fark=360-fark. m=(A+B)/2. Eger |A-B|>180 ise m=(m+180) mod 360, aksi halde m.",
+      "example": "350 ve 10 derece icin duz ortalama yanlislikla 180 cikar; dogru kisa-yay orta noktasi 0 derecedir (350->360->10 yayinin ortasi).",
+      "antipodal_case": "Iki nokta tam 180 derece arayla ise (ornegin 0 ve 180), kisa yay tanimsizdir; iki orta nokta (90 ve 270) esit derecede gecerlidir - evrensel standart yoktur. Ayni belirsizlik relationships/composite_chart.json (Co9) icinde de belgelenmistir; iki dosya artik ayni formulasyona baglidir.",
+      "correction_log": [
+        {
+          "date": "2026-12-20",
+          "previous_claim": "A ve B'nin orta noktasi = (A+B)/2 (koşulsuz duz ortalama)",
+          "reason_for_correction": "Dairesel sarma (0/360 siniri) durumunu ele almiyordu, 350/10 gibi ciftlerde yanlis sonuc verir.",
+          "corrected_by": "uzman denetimi (kullanici geri bildirimi), 2026-12-20"
+        }
+      ]
+    }
+  },
+  "historical_origin": {
+    "hamburg_school": {
+      "founder": "Alfred Witte (1878-1941), bir Alman harita mühendisi ve astrologdu. Ludwig Rudolph ve Hermann Lefeldt ile birlikte Hamburg Astroloji Okulu'nu kurdu ve midpoint araştırmalarını 1928'de 'Regelwerk für Planetenbilder' adlı eserinde yayınladı.",
+      "trans_neptunian_points": "Hamburg Okulu, gözlemlenebilir gezegenlere ek olarak, varsayımsal/kurgusal 'Trans-Neptünyen noktalar' (Cupido, Hades, Zeus, Kronos, Apollon, Admetos, Vulkanus, Poseidon gibi gerçek gök cisimlerine karşılık gelmeyen semboller) kullanır. Bu yaklaşım 'Uranian Astroloji' olarak da bilinir.",
+      "source_ids": [
+        "M1",
+        "M4",
+        "M10"
+      ]
+    },
+    "ebertin_cosmobiology": {
+      "founder": "Reinhold Ebertin (1901-1988), Witte'nin Hamburg Okulu geleneğinde yetişmiş bir öğrencisiydi, ancak bazı konularda okulla keskin görüş ayrılıkları yaşayıp kendi hareketini — 'Kozmobiyoloji' (Cosmobiology) — kurdu.",
+      "key_departure": "Kozmobiyoloji, Hamburg Okulu'nun kullandığı varsayımsal Trans-Neptünyen noktaları REDDEDER; yalnızca gerçek, gözlemlenebilir gök cisimlerini kullanır. Bu, iki okul arasındaki temel ayrım noktasıdır.",
+      "primary_text": "Ebertin'in 1940'ta Almanya'da yayınlanan temel eseri ('The Combination of Stellar Influences' / ilk başlığıyla 'The 90° Dial in Practice'), kozmobiyolojinin temel ders kitabı olarak kabul edilir.",
+      "terminology_origin_note": "'Kozmobiyoloji' terimi aslında Ebertin'den önce, Avusturyalı astrolog/teosofist Friedrich Wehofer (Friedrich Feerhow takma adıyla) tarafından 1914 tarihli 'Medical Astrology' adlı eserinde kullanılmıştır; Ebertin terimi benimseyip kendi sistemine uyarlamıştır.",
+      "source_ids": [
+        "M1",
+        "M2",
+        "M6",
+        "M7",
+        "M9",
+        "M11"
+      ]
+    },
+    "historical_context_note": "Hamburg Okulu'nun uyumsuz (rejim karşıtı) astrologları Üçüncü Reich döneminde enterne edilmiş, kitapları ve yayınları yasaklanmıştır; bu dönemde Ebertin araştırmalarına (tıbbi astroloji uygulamaları dahil) devam edebilmiştir. Bu tarihsel bilgi doğrulanmamış/kaynaksız olarak işaretlenen bir Wikipedia notuna dayanmaktadır ve ihtiyatla değerlendirilmelidir.",
+    "single_source_caveat": true,
+    "source_ids": [
+      "M1"
+    ]
+  },
+  "the_90_degree_dial": {
+    "definition": "90 derece dial (çember), 360 derecelik zodyağı 90 derecelik bir çembere 'katlayarak' sıkıştıran özel bir görsel araçtır. Bu sıkıştırma sayesinde kavuşum, kare ve karşıtlık gibi 'sert açılar' (hard aspects) dial üzerinde aynı noktada/konumda görünür hale gelir, bu da orta nokta temaslarını görsel olarak anında fark edilir kılar.",
+    "rationale": "Ebertin, sert açıların (kavuşum, kare, karşıtlık) yorumlama açısından en güvenilir/belirgin açı türleri olduğunu bulmuş ve dial sistemini bu nedenle tercih etmiştir; yumuşak açılar (sextile, trine) kozmobiyolojide çok daha az vurgulanır.",
+    "comparison_with_uranian_360_and_45_degree_dials": "Uranian astroloji (Hamburg Okulu geleneği) hem 90 derece dial'ı hem de tam zodyağı gösteren 360 derece dial'ı hem de yarı-kare ve sesquikare ilişkilerini ortaya çıkaran 45 derece dial'ı kullanır; Kozmobiyoloji esas olarak yalnızca 90 derece dial'a odaklanır.",
+    "source_ids": [
+      "M5",
+      "M6",
+      "M7"
+    ]
+  },
+  "methodological_departure_from_traditional_astrology": {
+    "note": "Kozmobiyoloji, geleneksel/modern astrolojinin temel yorumlama araçları olan burçlar, evler, açılar ve dignity sistemini büyük ölçüde bir kenara bırakır; bunun yerine orta noktalar, 90 derece dial ve solar arc directions (bkz. `solar_arc_directions.json`) üzerine odaklanan farklı bir metodolojik yaklaşım benimser.",
+    "is_methodologically_distinct_school": true,
+    "source_ids": [
+      "M6"
+    ]
+  },
+  "practical_tools": {
+    "midpoint_tree_sort": "Modern astroloji yazılımlarının çoğu, bir gezegenin hangi orta nokta kombinasyonlarına değdiğini sıralı bir liste ('midpoint tree') olarak gösterebilir; bu 90 derece dial'a bir alternatiftir.",
+    "recommended_orb": "Orta nokta temasları için 1° ile 1.5° arasında dar bir orb standart olarak önerilir (bu, Açılar modülünde belirtilen ana gezegen açılarına göre çok daha dar bir orbdur).",
+    "source_ids": [
+      "M8"
+    ]
+  }
+}

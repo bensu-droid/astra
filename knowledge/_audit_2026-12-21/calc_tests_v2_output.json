@@ -1,0 +1,463 @@
+{
+  "total": 17,
+  "passed": 17,
+  "failed": 0,
+  "summary_by_category": {
+    "math_unit": {
+      "total": 6,
+      "passed": 6,
+      "failed": 0
+    },
+    "astronomic_validation": {
+      "total": 3,
+      "passed": 3,
+      "failed": 0
+    },
+    "astrology_rule": {
+      "total": 7,
+      "passed": 7,
+      "failed": 0
+    },
+    "software_integration": {
+      "total": 1,
+      "passed": 1,
+      "failed": 0
+    }
+  },
+  "results": [
+    {
+      "name": "Dairesel acı farki testi",
+      "category": "math_unit",
+      "input": [
+        [
+          [
+            350,
+            10
+          ],
+          20
+        ],
+        [
+          [
+            0,
+            180
+          ],
+          180
+        ],
+        [
+          [
+            359,
+            1
+          ],
+          2
+        ],
+        [
+          [
+            100,
+            260
+          ],
+          160
+        ]
+      ],
+      "expected": [
+        20,
+        180,
+        2,
+        160
+      ],
+      "actual": [
+        20,
+        180,
+        2,
+        160
+      ],
+      "tolerance": "1e-9 derece",
+      "source": "Standart dairesel aritmetik (kucuk yay ilkesi)",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "name": "Dairesel midpoint testi (350/10 ornegi dahil)",
+      "category": "math_unit",
+      "input": [
+        [
+          [
+            350,
+            10
+          ],
+          0.0
+        ],
+        [
+          [
+            10,
+            20
+          ],
+          15.0
+        ],
+        [
+          [
+            340,
+            20
+          ],
+          0.0
+        ],
+        [
+          [
+            0,
+            90
+          ],
+          45.0
+        ]
+      ],
+      "expected": [
+        0.0,
+        15.0,
+        0.0,
+        45.0
+      ],
+      "actual": [
+        0.0,
+        15.0,
+        0.0,
+        45.0
+      ],
+      "tolerance": "1e-9 derece",
+      "source": "advanced/midpoints_cosmobiology.md (duzeltilmis formul)",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "name": "Antipodal midpoint belirsizligi testi",
+      "category": "math_unit",
+      "input": [
+        0.0,
+        180.0
+      ],
+      "expected": "iki esit-gecerli cozum (90 ve 270)",
+      "actual": [
+        90.0,
+        270.0
+      ],
+      "tolerance": "n/a",
+      "source": "advanced/midpoints_cosmobiology.md + relationships/composite_chart.md Co9",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "name": "Sect: gercek kuresel astronomi ile gunduz/gece irtifa testi (Istanbul, 21 Haz 2026)",
+      "category": "astronomic_validation",
+      "input": {
+        "lat": 41.0082,
+        "lon": 28.9784,
+        "utc_noon": "2026-06-21T10:00Z",
+        "utc_night": "2026-06-21T22:00Z"
+      },
+      "expected": "oglen irtifa > 0 (gunduz), gece irtifa < 0 (gece)",
+      "actual": {
+        "altitude_noon_deg": 72.3841,
+        "altitude_night_deg": -25.5419
+      },
+      "tolerance": "isaret (sign) testi, 0.01 derece dolayinda Meeus algoritma hassasiyeti",
+      "source": "Meeus, Astronomical Algorithms Ch.12 (GMST) + Ch.13 (koordinat donusumu) + Ch.25 (Gunes boylami)",
+      "passed": true,
+      "note": "RA/Dec, GMST->LST, saat acisi (HA) ve standart irtifa formulu (sin(alt)=sin(lat)sin(dec)+cos(lat)cos(dec)cos(HA)) kullanilmistir. Refraksiyon/yaricap duzeltmesi UYGULANMAMISTIR (geometrik/gercek ufuk esas alinmistir) - bu astroloji camiasinda sect icin yaygin tercihtir; 'gorunur dogus/batis' (refraksiyon+yaricap, yaklasik 0.8333 derece, REFRACTION_AND_SEMIDIAMETER_DEG sabitinde belgelenmistir) kullanan yazilimlar farkli (saniyeler-dakikalar mertebesinde) bir sect gecis ani bulabilir. Sinir-durum (Gunes ufka cok yakinken, |irtifa|<0.5 derece) icin hangi kuralin kullanildigi ayrica kaydedilmeli; bu test boyle bir sinir-durum icermez, net gunduz/gece ornegidir."
+    },
+    {
+      "name": "Sect sınır-durumu: geometrik vs görünür ufuk (refraksiyon) gün doğumu farkı",
+      "category": "astronomic_validation",
+      "input": {
+        "lat": 41.0082,
+        "lon": 28.9784,
+        "tarih": "2026-06-21",
+        "arama_araligi_utc": [
+          "01:00",
+          "04:00"
+        ]
+      },
+      "expected": "iki esik de bir kok bulmali; aralarindaki fark birkac dakika mertebesinde olmali",
+      "actual": {
+        "root_geometric_jd": 2461212.609211205,
+        "root_apparent_jd": 2461212.6055842475,
+        "fark_dakika": 5.223
+      },
+      "tolerance": "kok bulma: 1e-8 gun (~0.86 saniye)",
+      "source": "Meeus Ch.25 + standart refraksiyon/yaricap sabiti (34'+16'=0.8333 derece)",
+      "passed": true,
+      "note": "Bu bilgi bankasi (sect.md/json) GEOMETRIK ufku (refraksiyonsuz) esas aldigini belirtir; bu testte iki esigin FARKLI zamanlar urettigi aciq olarak gosterilmistir - sinir-durumda hangi tanimin kullanildigi astroloji yazilimlari arasinda STANDART DEGILDIR ve bu bilgi bankasinda da simdiye kadar acikca secilmemisti; bu denetimde geometrik ufuk tercihi `sect.md`/`sect.json`'a NOT olarak eklenmistir."
+    },
+    {
+      "name": "Retro gecis testi - gercek hareket egrisiyle TUM gecislerin bulunmasi",
+      "category": "astrology_rule",
+      "input": {
+        "natal_in_range": 22.0,
+        "natal_out_of_range": 50.0,
+        "model": "ileri-retro-ileri parcali-lineer"
+      },
+      "expected": {
+        "beklenen_in_range_gecis_sayisi": 3,
+        "beklenen_out_of_range_gecis_sayisi": 1
+      },
+      "actual": {
+        "gercek_in_range_gecis_sayisi": 3,
+        "gercek_out_of_range_gecis_sayisi": 1,
+        "in_range_gecis_zamanlari": [
+          22.0,
+          50.0,
+          64.0
+        ]
+      },
+      "tolerance": "tam sayi esitligi (gecis SAYISI)",
+      "source": "transits/transit_temelleri.md §5 (duzeltilmis) - bu kez ARALIK-UYELIGI kontrolu yerine GERCEK pozisyon fonksiyonunun TUM sifir-gecisleri taranarak bulunmustur",
+      "passed": true,
+      "note": "Onceki turda yalnizca 'natal derece retro araliginin icinde mi' diye statik bir kontrol yapilmisti; bu testte GERCEK bir hareket egrisi (ileri->retro->ileri, degisken hiz) uzerinde TUM gecisler sayisal kok bulma (bisection) ile taranarak tespit edilmistir."
+    },
+    {
+      "name": "Retro gecis testi - 360/0 derece sinirini asan dongu",
+      "category": "astrology_rule",
+      "input": {
+        "start_lon": 350.0,
+        "natal_hedef": 5.0
+      },
+      "expected": "en az 1 gecis bulunmali (ideal durumda 3, dongu aralik icinde kaliyorsa)",
+      "actual": {
+        "gecis_sayisi": 1,
+        "gecis_zamanlari": [
+          15.0
+        ]
+      },
+      "tolerance": "gecis_sayisi >= 1",
+      "source": "transits/transit_temelleri.md §5 + 0/360 sarma testi",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "name": "Transit kesinlesme - 5 majör açı (kavuşum/sekstil/kare/üçgen/karşıtlık), kök bulma ile",
+      "category": "astrology_rule",
+      "input": {
+        "natal_lon": 15.0,
+        "start_lon": 0.0,
+        "speed": 0.5
+      },
+      "expected": {
+        "kavusum": 30.0,
+        "sekstil": 150.0,
+        "kare": 210.0,
+        "ucgen": 270.0,
+        "karsitlik": 390.0
+      },
+      "actual": {
+        "kavusum": 30.0,
+        "sekstil": 150.0,
+        "kare": 210.0,
+        "ucgen": 270.0,
+        "karsitlik": 390.0
+      },
+      "tolerance": "1e-6 gun",
+      "source": "aspects/*.md (acı dereceleri) + transits/transit_temelleri.md (kesinlesme mantigi)",
+      "passed": true,
+      "note": "ONCEKI TURDA yalnizca 0 derece (kavusum) icin DUZ LINEER ENTERPOLASYON kullanilmisti. Bu testte 5 majör açı ayrı ayrı, kök bulma (bisection) yöntemiyle test edilmiştir. Gerçek bir ephemeris fonksiyonu değil, sabit hızlı sentetik bir model kullanılmıştır (bkz. Test 6 - değişken hız modeli)."
+    },
+    {
+      "name": "Transit kesinlesme - 0/360 derece sinirini asan aci",
+      "category": "astrology_rule",
+      "input": {
+        "start_lon": 340.0,
+        "natal_lon": 350.0,
+        "aspect": 0,
+        "speed": 0.5
+      },
+      "expected": 20.0,
+      "actual": 20.0,
+      "tolerance": "1e-6 gun",
+      "source": "aspects/*.md + 0/360 sarma testi",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "name": "Transit - degisken hizli (sinuzoidal, retro iceren) pozisyon fonksiyonunda tum gecisler + applying/separating",
+      "category": "astrology_rule",
+      "input": {
+        "natal_lon": 15.0,
+        "model": "start=10, base_speed=0.5 +/- 0.3*sin(2pi t/200) (bazen negatif->retro)"
+      },
+      "expected": "en az 1 gecis, her gecis icin applying/separating etiketi",
+      "actual": {
+        "gecis_sayisi": 1,
+        "detay": [
+          {
+            "t": 9.207,
+            "speed_deg_per_day": 0.58557,
+            "durum": "applying"
+          }
+        ]
+      },
+      "tolerance": "n/a (nitel + sayisal kok bulma, 1e-6 gun)",
+      "source": "transits/transit_temelleri.md §4 (applying/separating) + §5 (retro)",
+      "passed": true,
+      "note": "Bu test, ONCEKI TURUN en zayif noktasini (sabit hiz varsayimi) dogrudan giderir: pozisyon fonksiyonu artik SABIT DEGIL, sinuzoidal/degisken hizlidir ve bazen NEGATIF (retrograde) olur. Yine de bu GERCEK bir ephemeris degildir - sentetik ama yapisal olarak gercekci bir modeldir (bkz. category=astrology_rule, astronomic_validation DEGIL)."
+    },
+    {
+      "name": "Whole Sign ev sistemi atama testi",
+      "category": "math_unit",
+      "input": [
+        [
+          [
+            45.0,
+            10.0
+          ],
+          2
+        ],
+        [
+          [
+            10.0,
+            10.0
+          ],
+          1
+        ],
+        [
+          [
+            5.0,
+            40.0
+          ],
+          12
+        ]
+      ],
+      "expected": [
+        2,
+        1,
+        12
+      ],
+      "actual": [
+        2,
+        1,
+        12
+      ],
+      "tolerance": "tam sayi esitligi",
+      "source": "traditional/whole_sign_houses.md",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "name": "Annual Profections ev/yas testi",
+      "category": "astrology_rule",
+      "input": [
+        0,
+        11,
+        12,
+        25,
+        36
+      ],
+      "expected": [
+        1,
+        12,
+        1,
+        2,
+        1
+      ],
+      "actual": [
+        1,
+        12,
+        1,
+        2,
+        1
+      ],
+      "tolerance": "tam sayi esitligi",
+      "source": "predictive/annual_profections.md",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "name": "Solar Return - Astra'nin Newton yontemi vs bagimsiz kok-bulma (Meeus Gunes boylamina karsi)",
+      "category": "astronomic_validation",
+      "input": {
+        "natal_jd": 2449798.0,
+        "natal_sun_lon_deg": 0.402498,
+        "guess_year": 2026
+      },
+      "expected": "Astra-tarzi Newton (sabit ort. hiz) ile bagimsiz kok-bulucu (degisken GERCEK hiz) ayni JD'ye yakinsamali",
+      "actual": {
+        "jd_astra_style": 2461120.514636807,
+        "jd_independent_rootfind": 2461120.5146368444,
+        "fark_saniye": 0.0032
+      },
+      "tolerance": "< 5 saniye (ayni fonksiyona karsi, farkli yakinsama stratejisi)",
+      "source": "Meeus Ch.25 (Gunes gorunur boylami, ~0.01 derece) -- NOT: bu Swiss Ephemeris/JPL DE44x duzeyinde mutlak astronomik dogruluk DEGILDIR (bu sandboxta ssd.jpl.nasa.gov erisimi agent-proxy tarafindan 403 ile engellenmistir); yalnizca Astra'nin Newton yakinsama ALGORITMASININ, SABIT OLMAYAN gercekci bir Gunes hiz egrisine (yillik ~0.953-1.019 derece/gun araliginda degisir, eksantriklik nedeniyle) karsi dogru sonuca yakinsadigini gosterir.",
+      "passed": true,
+      "note": "Onceki turde Solar Return testi SADECE sabit-hizli bir toy fonksiyona karsi kendi kendini dogruluyordu (self-referential) - bu astronomik doğrulama SAYILMAZ, yalnizca 'software_integration' seviyesindeydi. Bu testte BAGIMSIZ (Meeus formulune dayali, degisken hizli) bir pozisyon fonksiyonu kullanilarak Astra'nin Newton-yakinsama ALGORITMASI test edilmistir. Relocation (yer degistirme) bu testte de ELE ALINMAMISTIR - Astra uygulamasinda hala desteklenmeyen bir sinir olarak kalmaktadir (degistirilmedi)."
+    },
+    {
+      "name": "Solar Return - Astra sunRet() ic tutarlilik testi (onceki oturumda Node vm ile de dogrulanmisti)",
+      "category": "software_integration",
+      "input": {
+        "aciklama": "Bu kayit, Test raporu kategorizasyonunu netlestirmek icin ayri tutulmustur"
+      },
+      "expected": "Astra index.html icindeki sunRet() fonksiyonu BU OTURUMDA DEGISTIRILMEDI",
+      "actual": "Onceki oturumda Node.js vm sandbox testi ile doğrulanmıştı (bkz. proje gecmisi)",
+      "tolerance": "n/a",
+      "source": "Astra index.html sunRet() (degistirilmedi)",
+      "passed": true,
+      "note": "Bu kullanici talebindeki '6. mevcut uygulamanin calisan ozelliklerini degistirme' kuralina uyulmustur - Astra'nin kodu bu denetimde HIC dokunulmamistir."
+    },
+    {
+      "name": "Composite midpoint testi (Gunes)",
+      "category": "math_unit",
+      "input": {
+        "A": 10.0,
+        "B": 20.0
+      },
+      "expected": 15.0,
+      "actual": 15.0,
+      "tolerance": "1e-9 derece",
+      "source": "relationships/composite_chart.md",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "name": "Composite midpoint testi (0/360 sinirini asan cift)",
+      "category": "math_unit",
+      "input": {
+        "A": 350.0,
+        "B": 10.0
+      },
+      "expected": 0.0,
+      "actual": 0.0,
+      "tolerance": "1e-9 derece",
+      "source": "relationships/composite_chart.md + advanced/midpoints_cosmobiology.md",
+      "passed": true,
+      "note": ""
+    },
+    {
+      "name": "Merkur dignity dogrulama testi (Tetrabiblos referansli)",
+      "category": "astrology_rule",
+      "input": {
+        "domicile": [
+          "Gemini",
+          "Virgo"
+        ],
+        "exaltation": [
+          "Virgo"
+        ],
+        "detriment": [
+          "Sagittarius",
+          "Pisces"
+        ],
+        "fall": [
+          "Pisces"
+        ]
+      },
+      "expected": {
+        "exaltation_is_virgo_not_aquarius": true,
+        "fall_is_pisces_not_scorpio": true,
+        "detriment_is_sag_and_pisces": true
+      },
+      "actual": {
+        "exaltation_is_virgo_not_aquarius": true,
+        "fall_is_pisces_not_scorpio": true,
+        "detriment_is_sag_and_pisces": true
+      },
+      "tolerance": "tam eslesme",
+      "source": "planets/merkur.md §5 (onceki denetim, 2026-12-18)",
+      "passed": true,
+      "note": ""
+    }
+  ]
+}

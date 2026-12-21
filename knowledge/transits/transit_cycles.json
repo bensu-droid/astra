@@ -1,0 +1,99 @@
+{
+  "_meta": {
+    "description": "Büyük yaşam-döngüsü transitleri: Satürn dönüşleri ve kare/karşıtlık dizisi, Jüpiter dönüşü, orta yaş kümesi (Plüton karesi, Neptün karesi, Uranüs karşıtlığı), Chiron dönüşü.",
+    "schema_version": "1.0",
+    "last_updated": "2026-12-20",
+    "source_registry": {
+      "C1": {"title": "Saturn return", "author": "Wikipedia", "access": "Doğrudan erişildi (2026-12-20)", "supports": "Satürn dönüşü temel tanımı, 29 yıllık döngü, etkinin birkaç yıl sürmesi"},
+      "C2": {"title": "Saturn Return", "author": "almanac.com", "access": "Doğrudan erişildi", "supports": "3 Satürn dönüşü yaş aralıkları (27-30, 58-60, 80'lerin sonu)"},
+      "C3": {"title": "Astrologers Explain How Long Your Saturn Return Lasts", "author": "bustle.com (astrolog Lisa Stardust röportajı)", "access": "Doğrudan erişildi", "supports": "1. dönüş 27-29.5, 2. dönüş 58-61 yaş aralığı"},
+      "C4": {"title": "How To Recognize Your Life's Major Turning Points By Tracking Saturn", "author": "numerologist.com", "access": "Doğrudan erişildi", "supports": "Satürn kare/karşıtlık dizisi: 7, 14-15, 21-22, 29 (dönüş), 36-37, 43-45, 51, 58-60 (2. dönüş)"},
+      "C5": {"title": "Important Ages to Take Note of Astrologically", "author": "alicebell.substack.com", "access": "Doğrudan erişildi", "supports": "İlk Satürn dönüşünün tam olarak 29 yaşında 'exact' olması, 28-30 aralığının genel etki süresi"},
+      "C6": {"title": "The Jupiter Return: Astrology's Forgotten Glow-Up", "author": "cosmicdevotion.substack.com", "access": "Doğrudan erişildi", "supports": "12 yıllık Jüpiter döngüsü tanımı, evlere göre Jüpiter dönüşü temaları"},
+      "C7": {"title": "Jupiter Return", "author": "kerykeion.net", "access": "Doğrudan erişildi", "supports": "12 yıllık olgunlaşma döngüsü, her dönüşün bir öncekinin üzerine inşa edildiği ilkesi"},
+      "C8": {"title": "What To Expect During Your Jupiter Return Every 12 Years", "author": "yourtango.com", "access": "Doğrudan erişildi", "supports": "Jüpiter dönüşü yaşları (12, 24, 36, 48...)"},
+      "C9": {"title": "How To Navigate Your Uranus Opposition", "author": "wellandgood.com", "access": "Doğrudan erişildi", "supports": "Uranüs karşıtlığının 'orta yaş krizi' olarak popüler çerçevelenmesi"},
+      "C10": {"title": "The Uranus Opposition", "author": "kerykeion.net", "access": "Doğrudan erişildi", "supports": "Uranüs karşıtlığının 3 fazı (yaklaşan ~38-40, tam ~40-44, tamamlayan ~44-46)"},
+      "C11": {"title": "numerologist.com, Uranus: Lightning From a Clear Sky", "author": "numerologist.com", "access": "Doğrudan erişildi", "supports": "Uranüs karesi (~21 yaş) ve karşıtlığı (~40-42 yaş) tanımları"},
+      "C12": {"title": "An astrologer looks at fifty / Patheos", "author": "patheos.com", "access": "Doğrudan erişildi", "supports": "Orta yaş döngüsü sıralaması: Satürn dönüşü (29) → orta yaş krizi zirvesi (42) → Chiron dönüşü (50) → 2. Satürn dönüşü (59)"},
+      "C13": {"title": "Heading into your 30s or 40s? Astrology to make the most of your midlife", "author": "wellbeing.com.au", "access": "Doğrudan erişildi", "supports": "Orta yaş transit kümesi: Plüton karesi, Neptün karesi, Uranüs karşıtlığı, 2. Satürn karşıtlığı"},
+      "C14": {"title": "astrology_pluto_life transition", "author": "wellbeing.com.au", "access": "Doğrudan erişildi", "supports": "Plüton karesinin eliptik yörünge nedeniyle kuşaktan kuşağa değişen yaşı, 18 ay-2 yıl süren etki"},
+      "C15": {"title": "The Midlife Transit Cluster: Ages 38-44", "author": "kerykeion.net", "access": "Doğrudan erişildi", "supports": "Uranüs karşıtlığı/Neptün karesi/Plüton karesinin her birinin farklı gelişimsel soruyu temsil ettiği"},
+      "C16": {"title": "The Astrology of Your Forties", "author": "sparrow-clownfish blog", "access": "Doğrudan erişildi", "supports": "Plüton karesi → Neptün karesi → Uranüs karşıtlığının kronolojik sıralaması (40'lı yaşlar boyunca)"},
+      "C17": {"title": "Breakdown or breakthrough? The astrology behind your midlife crisis", "author": "chani.com", "access": "Doğrudan erişildi", "supports": "Plüton karesi (36-42), Neptün karesi (39-40) yaş aralıkları"},
+      "C18": {"title": "The Chiron Return", "author": "kerykeion.net", "access": "Doğrudan erişildi", "supports": "Chiron dönüşünün 50 yıllık yörüngesi, 3 fazı (yaklaşan 47-49, tam ~50, tamamlayan 51-53)"},
+      "C19": {"title": "The Chiron Return~ Excerpt from Lifting the Veil", "author": "goodreads.com (kitap alıntısı)", "access": "Doğrudan erişildi", "supports": "Chiron dönüşünün 48-52 yaş aralığı, 'yaralı şifacı' arketipi"},
+      "C20": {"title": "An Astrologer Looks at Fifty", "author": "huffpost.com", "access": "Doğrudan erişildi", "supports": "Chiron dönüşünün menopoz yaş ortalamasıyla çakışması — biyolojik paralellik notu"}
+    },
+    "methodological_note": "Dış gezegenlerin (özellikle Plüton ve Chiron) ELİPTİK yörüngeleri nedeniyle, bu döngülerin KESİN yaşları KUŞAKTAN KUŞAĞA DEĞİŞİR — bu bilgi bankası tek bir kesin yaş yerine, kaynaklarda belirtilen ARALIKLARI kaydeder."
+  },
+
+  "saturn_cycle": {
+    "orbital_period": "~29.5 yıl",
+    "saturn_return": {
+      "definition": "Transit Satürn'ün, doğumda bulunduğu aynı zodyak derecesine geri dönmesi.",
+      "first_return": {"age_range": "27-30 (zirve ~29)", "theme": "Yetişkinliğe resmi giriş; 'gerçekle yüzleşme', kimlik ve sorumluluk temelinin kurulması.", "source_ids": ["C1", "C2", "C3", "C5"]},
+      "second_return": {"age_range": "58-61", "theme": "'Bilge yaşlı' rolüne geçiş; inşa etmekten hasat etmeye geçiş teması.", "source_ids": ["C2", "C3"]},
+      "third_return": {"age_range": "~87-90", "theme": "Uzun yaşayanlar için nadiren deneyimlenen üçüncü dönüş.", "source_ids": ["C2"], "note": "Bu dönüş hakkında sınırlı kaynak bulunmaktadır — yalnızca 1 kaynakta (C2) geçmektedir."}
+    },
+    "square_opposition_sequence": {
+      "description": "Satürn, dönüşler arasında da natal konumuna kare ve karşıtlık açıları yapar — bu bir kaynağa göre (C4) şu sıralamayı izler:",
+      "sequence": [
+        {"age": "~7", "aspect": "Yükselen kare (waxing square)"},
+        {"age": "~14-15", "aspect": "Karşıtlık (opposition)"},
+        {"age": "~21-22", "aspect": "Alçalan kare (waning square)"},
+        {"age": "~29", "aspect": "Dönüş (return) — birinci"},
+        {"age": "~36-37", "aspect": "Yükselen kare (ikinci döngü)"},
+        {"age": "~43-45", "aspect": "Karşıtlık (ikinci döngü)"},
+        {"age": "~51", "aspect": "Alçalan kare (ikinci döngü)"},
+        {"age": "~58-60", "aspect": "Dönüş (return) — ikinci"}
+      ],
+      "status_note": "Bu tam dizi TEK bir kaynağa (C4) dayanmaktadır; dönüş yaşları (29, 58-60) çok sayıda kaynakla doğrulanmıştır, ancak ara kare/karşıtlık yaşları (7, 14-15, 21-22, 36-37, 43-45, 51) yalnızca bu kaynakta bulunmuştur — çapraz doğrulanmamıştır."
+    },
+    "source_ids": ["C1", "C2", "C3", "C4", "C5"]
+  },
+
+  "jupiter_cycle": {
+    "orbital_period": "~12 yıl",
+    "jupiter_return": {
+      "definition": "Transit Jüpiter'in doğumdaki aynı derece/burca geri dönmesi.",
+      "ages": "12, 24, 36, 48, 60, 72, 84, 96 (her 12 yılda bir)",
+      "theme": "Genişleme, fırsat, iyimserlik ve 'büyük resmi' görme dönemleri; her dönüş bir öncekinin üzerine inşa edilen yeni bir 12 yıllık döngü başlatır.",
+      "duration_of_influence": "Dönüşün kendisi birkaç hafta-ay sürer, ancak döngünün temaları o yaştan sonraki 12 yıl boyunca gelişir."
+    },
+    "source_ids": ["C6", "C7", "C8"]
+  },
+
+  "midlife_transit_cluster": {
+    "description": "Günümüz kuşakları için yaklaşık 35-46 yaş aralığında üst üste binen 3-4 büyük transit, popüler olarak 'orta yaş krizi' olarak adlandırılan dönemi oluşturur. Kaynak C15'e göre her biri farklı bir gelişimsel soruyu temsil eder.",
+    "pluto_square": {
+      "age_range": "~36-42 (kuşağa göre 35-43 arası değişebilir)",
+      "theme": "'Bu gerçek mi?' sorusu — güç, kontrol kalıpları ve köklü/gölge temalarla yüzleşme; genellikle kümenin İLK gelen transiti.",
+      "generational_variance": "Plüton'un eliptik yörüngesi nedeniyle KESİN yaş kuşağa göre büyük ölçüde değişir (örn. Plüton Aslan kuşağı ~1937-1958 ile Akrep kuşağı ~1983-1995 farklı yaşlarda yaşar) — bu bilgi bankası tek bir kesin yaş dayatmaz.",
+      "source_ids": ["C13", "C14", "C15", "C16", "C17"]
+    },
+    "neptune_square": {
+      "age_range": "~39-43",
+      "theme": "'Hayatım gerçekten anlamlı mı?' sorusu — ilk yetişkinlik döneminin anlatılarının dürüst mü yoksa idealize mi olduğunun sorgulanması.",
+      "source_ids": ["C13", "C15", "C16", "C17"]
+    },
+    "uranus_opposition": {
+      "age_range": "~40-44 (yaklaşan faz ~38-40, tam faz ~40-44, tamamlayan faz ~44-46)",
+      "theme": "'Otantik mi yaşıyorum?' sorusu — bastırılmış özgünlük ihtiyaçlarının yeniden ortaya çıkması; popüler kültürde klasik 'orta yaş krizi' olarak anılır.",
+      "orbital_note": "Uranüs'ün ~84 yıllık yörüngesinin tam yarısı noktasıdır.",
+      "source_ids": ["C9", "C10", "C11", "C13", "C15", "C16"]
+    },
+    "sequence_order": "Kaynak C16'ya göre tipik kronolojik sıra: Plüton karesi (genellikle 40'lı yaşların başında zaten başlamış olabilir) → Neptün karesi (~40-42) → Uranüs karşıtlığı (~42 civarı) — ancak bu sıralama kişinin doğum tarihine göre örtüşebilir veya değişebilir.",
+    "second_saturn_opposition_note": "Kaynak C13'e göre orta yaş kümesine bazen 2. Satürn karşıtlığı (transit Satürn'ün natal Satürn'e karşıt açısı) da dahil edilir — bu, Satürn kare/karşıtlık dizisindeki ~43-45 yaş noktasıyla örtüşür (bkz. yukarıdaki saturn_cycle.square_opposition_sequence)."
+  },
+
+  "chiron_return": {
+    "age_range": "~49-51 (yaklaşan faz 47-49, tam faz ~50, tamamlayan faz 51-53)",
+    "orbital_period": "~50 yıl (eliptik yörünge nedeniyle kuşaktan kuşağa değişebilir)",
+    "definition": "Transit Chiron'un doğumdaki aynı dereceye dönmesi — ömürde genellikle YALNIZCA BİR KEZ yaşanan bir dönüş (Chiron'un ~50 yıllık yörüngesi nedeniyle).",
+    "theme": "'Yaralı şifacı' arketipiyle ilişkilendirilir; kişinin yaşam boyu taşıdığı temel hassasiyet/yara ile ilişkisinin olgunlaşması ve bu deneyimin başkalarına rehberlik/şifa kapasitesine dönüşmesi.",
+    "biological_correlation_note": "⚠️ Bir kaynağa göre (C20) bu dönüş yaşı, kadınlarda menopozun ortalama yaşıyla çakışır — bu bir YORUM/GÖZLEM notudur, bu bilgi bankası astrolojik transitin biyolojik bir süreci 'açıkladığını' iddia etmez, yalnızca zamansal bir çakışma olarak kaydeder.",
+    "triple_pass_possibility": "Chiron'un yörüngesi düzensiz olduğundan, bazı kaynaklara göre (C18'den dolaylı, ayrıca Starzology podcast kaynağı) bu dönüş 'tek vuruşlu' veya 'üç vuruşlu' (retrograde nedeniyle) olabilir — bkz. transit_fundamentals.json'daki retrograde_triple_pass bölümü.",
+    "source_ids": ["C12", "C18", "C19", "C20"]
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "_meta": {
+    "description": "Marc Edmund Jones'un 1941'de tanımladığı 7 natal harita şekli (chart shapes/planetary patterns): gezegenlerin haritadaki genel dağılım biçimi.",
+    "schema_version": "1.0",
+    "last_updated": "2026-12-18",
+    "source_registry": {
+      "S1": {"title": "The 7 Astrology Chart Shapes Explained", "author": "astrostyle.com (The AstroTwins)", "access": "Doğrudan erişildi (2026-12-18)", "supports": "7 şeklin genel tanımları ve yorumları"},
+      "S2": {"title": "What The Shape Of Your Birth Chart Reveals", "author": "yourtango.com", "access": "Doğrudan erişildi", "supports": "7 şekil listesi, Marc Edmund Jones'un 'Dean of Astrology' olarak anılması"},
+      "S3": {"title": "How to identify overall patterns on your astrological birth chart", "author": "dummies.com", "access": "Doğrudan erişildi", "supports": "Jones'un 1941'deki 'Guide to Horoscope Interpretation' kitabına atıf, Bucket/handle tanımı, ünlü kişi örnekleri"},
+      "S4": {"title": "Chart Shapes in Astrology: Planetary Distribution and the Seven Jones Patterns", "author": "kerykeion.net", "access": "Doğrudan erişildi", "supports": "Bucket/Splash teknik tanımları"},
+      "S5": {"title": "Marc Edmund Jones", "author": "Wikipedia/mdwiki.org", "access": "Doğrudan erişildi", "supports": "Jones'un biyografisi (1888-1980), 'dean of American astrology' unvanı, 7 kategori isimleri"},
+      "S6": {"title": "Robert Carl Jansky (Chart Shapes serisi)", "author": "thecirculartemple360.substack.com", "access": "Doğrudan erişildi", "supports": "Rudhyar'ın alternatif isimlendirmesi ve Splash'i reddetmesi, Jansky'nin 'Fan' varyantı"},
+      "S7": {"title": "Astrology Articles - Chart Patterns", "author": "astrologysoftware.com (1984 Aspects Astrological Magazine makalesi)", "access": "Doğrudan erişildi", "supports": "Jones'un 'focal determinators' terimi, şekil tanımlarının teknik ayrıntıları (derece aralıkları)"},
+      "S8": {"title": "Planetary Order III", "author": "astrococktail.com (John Townley)", "access": "Doğrudan erişildi", "supports": "Locomotive'in derece aralığı, 'Scythe' ve 'Cauldron of Destiny' varyant isimleri (ikincil/yorumsal terimler)"}
+    },
+    "methodological_note": "Bu şekiller İDEALİZE edilmiş kategorilerdir ve gerçek haritalar nadiren modele birebir uyar (bkz. S7: 'Jones patterns... don't quite match every reality'). Bu bilgi bankası bir haritanın kesin olarak TEK bir şekle ait olduğunu iddia etmez — sınır durumlarda birden fazla şekil arasında yorum farkı olabilir."
+  },
+
+  "shapes": [
+    {
+      "id": "bundle",
+      "tr_name": "Demet (Bundle)",
+      "alt_names": ["Cluster (Rudhyar)", "Fireball"],
+      "definition": "Tüm gezegenler haritanın yaklaşık 120°'lik (bir üçlü element/trigon) dar bir diliminde toplanır.",
+      "interpretation": "Aşırı uzmanlaşma, öz-yeterlilik ve yoğun odaklanma ile ilişkilendirilir; kişinin enerjisi dar ama derin bir yaşam alanına yoğunlaşır.",
+      "source_ids": ["S3", "S5", "S6"]
+    },
+    {
+      "id": "bowl",
+      "tr_name": "Kase (Bowl)",
+      "alt_names": ["Hemispheric (Rudhyar)"],
+      "definition": "Tüm gezegenler haritanın yaklaşık yarısında (180°) toplanır, diğer yarısı boştur.",
+      "interpretation": "İçe kapanma, kendi kendine yeterlilik ve bir 'misyon' duygusu ile ilişkilendirilir; boş yarı, kişinin eksik/tamamlanmamış hissettiği bir alan olarak da yorumlanabilir.",
+      "source_ids": ["S1", "S3", "S6"]
+    },
+    {
+      "id": "bucket",
+      "tr_name": "Kova (Bucket)",
+      "alt_names": ["Funnel (Rudhyar)"],
+      "definition": "Bowl şekline benzer (gezegenlerin çoğu bir yarıda toplanır) ancak tek bir gezegen (veya yakın kavuşum halindeki iki gezegen) karşı tarafta yalnız durur — bu yalnız gezegen 'kulp' (handle) olarak adlandırılır.",
+      "interpretation": "Kulp gezegeni, haritanın odak/baskın teması haline gelir. Jones bu gezegeni bir 'diş ağrısına' benzetmiştir (S3) — sürekli dikkat talep eder. Kulp gezegeni Bucket'ın karşısındaki Bowl'un 'kulpunun' ucuna tam karşıt (opposition) konumdaysa buna bazı kaynaklarda 'Scythe' (Tırpan) denir ve özellikle yoğun bir Locomotive-benzeri enerji taşıdığı belirtilir (S8 — ikincil/yorumsal terim).",
+      "source_ids": ["S1", "S3", "S4", "S6", "S8"]
+    },
+    {
+      "id": "splash",
+      "tr_name": "Sıçrama (Splash)",
+      "alt_names": [],
+      "definition": "Gezegenler haritanın tamamına yaklaşık eşit biçimde dağılmıştır, belirgin bir kümelenme yoktur.",
+      "interpretation": "Çok yönlülük, geniş ilgi alanları ve dağınık enerji ile ilişkilendirilir.",
+      "disputed_status": "⚠️ Kaynak S6'ya göre Dane Rudhyar bu şekli GEÇERLİ bir kategori olarak KABUL ETMEMİŞTİR; bu tür haritaların farklı bir yöntemle değerlendirilmesi gerektiğini savunmuştur. Bu bilgi bankası bu metodolojik anlaşmazlığı çözülmüş gibi sunmaz.",
+      "source_ids": ["S1", "S4", "S6", "S7"]
+    },
+    {
+      "id": "splay",
+      "tr_name": "Yayılma (Splay)",
+      "alt_names": ["Tripod (Rudhyar)"],
+      "definition": "Gezegenler haritanın üç (bazı kaynaklara göre birkaç) farklı, birbirinden ayrı bölgesinde yoğunlaşır, geri kalanı boştur.",
+      "interpretation": "Birden fazla güçlü ilgi alanı/yetenek ile ilişkilendirilir; kaynak S7'ye göre 'üç farklı nokta işgal edilir, geri kalanı boş kalır'.",
+      "source_ids": ["S1", "S6", "S7"]
+    },
+    {
+      "id": "locomotive",
+      "tr_name": "Lokomotif (Locomotive)",
+      "alt_names": ["Open Angle (Rudhyar)"],
+      "definition": "Gezegenler haritanın yaklaşık 2/3'ünde (bazı kaynaklara göre 1/2 ile 2/3 arası) toplanır, kalan 1/3 (veya daha fazlası) boştur.",
+      "interpretation": "Kaynak S3'e göre bu kişiler 'dünyada kendi izlerini bırakmak ister' — kararlılık, dürtü ve pratik uygulama kapasitesiyle ilişkilendirilir. Zincirin önünde yer alan 'öncü' gezegen (leading planet) özel önem taşır.",
+      "source_ids": ["S1", "S3", "S6", "S8"]
+    },
+    {
+      "id": "seesaw",
+      "tr_name": "Tahterevalli (Seesaw)",
+      "alt_names": [],
+      "definition": "Gezegenler iki karşıt grupta (kabaca birbirine karşıt iki demet) toplanır — bir 'papyon' (bowtie) şekline benzetilir.",
+      "interpretation": "İki zıt yöne çekilme, dengeleme/arabuluculuk teması ve kendi içindeki karşıtlıkları dengeleme ihtiyacı ile ilişkilendirilir.",
+      "source_ids": ["S1", "S2", "S3"]
+    }
+  ],
+
+  "alternative_naming_systems": {
+    "note": "Jones'un orijinal 7 isme ek olarak, farklı yazarlar alternatif isimlendirme veya ek alt-kategoriler önermiştir. Bu bilgi bankası bunları İKİNCİL/alternatif olarak kaydeder, Jones'un orijinal sistemini birincil referans alır.",
+    "rudhyar_renaming": {"source_id": "S6", "mapping": {"bowl": "Hemispheric", "bucket": "Funnel", "splay": "Tripod", "bundle": "Cluster", "locomotive": "Open Angle"}, "note": "Rudhyar ayrıca Splash'i geçerli bir kategori olarak kabul etmemiştir (bkz. yukarıdaki 'disputed_status')."},
+    "jansky_fan_variant": {"source_id": "S6", "description": "Robert Carl Jansky, Bucket'a benzeyen ama kümelenmenin 180° yerine daha dar bir 120°'lik alanda (Bundle'a benzer biçimde) olduğu bir 'Fan' varyantı tanımlamıştır — bu, Jones'un orijinal 7 şekline sonradan eklenen bir alt-kategoridir."}
+  }
+}

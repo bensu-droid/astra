@@ -1,0 +1,90 @@
+{
+  "_meta": {
+    "description": "Üç veya daha fazla gezegenin oluşturduğu açı desenleri (aspect patterns/configurations): tanım, oluşum kuralı, yorum ilkeleri.",
+    "schema_version": "1.0",
+    "last_updated": "2026-12-18",
+    "source_registry": {
+      "P1": {"title": "Aspect Patterns", "author": "cafeastrology.com", "access": "Doğrudan erişildi (2026-12-18)", "supports": "T-square, Yod, Grand Square tanımları"},
+      "P2": {"title": "Aspect Patterns – Examples", "author": "cafeastrology.com", "access": "Doğrudan erişildi", "supports": "Grand Trine, Kite tanımları, ünlü kişi örnekleri (Angelina Jolie, Anne Hathaway, Diana, Steve Jobs)"},
+      "P3": {"title": "Aspect Patterns In Astrology, Explained", "author": "nylon.com (David Odyssey)", "access": "Doğrudan erişildi", "supports": "Kite, Grand Square/Grand Cross, Mystic Rectangle genel tanımları"},
+      "P4": {"title": "Astrological birth charts: looking for aspect patterns", "author": "dummies.com", "access": "Doğrudan erişildi", "supports": "T-square, Grand Cross, Yod temel tanımları, ünlü kişi listesi"},
+      "P5": {"title": "Guide: Aspect Patterns", "author": "kerykeion.net", "access": "Doğrudan erişildi", "supports": "Grand Cross modalite tutarlılığı, Mystic Rectangle, apex/focal point yorum ilkesi"},
+      "P6": {"title": "Aspect Patterns Astrology (seri)", "author": "astrologyking.com", "access": "Doğrudan erişildi", "supports": "Ek desen listesi (Cradle, Hammer, Irritation Triangle, Learning Triangle vb.) — yalnızca isim/varlık düzeyinde, detaylı tanım bu oturumda araştırılmamıştır"},
+      "P7": {"title": "Figures Composed of Aspects", "author": "astrotheme.com", "access": "Doğrudan erişildi", "supports": "Ana/ikincil desen grupları ayrımı, Grand Trine'ın 'istikrar' olarak yorumlanması (aşırı yetenek göstergesi DEĞİL)"}
+    },
+    "methodological_note": "Bruno & Huber'ın 'Aspect Pattern Astrology' (2005) kaynağına göre (P6 aracılığıyla atıf) yalnızca gezegenler kullanılmalı, Yükselen/MC gibi noktalar dahil edilmemelidir ve önerilen maksimum orb sınırlarına uyulmalıdır — ancak bu birincil kaynağa bu oturumda doğrudan erişilmemiştir, yalnızca ikincil atıf olarak kaydedilmiştir."
+  },
+
+  "core_patterns": [
+    {
+      "id": "t_square",
+      "tr_name": "T-Kare (T-Square)",
+      "composition": "İki gezegen birbirine karşıtlık (opposition) yapar; üçüncü bir gezegen her ikisine de kare (square) açı yapar.",
+      "geometry_note": "Karşıtlığın tam karşısındaki nokta (boş kalan dördüncü köşe) 'eksik köşe' (empty leg) olarak adlandırılır ve doldurulsaydı Grand Cross oluşurdu — bu boş nokta yine de hassas/önemli bir derece olarak kabul edilir.",
+      "interpretation": "Dürtü, kararlılık ve eylem yaratır; aynı zamanda gerginlik ve çatışma göstergesidir. Üçlü gezegen (kare alan, 'apex/odak' gezegeni) bu gerginliğin 'çözüm/dışavurum noktası' olarak özel önem taşır.",
+      "rarity": "Yaygın (P6'ya göre 'common')",
+      "source_ids": ["P1", "P4", "P5"]
+    },
+    {
+      "id": "grand_trine",
+      "tr_name": "Büyük Üçgen (Grand Trine)",
+      "composition": "Üç gezegen birbirleriyle karşılıklı üçgen (trine) açı yaparak kapalı bir üçgen oluşturur.",
+      "interpretation": "Geleneksel olarak 'kolay akış/istirahat ve istikrar faktörü' olarak yorumlanır — ANCAK kaynak P7'ye göre bu, otomatik bir 'olağanüstü yetenek' veya 'orijinallik' göstergesi olarak YANLIŞ yorumlanmamalıdır; aşırı rahatlık bazen harekete geçme eksikliğine de yol açabilir.",
+      "element_note": "Çoğunlukla aynı element grubundaki burçlarda oluşur (üç ateş burcu, üç toprak burcu, vb.) çünkü 120° aralık aynı element grubunun burçlarını birbirine bağlar.",
+      "rarity": "Nadir (P6'ya göre 'rare')",
+      "source_ids": ["P2", "P7"]
+    },
+    {
+      "id": "grand_cross",
+      "tr_name": "Büyük Haç / Büyük Kare (Grand Cross / Grand Square)",
+      "composition": "İki çift karşıt gezegen (iki karşıtlık) birbirleriyle de kare açı yaparak kapalı bir haç/kare oluşturur — toplamda 4 kare + 2 karşıtlık.",
+      "interpretation": "Yoğun baskı, çelişki ve değişkenlik yaratır; aynı anda birden fazla T-Square'in bir araya gelmiş hali gibi düşünülebilir (P6: 'bu, aslında dört T-Square'den oluşur'). Gezegenler genellikle aynı modalitede (hepsi öncü/sabit/değişken) bulunur, bu da deseni daha da güçlendirir.",
+      "common_misconception": "Grand Cross otomatik olarak 'başarısızlık garantisi' DEĞİLDİR — tıpkı Grand Trine'ın otomatik 'başarı garantisi' olmadığı gibi (bkz. P5).",
+      "rarity": "Göreceli olarak yaygın (P6'ya göre 'common')",
+      "source_ids": ["P1", "P3", "P4", "P5"]
+    },
+    {
+      "id": "yod",
+      "tr_name": "Yod (Kader Parmağı / Finger of Fate)",
+      "composition": "İki gezegen birbirine sextile (60°) açı yapar; her ikisi de üçüncü bir gezegene quincunx (150°) açı yapar. Üçüncü gezegen 'apex/odak noktası' olarak adlandırılır.",
+      "interpretation": "Odak gezegeni, kişinin özel bir 'misyon' veya kader duygusuyla ilişkilendirilen bir baskı/ayarlama noktası olarak yorumlanır (bkz. P2'deki Anne Hathaway örneği: Jüpiter'in odak pozisyonunda olması Jüpiter temalarının 'misyon' haline geldiği şeklinde yorumlanmıştır).",
+      "variant_note": "Odak noktasının karşısındaki noktaya bir gezegen daha eklenirse 'Boomerang Yod' varyantı oluşur — bu varyant bu oturumda detaylı olarak araştırılmamıştır.",
+      "source_ids": ["P1", "P2", "P4"]
+    },
+    {
+      "id": "kite",
+      "tr_name": "Uçurtma (Kite)",
+      "composition": "Bir Grand Trine'ın (üç gezegen, üç trine) bir köşesine karşıt (opposition) dördüncü bir gezegen eklenir; bu dördüncü gezegen Grand Trine'ın diğer iki köşesine sextile açı yapar.",
+      "interpretation": "Grand Trine'ın istikrarına, karşıtlık yoluyla bir 'hedef/çıkış noktası' (odaklanma ve harekete geçirme kapasitesi) eklenmiş hali olarak yorumlanır — Grand Trine'ın potansiyel pasifliğine karşı bir 'serbestleşme valfi' sağladığı düşünülür.",
+      "rarity": "Göreceli olarak yaygın (P6'ya göre 'common')",
+      "source_ids": ["P2", "P3", "P6"]
+    },
+    {
+      "id": "mystic_rectangle",
+      "tr_name": "Mistik Dikdörtgen (Mystic Rectangle)",
+      "composition": "İki karşıtlık (opposition) çifti, aralarında iki trine ve iki sextile açıyla bağlanarak kapalı bir dikdörtgen oluşturur.",
+      "interpretation": "Karşıtlıkların gerilimi, trine/sextile'ların sağladığı 'yapısal destek' ile dengelenir — gerginlik içinde pratik/uyumlu bir çözüm bulma kapasitesi olarak yorumlanır (bkz. P2'deki Angelina Jolie örneği: Güneş-Neptün karşıtlığı ve Ay/Mars-Plüton karşıtlığının birlikte bir Mystic Rectangle oluşturması, kişinin 'kendini yeniden icat etme' kapasitesiyle ilişkilendirilmiştir).",
+      "rarity": "Nadir (P6'ya göre 'rare')",
+      "source_ids": ["P1", "P2", "P3", "P5"]
+    },
+    {
+      "id": "stellium",
+      "tr_name": "Stellium (Yığılma)",
+      "composition": "Genellikle aynı burç veya evde (bazı tanımlara göre 3, bazılarına göre 4+) kavuşum halinde bulunan çoklu gezegen grubu.",
+      "interpretation": "İlgili burcun/evin temalarının haritada olağanüstü yoğunlaştığı, baskın bir odak noktası olarak yorumlanır.",
+      "status_note": "Bu desenin tam 'minimum gezegen sayısı' tanımı kaynaklar arasında FARKLILIK gösterir (3 veya 4) — bu bilgi bankası tek bir eşik değeri dayatmaz.",
+      "source_ids": ["P7"]
+    }
+  ],
+
+  "secondary_patterns_not_fully_detailed": {
+    "note": "Aşağıdaki desenler kaynaklarda adı geçmekte ancak bu oturumda tam tanımlarıyla araştırılmamıştır — bilinçli eksiklik olarak kaydedilmiştir, tahmin edilerek doldurulmamıştır.",
+    "patterns": ["Cradle (Beşik)", "Thor's Hammer (Thor'un Çekici)", "Boomerang Yod", "Irritation Triangle", "Small/Medium Learning Triangle", "Hourglass", "Star of David / Seal of Solomon", "Trapeze", "Butterfly", "Envelope", "Minor Grand Trine (üçüncü gezegen sextile ile bağlı iki trine)", "Eye pattern"]
+  },
+
+  "general_interpretation_principles": {
+    "apex_focus": "Çoğu desende (T-Square, Yod) bir 'apex/odak' gezegeni bulunur ve yorumun merkezine bu gezegen alınır (bkz. P5: 'pay closest attention to the focal point or apex planet... this planet acts as the pressure release valve for the entire system').",
+    "no_automatic_fate": "Hiçbir desen (ne Grand Trine ne de Grand Cross) otomatik olarak 'garanti başarı' veya 'garanti başarısızlık' anlamına gelmez — bu bilgi bankası bu tür deterministik/kesin kehanet niteliğindeki yorumları ONAYLAMAZ (bkz. P5, P7).",
+    "orb_dependency": "Bir deseni oluşturan tüm açıların KABUL EDİLEBİLİR ORB içinde olması gerekir — gevşek orblarla 'zorlanan' bir desen tespiti güvenilir değildir (bkz. `aspects_rules.json`)."
+  }
+}

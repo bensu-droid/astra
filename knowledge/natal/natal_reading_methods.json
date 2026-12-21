@@ -1,0 +1,69 @@
+{
+  "_meta": {
+    "description": "Natal haritayı bütünsel okumak için kullanılan teknik yöntemler: chart ruler, element/modalite dengesi, dispositor zinciri. Harita şekilleri (chart shapes) ayrı dosyada (chart_shapes.json).",
+    "schema_version": "1.0",
+    "last_updated": "2026-12-18",
+    "source_registry": {
+      "N1": {"title": "Chart Rulership", "author": "Wikipedia", "access": "Doğrudan erişildi (2026-12-18)", "supports": "Chart ruler tanımı, tarihsel gelişim (18. yüzyıldan itibaren Uranüs/Neptün/Plüton'un eklenmesi)"},
+      "N2": {"title": "The Chart Ruler in Astrology", "author": "astrotheme.com", "access": "Doğrudan erişildi", "supports": "Chart ruler bulma yöntemi, Güneş/Yükselen/chart ruler arasındaki fark, yorum adımları"},
+      "N3": {"title": "The Chart Ruler (ders notu)", "author": "scribd.com üzerinden erişilen ders notu", "access": "Doğrudan erişildi", "supports": "Yükselen'e kavuşum halindeki gezegenin de alternatif chart ruler adayı olabileceği görüşü"},
+      "N4": {"title": "How to find the planet that rules your birth chart", "author": "elitedaily.com (astrologlarla röportaj)", "access": "Doğrudan erişildi", "supports": "Geleneksel yöneticinin öncelikli alınması önerisi (modern yönetici ikincil seçenek)"},
+      "N5": {"title": "Chart Element Balance", "author": "kerykeion.net", "access": "Doğrudan erişildi", "supports": "Element/modalite ağırlıklandırma sistemi (Güneş/Ay/Yükselen birincil, Merkür/Venüs/Mars ve Jüpiter/Satürn ikincil, dış gezegenler üçüncül)"},
+      "N6": {"title": "Dominant Element and Modality", "author": "kerykeion.net", "access": "Doğrudan erişildi", "supports": "Hakim element/modalite kavramı"},
+      "N7": {"title": "Missing Elements in Astrology", "author": "bonniesorsby.com", "access": "Doğrudan erişildi", "supports": "Eksik element yorumu — 'eksiklik' değil 'büyüme alanı' olarak çerçeveleme"},
+      "N8": {"title": "Elements and Modalities (blog)", "author": "john-sandbach.blogspot.com", "access": "Doğrudan erişildi — İKİNCİL/blog nitelikli kaynak", "supports": "Modalite analizinde 'karşıtlıkların sayısal çoğunluktan önce geldiği' ilkesi"},
+      "N9": {"title": "Reception (astrology)", "author": "Wikipedia", "access": "Doğrudan erişildi", "supports": "Reception tanımı, mutual reception, triplicity/terms/face ile reception çeşitleri"},
+      "N10": {"title": "Mutual reception", "author": "Wikipedia", "access": "Doğrudan erişildi", "supports": "Mutual reception örnekleri (Mercury-Mars, Virgo-Capricorn, Sun-Saturn Leo/Aquarius örnekleri)"},
+      "N11": {"title": "Foundation: Dispositors", "author": "kerykeion.net", "access": "Doğrudan erişildi", "supports": "Final dispositor tanımı, dispositor zinciri, kapalı döngü (loop) kavramı"},
+      "N12": {"title": "Every planet in your chart reports to someone", "author": "cosmic-journal.beehiiv.com", "access": "Doğrudan erişildi", "supports": "Mutual reception'ın KESİNLİKLE iki-gezegenli bir değişim olduğu, 3+ gezegenli kapalı döngünün 'mutual reception' DEĞİL ayrı bir 'closed loop/circuit' olduğu uyarısı"},
+      "N13": {"title": "The Chart Ruler (lovetoknow.com)", "author": "lovetoknow.com", "access": "Doğrudan erişildi", "supports": "Dispositor zinciri takip yöntemi, örnek (Capricorn yükselen → Merkür Gemini final dispositor)"}
+    },
+    "methodological_note": "Element/modalite ağırlıklandırma sistemi (N5'teki 'primary/secondary/tertiary' puanlama) TEK bir yöntem örneğidir, evrensel standart DEĞİLDİR — bazı astrologlar basitçe her gezegeni eşit ağırlıkta sayar ('simple method'). Bu bilgi bankası her iki yaklaşımı da ayrı ayrı belgeler, birini zorunlu kılmaz."
+  },
+
+  "chart_ruler": {
+    "definition": "Yükselen (Ascendant) burcunun yöneticisi olan gezegen; haritanın genel 'yaşam yaklaşımı/ajandası' için özel bir mercek olarak kabul edilir.",
+    "how_to_find": "Yükselen burcunu belirle → o burcun yöneticisini bul (bkz. Burçlar modülü, domicile verileri).",
+    "traditional_vs_modern": "Bir kaynağa göre (N4), geleneksel yönetici (örn. Akrep Yükselen için Mars) öncelikli olarak değerlendirilmeli; modern yönetici (Plüton) isteğe bağlı ikinci bir katman olarak eklenebilir — bu, Burçlar/Evler modüllerindeki ikili-yönetici politikasıyla (geleneksel birincil referans, modern alternatif) tutarlıdır.",
+    "alternative_candidate": "Bazı kaynaklara göre (N3), Yükselen'e sıkı kavuşum (conjunction) halindeki bir gezegen de chart ruler'a ALTERNATİF bir aday olarak değerlendirilebilir — orb ne kadar dar ise bu adaylık o kadar güçlenir. Bu, standart/zorunlu bir kural değil, bazı astrologların kullandığı ek bir değerlendirme kriteridir.",
+    "sun_vs_ascendant_vs_chart_ruler": "Bir kaynağa göre (N2) Güneş, Yükselen ve chart ruler BİRLİKTE incelenir ama AYNI işlevi görmezler: Güneş iradeyi/bilinç merkezini, Yükselen dünyaya yaklaşım tarzını, chart ruler ise bu yaklaşımın hangi gezegensel 'ajanda' ile yönlendirildiğini gösterir.",
+    "interpretation_steps": "Kaynak N2'ye göre chart ruler yorumu birkaç adımda yapılır: (1) chart ruler'ın bulunduğu BURÇ, (2) bulunduğu EV (genellikle en açıklayıcı katman), (3) aldığı AÇILAR. Bu bilgi bankası bu sıralamayı öneri olarak sunar, zorunlu bir algoritma olarak değil.",
+    "common_misconception": "Chart ruler, Güneş burcunun yerini ALMAZ veya onu 'geçersiz kılmaz' (bkz. N6 kaynağındaki augurine.com uyarısı: 'It does not override the Sun sign... It is one lens, not the whole camera')",
+    "source_ids": ["N1", "N2", "N3", "N4"]
+  },
+
+  "element_modality_balance": {
+    "what_to_count": "Standart yaklaşımda 10 gezegen (Güneş, Ay, Merkür, Venüs, Mars, Jüpiter, Satürn, Uranüs, Neptün, Plüton) + isteğe bağlı olarak Yükselen ve MC dahil edilir; her birinin bulunduğu burcun elementi (ateş/toprak/hava/su) ve modalitesi (öncü/sabit/değişken) sayılır.",
+    "weighted_method_example": {
+      "description": "Bir kaynağa göre (N5) kullanılan örnek bir ağırlıklandırma sistemi — EVRENSEL STANDART DEĞİL, bir yöntem örneği olarak sunulur:",
+      "weights": {"Sun": "birincil", "Moon": "birincil", "Ascendant": "birincil", "Mercury": "ikincil", "Venus": "ikincil", "Mars": "ikincil", "Jupiter": "ikincil", "Saturn": "ikincil", "Uranus": "üçüncül", "Neptune": "üçüncül", "Pluto": "üçüncül", "Midheaven": "isteğe bağlı", "Lunar_Nodes": "isteğe bağlı"}
+    },
+    "simple_method": "Alternatif olarak bazı astrologlar basitçe her gezegeni EŞİT ağırlıkta sayar ('simple method') — bu bilgi bankası iki yöntemi de ayrı ayrı belgeler, birini zorunlu kılmaz.",
+    "dominant_element_modality": "En çok gezegenin bulunduğu element/modalite 'hakim' (dominant) olarak adlandırılır. Dengeli bir harita nadir görülür — çoğu harita 2-3 elementte kümelenir.",
+    "missing_element_interpretation": "Bir element 0-1 gezegen içeriyorsa 'eksik' (missing) olarak adlandırılır. ÖNEMLİ YORUM İLKESİ: Bu bilgi bankası eksik elementi bir 'zayıflık/eksiklik' olarak SUNMAZ — kaynak N7'ye göre bu daha çok 'bilinçli gelişim alanı' (growth edge) olarak çerçevelenmelidir; eksik element hiçbir şeyin 'yanlış' olduğu anlamına gelmez.",
+    "modality_precedence_rule": {
+      "claim": "Bir kaynağa göre (N8 — İKİNCİL/blog nitelikli kaynak, akademik değil) modalite analizinde 'karşıtlıklar (oppositions) her zaman sayısal çoğunluktan (preponderance) önce gelir' — yani az sayıda ama karşıt modalitedeki gezegen, çok sayıda ama tek yönlü gezegenden daha belirleyici olabilir.",
+      "status": "Bu iddia TEK bir ikincil/blog kaynağına dayanmaktadır ve başka bir kaynakla çapraz doğrulanmamıştır — bu bilgi bankası bunu kesin bir kural olarak SUNMAZ, yalnızca bir astrologun görüşü olarak kaydeder."
+    },
+    "source_ids": ["N5", "N6", "N7", "N8"]
+  },
+
+  "dispositors": {
+    "dispositor_definition": "Bir gezegenin bulunduğu burcun yöneticisi, o gezegenin 'dispositörü'dür — gezegen enerjisi dispositörü üzerinden 'rapor verir/işler'.",
+    "dispositor_chain": "Dispositör zinciri, bir gezegenden başlayıp onun dispositörüne, onun da dispositörüne... şeklinde takip edilerek oluşturulur. Zincir ya kendi burcunda bulunan bir gezegende (final dispositor) sonlanır, ya da kapalı bir döngüye (mutual reception veya çoklu döngü) girer.",
+    "final_dispositor": {
+      "definition": "Kendi yönettiği burçta (domicile) bulunan ve zincirin tüm diğer gezegenlerinin sonunda ulaştığı gezegen.",
+      "note": "Her haritada final dispositor BULUNMAYABİLİR — bazı haritalarda zincir hiçbir domicile gezegene ulaşmadan bir döngüye girebilir (bkz. N11, N12)."
+    },
+    "mutual_reception": {
+      "definition": "İki gezegenin birbirinin yönettiği burçlarda bulunması (örn. Merkür Koç'ta, Mars İkizler'de).",
+      "critical_distinction": "⚠️ Kaynak N12'ye göre mutual reception KESİNLİKLE İKİ GEZEGENLİ bir değişimdir. Üç veya daha fazla gezegenin oluşturduğu kapalı bir döngü (closed loop/circuit) 'mutual reception' OLARAK ADLANDIRILMAMALIDIR — bu, aynı kaynağa göre yeni başlayan astrologların sıkça yaptığı bir terminoloji hatasıdır. Bu bilgi bankası bu ayrımı net biçimde korur.",
+      "effect": "Mutual reception halindeki iki gezegen birbirini güçlendirir/destekler ve dışsal desteğe daha az ihtiyaç duyar (bkz. N9, N10).",
+      "examples_from_source": "N10 kaynağından doğrudan alınan örnekler: Merkür Koç'ta + Mars İkizler'de; Merkür Oğlak'ta (Satürn'ün evi) + Satürn Başak'ta (Merkür'ün evi hem de yücelme burcu) — 'güçlü bir mutual reception'; Güneş Aslan'da + Satürn Kova'da (karşılıklı ev değişimi)."
+    },
+    "reception_other_dignities": {
+      "note": "Kaynak N9'a göre antik/Ortaçağ astrologları reception kavramını yalnızca domicile ile sınırlamamış, triplicity ve terms/bounds yöneticiliği üzerinden de reception değerlendirmiştir; face (yüz) yoluyla reception da düşünülmüş ama diğer dört dignity'ye kıyasla çok daha az etkili kabul edilmiştir. Bu çeşitlerin detaylı uygulaması bu oturumda derinlemesine işlenmemiştir — eksiklik olarak kaydedilmiştir."
+    },
+    "source_ids": ["N9", "N10", "N11", "N12", "N13"]
+  }
+}

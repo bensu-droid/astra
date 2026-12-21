@@ -1,0 +1,47 @@
+{
+  "_meta": {
+    "description": "Burç üçlülüklerinin (triplicity) farklı tarihsel sistemleri. Dorothean, Ptolemaik/Lilly ve diğer varyantlar birbirine karıştırılmadan ayrı ayrı saklanır.",
+    "schema_version": "1.0",
+    "last_updated": "2026-12-18",
+    "critical_distinction": "Bir burcun 'triplicity yöneticisi' listedeki hangi gezegen olduğu, natal haritanın GÜNDÜZ (day chart) mü yoksa GECE (night chart) mi olduğuna göre belirlenir — bu, burcun kendi gündüz/gece sınıfından (bkz. burclar_duzeltilmis_veriler.json → sign_classification.diurnal_or_nocturnal) TAMAMEN FARKLI bir kavramdır. Bir haritanın gündüz mü gece mi olduğu, Güneş'in ufkun (Yükselen-Alçalan eksen) üstünde mi altında mı olduğuna bakılarak belirlenir: Güneş 7. evden 12. eve kadar (ufkun üstünde) ise gündüz haritası; 1. evden 6. eve kadar (ufkun altında) ise gece haritasıdır. Bu hesaplama burç dosyalarının kapsamı dışındadır ve C. Evler / E. Natal Astroloji modüllerinde ele alınacaktır."
+  },
+  "dorothean_system": {
+    "name": "Dorothean Üçlü Sistemi (Hellenistik, 3 yöneticili)",
+    "source": "Dorotheus of Sidon (M.S. 1. yy), Vettius Valens tarafından da kullanılmıştır",
+    "source_ids": ["T1", "T2", "T3"],
+    "description": "Her element için üç ayrı yönetici atar: gündüz (day) yöneticisi, gece (night) yöneticisi ve 'katılımcı' (participating/ortak) yönetici. Katılımcı yönetici, Helenistik dönem sonrasında (orta çağ Arap ve Avrupa astrolojisinde) büyük ölçüde terk edilmiştir.",
+    "table": {
+      "fire": {"tr": "Ateş", "signs": ["aries", "leo", "sagittarius"], "day_ruler": "Sun", "night_ruler": "Jupiter", "participating_ruler": "Saturn"},
+      "earth": {"tr": "Toprak", "signs": ["taurus", "virgo", "capricorn"], "day_ruler": "Venus", "night_ruler": "Moon", "participating_ruler": "Mars"},
+      "air": {"tr": "Hava", "signs": ["gemini", "libra", "aquarius"], "day_ruler": "Saturn", "night_ruler": "Mercury", "participating_ruler": "Jupiter"},
+      "water": {"tr": "Su", "signs": ["cancer", "scorpio", "pisces"], "day_ruler": "Venus", "night_ruler": "Mars", "participating_ruler": "Moon"}
+    },
+    "usage_note": "Dorotheus ve Valens, bir konuyu değerlendirirken üç yöneticiyi de sırayla kullanır: gündüz haritasında sıralama gündüz yöneticisi → gece yöneticisi → katılımcı yönetici; gece haritasında gece yöneticisi → gündüz yöneticisi → katılımcı yönetici şeklindedir. Yani katılımcı yönetici 'yedek' değil, üçüncü bir ses olarak her zaman değerlendirmeye dahildir."
+  },
+  "ptolemaic_lilly_system": {
+    "name": "Ptolemaik / Lilly Sistemi (2 yöneticili, basitleştirilmiş)",
+    "source": "Claudius Ptolemy, Tetrabiblos (M.S. 2. yy); William Lilly, Christian Astrology (1647), s.104",
+    "source_ids": ["T4", "T5"],
+    "description": "Ptolemy, Dorothean sistemi basitleştirerek her element için yalnızca iki yönetici (gündüz, gece) kullanmış ve katılımcı yöneticiyi kaldırmıştır. Su üçlüsü için ayrıca özel bir değişiklik yapmış: Mars'ı hem gündüz hem gece için ortak yönetici ilan etmiştir. William Lilly 17. yüzyılda bu basitleştirilmiş tabloyu 'Ptolemy'ye atfen' kullanmış ve bu, modern horary/geleneksel astrolojide en yaygın bilinen triplicity tablosu haline gelmiştir.",
+    "table": {
+      "fire": {"tr": "Ateş", "day_ruler": "Sun", "night_ruler": "Jupiter"},
+      "earth": {"tr": "Toprak", "day_ruler": "Venus", "night_ruler": "Moon"},
+      "air": {"tr": "Hava", "day_ruler": "Saturn", "night_ruler": "Mercury"},
+      "water": {"tr": "Su", "day_ruler": "Mars", "night_ruler": "Mars", "note": "Ptolemy'nin özel düzenlemesi: su üçlüsünde gündüz/gece ayrımı yoktur, Mars her ikisinde de yöneticidir. Bazı araştırmacılar (bkz. kaynakça) bunun Lilly tarafından yanlış/eksik aktarılmış bir basitleştirme olabileceğini öne sürer — orijinal Ptolemy metni daha nüanslıdır."}
+    },
+    "scholarly_note": "Modern araştırmacılar (bkz. kaynakça, Goodreads blog yazıları — Demetra George ve diğerleri), Lilly'nin su üçlüsü için yalnızca Mars'ı vermesinin, Ptolemy'nin orijinal, daha incelikli tartışmasının üzerinden geçen basitleştirme/çeviri sürecinde bir anlam kaybı olabileceğini öne sürmektedir. Bu bilgi bankası bu tartışmayı 'çözülmüş' gibi sunmaz, yalnızca iki farklı, kaynaklı tabloyu yan yana kaydeder."
+  },
+  "system_comparison_table": {
+    "description": "Üç sistemin (Dorothean, Ptolemaik/Lilly) yan yana karşılaştırması — her hücrede hangi gezegenin hangi rolde olduğu gösterilir",
+    "fire": {"dorothean_day": "Sun", "dorothean_night": "Jupiter", "dorothean_participating": "Saturn", "ptolemaic_day": "Sun", "ptolemaic_night": "Jupiter"},
+    "earth": {"dorothean_day": "Venus", "dorothean_night": "Moon", "dorothean_participating": "Mars", "ptolemaic_day": "Venus", "ptolemaic_night": "Moon"},
+    "air": {"dorothean_day": "Saturn", "dorothean_night": "Mercury", "dorothean_participating": "Jupiter", "ptolemaic_day": "Saturn", "ptolemaic_night": "Mercury"},
+    "water": {"dorothean_day": "Venus", "dorothean_night": "Mars", "dorothean_participating": "Moon", "ptolemaic_day": "Mars", "ptolemaic_night": "Mars"}
+  },
+  "which_system_this_kb_uses": {
+    "policy": "Bu bilgi bankası varsayılan olarak DOROTHEAN sistemi birincil referans olarak sunar (çünkü daha eski, daha zengin ve Helenistik kaynaklarla doğrudan desteklenmiştir), Ptolemaik/Lilly sistemini ise 'alternatif/daha sonra basitleştirilmiş sistem' olarak ayrıca kaydeder. Bir AI sistemi kullanıcıya triplicity yöneticisi sorulduğunda, hangi sistemi kullandığını belirtmeli ve mümkünse her ikisini de sunmalıdır; birini 'tek doğru' olarak sunmamalıdır."
+  },
+  "triplicity_scoring_note": {
+    "description": "Bir gezegen kendi triplicity yöneticisi olduğu burçta ise essential dignity puanlamasında +3 puan alır (bkz. Gezegenler modülü planets_rules.json → dignity_scoring_traditional). Bu puanlama yalnızca ilgili gezegen GÜNDÜZ/GECE sect'ine göre 'sırada olan' yönetici ise tam olarak uygulanır; participating ruler için bazı geç dönem kaynaklarda azaltılmış puan önerilir ama bu evrensel bir kural değildir."
+  }
+}

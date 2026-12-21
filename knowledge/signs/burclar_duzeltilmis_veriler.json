@@ -1,0 +1,261 @@
+{
+  "_meta": {
+    "description": "12 burcun standardize edilmiş, denetlenmiş teknik verileri. schema_version 2.0 — eski signs_rules.json (v1.0) yerine birincil referans olarak kullanılacaktır. Triplicity detayları triplicity_systems.json'da, derece/terms/dekan detayları zodiac_degrees_and_bounds.json'da ayrı tutulur; burada yalnızca referans (sign id) verilir.",
+    "schema_version": "2.0",
+    "previous_version": "1.0 (signs_rules.json)",
+    "revision_note": "Bu denetimde düzeltilenler: (1) Akrep burcunun 'fall' alanı null idi, Ay eklendi (Ay'ın yücelmesi Boğa olduğundan düşüşü karşıt burç Akrep'tir — Gezegenler modülü ay.md ile çapraz doğrulandı). (2) 'sect' alanı, burcun kendi eril/dişil-gündüz/gece sınıfı ile natal haritanın gündüz/gece (sect) hesabının KARIŞTIRILMAMASI için 'sign_classification.diurnal_or_nocturnal' olarak yeniden adlandırıldı ve açıklayıcı not eklendi. (3) Tüm burçlara exaltation/fall DERECE bilgisi (zodiac_degrees_and_bounds.json referansıyla), dekan/terms/triplicity referansları, dispositör alanı ve 'disputed_modern_claims' alanı eklendi. (4) Veri tipleri standardize edildi — artık hiçbir alan bazen string bazen obje değildir.",
+    "degree_convention": "start_inclusive_end_exclusive",
+    "last_updated": "2026-12-18",
+    "source_registry": {
+      "T1": {"title": "Carmen Astrologicum", "author": "Dorotheus of Sidon", "era": "M.S. 1. yüzyıl", "access": "David Pingree çevirisi, akademik dolaylı referans — bu oturumda doğrudan sayfa erişimi yok", "supports": "Dorothean triplicity sistemi"},
+      "T2": {"title": "Anthologiae", "author": "Vettius Valens", "era": "M.S. 2. yüzyıl", "access": "Dolaylı referans — doğrudan erişilmedi", "supports": "Dorothean sistemin kullanımı, sect sıralaması"},
+      "T3": {"title": "Triplicity (Wikipedia)", "author": "—", "url": "en.wikipedia.org/wiki/Triplicity", "access": "Doğrudan erişildi (2026-12-18)", "supports": "Dorothean tablo doğrulaması"},
+      "T4": {"title": "Tetrabiblos, Book I", "author": "Claudius Ptolemy", "url": "sacred-texts.com/astro/ptb/", "access": "Doğrudan erişildi (bu oturumda ve önceki Gezegenler denetiminde)", "supports": "Ptolemaik triplicity basitleştirmesi, Egyptian terms eleştirisi"},
+      "T5": {"title": "Christian Astrology", "author": "William Lilly", "year": 1647, "page": "s.104 (ikincil kaynaktan aktarım)", "access": "Doğrudan sayfa erişimi bu oturumda doğrulanmadı; ikincil kaynak (goodreads blog alıntısı) üzerinden", "supports": "Lilly'nin 2 yöneticili triplicity tablosu"},
+      "D1": {"title": "Exaltation (astrology)", "author": "Wikipedia", "url": "en.wikipedia.com/wiki/Exaltation_(astrology)", "access": "Doğrudan erişildi (2026-12-18)", "supports": "Yücelme dereceleri tablosu"},
+      "D2": {"title": "Know the Essential Dignities", "author": "starsignstyle.com", "url": "starsignstyle.com/essential-dignities-in-astrology...", "access": "Doğrudan erişildi", "supports": "Yücelme/düşüş derece karşılaştırması"},
+      "D3": {"title": "Astrological Context of 19° Aries", "author": "crimsoncurrent.dreamwidth.org", "access": "Doğrudan erişildi", "supports": "Güneş'in 19° Koç yücelme derecesi, dekan bağlamı"},
+      "D4": {"title": "Terms and Bounds: Planetary Divisions", "author": "Kerykeion.net", "url": "kerykeion.net/content/learn-astrology/dignities-terms", "access": "Doğrudan erişildi (2026-12-18)", "supports": "Egyptian terms tablosu (7 burç doğrudan doğrulandı)"},
+      "D5": {"title": "Planetary Bounds: Egyptian & Ptolemaic Terms", "author": "augurine.com", "access": "Doğrudan erişildi", "supports": "Egyptian terms tablosu çapraz doğrulaması (Aries, Taurus)"},
+      "D6": {"title": "The Decans in Astrology", "author": "Benjamin Dykes, PhD", "year": 2004, "access": "Doğrudan erişildi", "supports": "Chaldean dekan sistemi ve başlangıç noktası (Mars/Koç)"},
+      "D7": {"title": "Decan (astrology) FAQ", "author": "astro.com", "access": "Doğrudan erişildi", "supports": "Chaldean ve Triplicity/modern dekan tablolarının karşılaştırması"},
+      "D8": {"title": "Essential dignity", "author": "Wikipedia/Handwiki", "access": "Doğrudan erişildi", "supports": "Modern/dış gezegen dekan varyantı"}
+    }
+  },
+
+  "signs": [
+    {
+      "id": "aries", "tr_name": "Koç", "symbol": "♈", "order": 1, "degree_range": [0, 30],
+      "element": "fire", "modality": "cardinal",
+      "sign_classification": {"polarity_gender": "masculine", "diurnal_or_nocturnal": "diurnal", "note": "Bu, burcun KENDİ sabit sınıfıdır — natal haritanın gündüz/gece (sect) hesabından bağımsızdır, bkz. triplicity_systems.json _meta.critical_distinction"},
+      "rulership": {"domicile_traditional": "Mars", "domicile_modern": "Mars"},
+      "dignity": {
+        "exaltation": {"planet": "Sun", "degree": 19, "source_ids": ["D1"]},
+        "detriment": {"planet": "Venus"},
+        "fall": {"planet": "Saturn", "degree": 19, "source_ids": ["D1", "D2"]}
+      },
+      "disputed_modern_claims": [],
+      "triplicity_ref": {"element": "fire", "see": "triplicity_systems.json → dorothean_system.table.fire / ptolemaic_lilly_system.table.fire"},
+      "bounds_and_decans_ref": {"see": "zodiac_degrees_and_bounds.json → egyptian_terms_bounds.table.aries, decans.chaldean_system.table.aries, decans.triplicity_modern_system.table_traditional_rulers.aries"},
+      "opposite_sign": "libra",
+      "dispositor_chain_note": "Koç'un yöneticisi Mars'tır; bir haritada Koç'taki herhangi bir gezegen Mars'a 'dispoze olur' (bağlanır) — Mars'ın kendi konumu (hangi burç/ev/açı), o gezegenin nihai yorumunu etkiler. Tam dispositör zincir tekniği E. Natal Astroloji modülünde işlenecektir.",
+      "body_part": "baş, yüz"
+    },
+    {
+      "id": "taurus", "tr_name": "Boğa", "symbol": "♉", "order": 2, "degree_range": [30, 60],
+      "element": "earth", "modality": "fixed",
+      "sign_classification": {"polarity_gender": "feminine", "diurnal_or_nocturnal": "nocturnal"},
+      "rulership": {"domicile_traditional": "Venus", "domicile_modern": "Venus"},
+      "dignity": {
+        "exaltation": {"planet": "Moon", "degree": 3, "source_ids": ["D1"]},
+        "detriment": {"planet": "Mars"},
+        "fall": {"planet": null, "note": "Klasik 7 gezegenlik sistemde Boğa'da düşüşte olan bir gezegen yoktur (Boğa'nın karşıtı Akrep'te yücelen bir gezegen olmadığı için)."}
+      },
+      "disputed_modern_claims": [],
+      "triplicity_ref": {"element": "earth", "see": "triplicity_systems.json → dorothean_system.table.earth / ptolemaic_lilly_system.table.earth"},
+      "bounds_and_decans_ref": {"see": "zodiac_degrees_and_bounds.json → egyptian_terms_bounds.table.taurus, decans.chaldean_system.table.taurus, decans.triplicity_modern_system.table_traditional_rulers.taurus"},
+      "opposite_sign": "scorpio",
+      "dispositor_chain_note": "Boğa'nın yöneticisi Venüs'tür; Boğa'daki gezegenler Venüs'e dispoze olur.",
+      "body_part": "boyun, boğaz"
+    },
+    {
+      "id": "gemini", "tr_name": "İkizler", "symbol": "♊", "order": 3, "degree_range": [60, 90],
+      "element": "air", "modality": "mutable",
+      "sign_classification": {"polarity_gender": "masculine", "diurnal_or_nocturnal": "diurnal"},
+      "rulership": {"domicile_traditional": "Mercury", "domicile_modern": "Mercury"},
+      "dignity": {
+        "exaltation": {"planet": null, "note": "Klasik 7 gezegenlik yücelme tablosunda İkizler için atama yoktur — Leo, Scorpio, Sagittarius, Aquarius ile birlikte 'yücelmesiz 5 burç'tan biridir."},
+        "detriment": {"planet": "Jupiter"},
+        "fall": {"planet": null}
+      },
+      "disputed_modern_claims": [],
+      "triplicity_ref": {"element": "air", "see": "triplicity_systems.json → dorothean_system.table.air / ptolemaic_lilly_system.table.air"},
+      "bounds_and_decans_ref": {"see": "zodiac_degrees_and_bounds.json → egyptian_terms_bounds.table.gemini, decans.chaldean_system.table.gemini, decans.triplicity_modern_system.table_traditional_rulers.gemini"},
+      "opposite_sign": "sagittarius",
+      "dispositor_chain_note": "İkizler'in yöneticisi Merkür'dür.",
+      "body_part": "omuzlar, kollar, eller, akciğerler"
+    },
+    {
+      "id": "cancer", "tr_name": "Yengeç", "symbol": "♋", "order": 4, "degree_range": [90, 120],
+      "element": "water", "modality": "cardinal",
+      "sign_classification": {"polarity_gender": "feminine", "diurnal_or_nocturnal": "nocturnal"},
+      "rulership": {"domicile_traditional": "Moon", "domicile_modern": "Moon"},
+      "dignity": {
+        "exaltation": {"planet": "Jupiter", "degree": 15, "source_ids": ["D1"], "variant_degree_note": "Bir kaynakta 5° olarak da geçer — bkz. zodiac_degrees_and_bounds.json exaltation_degrees.planets.jupiter.variant_note"},
+        "detriment": {"planet": "Saturn"},
+        "fall": {"planet": "Mars", "degree": 15, "source_ids": ["D1", "D2"]}
+      },
+      "disputed_modern_claims": [],
+      "triplicity_ref": {"element": "water", "see": "triplicity_systems.json → dorothean_system.table.water / ptolemaic_lilly_system.table.water"},
+      "bounds_and_decans_ref": {"see": "zodiac_degrees_and_bounds.json → egyptian_terms_bounds.table.cancer, decans.chaldean_system.table.cancer, decans.triplicity_modern_system.table_traditional_rulers.cancer"},
+      "opposite_sign": "capricorn",
+      "dispositor_chain_note": "Yengeç'in yöneticisi Ay'dır.",
+      "body_part": "göğüs, mide"
+    },
+    {
+      "id": "leo", "tr_name": "Aslan", "symbol": "♌", "order": 5, "degree_range": [120, 150],
+      "element": "fire", "modality": "fixed",
+      "sign_classification": {"polarity_gender": "masculine", "diurnal_or_nocturnal": "diurnal"},
+      "rulership": {"domicile_traditional": "Sun", "domicile_modern": "Sun"},
+      "dignity": {
+        "exaltation": {"planet": null, "note": "Klasik tabloda atama yok — yücelmesiz 5 burçtan biri."},
+        "detriment": {"planet": "Saturn"},
+        "fall": {"planet": null}
+      },
+      "disputed_modern_claims": [
+        {"claim": "Neptün Aslan'da yücelmede", "status": "KONSENSÜS YOK", "note": "Gezegenler modülünde (neptun.md) Neptün'ün yücelme önerileri arasında Aslan da yer alır (S10, S11) ama resmi/evrensel kabul görmez. Bkz. Gezegenler modülü neptun.md §5."}
+      ],
+      "triplicity_ref": {"element": "fire", "see": "triplicity_systems.json → dorothean_system.table.fire / ptolemaic_lilly_system.table.fire"},
+      "bounds_and_decans_ref": {"see": "zodiac_degrees_and_bounds.json → egyptian_terms_bounds.table.leo, decans.chaldean_system.table.leo, decans.triplicity_modern_system.table_traditional_rulers.leo"},
+      "opposite_sign": "aquarius",
+      "dispositor_chain_note": "Aslan'ın yöneticisi Güneş'tir.",
+      "body_part": "kalp, sırt"
+    },
+    {
+      "id": "virgo", "tr_name": "Başak", "symbol": "♍", "order": 6, "degree_range": [150, 180],
+      "element": "earth", "modality": "mutable",
+      "sign_classification": {"polarity_gender": "feminine", "diurnal_or_nocturnal": "nocturnal"},
+      "rulership": {"domicile_traditional": "Mercury", "domicile_modern": "Mercury"},
+      "dignity": {
+        "exaltation": {"planet": "Mercury", "degree": 15, "source_ids": ["D1"], "correction_note": "Önceki sürümde burada belirsiz bir 'Mercury_or_Aquarius_debate' notu vardı. Gezegenler modülü denetiminde (merkur.md §5) bu araştırıldı: Merkür'ün Kova'da yücelmesi iddiası DOĞRULANAMADI ve reddedildi. Başak, Merkür'ün tek güvenilir biçimde desteklenen yücelme burcudur — ekoller arası bir farklılık değildir."},
+        "detriment": {"planet": "Jupiter"},
+        "fall": {"planet": "Venus", "degree": 27, "source_ids": ["D1"]}
+      },
+      "disputed_modern_claims": [],
+      "triplicity_ref": {"element": "earth", "see": "triplicity_systems.json → dorothean_system.table.earth / ptolemaic_lilly_system.table.earth"},
+      "bounds_and_decans_ref": {"see": "zodiac_degrees_and_bounds.json → egyptian_terms_bounds.table.virgo, decans.chaldean_system.table.virgo, decans.triplicity_modern_system.table_traditional_rulers.virgo"},
+      "opposite_sign": "pisces",
+      "dispositor_chain_note": "Başak'ın yöneticisi Merkür'dür.",
+      "body_part": "bağırsaklar, sindirim sistemi"
+    },
+    {
+      "id": "libra", "tr_name": "Terazi", "symbol": "♎", "order": 7, "degree_range": [180, 210],
+      "element": "air", "modality": "cardinal",
+      "sign_classification": {"polarity_gender": "masculine", "diurnal_or_nocturnal": "diurnal"},
+      "rulership": {"domicile_traditional": "Venus", "domicile_modern": "Venus"},
+      "dignity": {
+        "exaltation": {"planet": "Saturn", "degree": 21, "source_ids": ["D1"], "variant_degree_note": "Bir kaynakta 20° olarak da geçer."},
+        "detriment": {"planet": "Mars"},
+        "fall": {"planet": "Sun", "degree": 21, "source_ids": ["D1", "D2"]}
+      },
+      "disputed_modern_claims": [],
+      "triplicity_ref": {"element": "air", "see": "triplicity_systems.json → dorothean_system.table.air / ptolemaic_lilly_system.table.air"},
+      "bounds_and_decans_ref": {"see": "zodiac_degrees_and_bounds.json → egyptian_terms_bounds.table.libra, decans.chaldean_system.table.libra, decans.triplicity_modern_system.table_traditional_rulers.libra"},
+      "opposite_sign": "aries",
+      "dispositor_chain_note": "Terazi'nin yöneticisi Venüs'tür.",
+      "body_part": "böbrekler, bel"
+    },
+    {
+      "id": "scorpio", "tr_name": "Akrep", "symbol": "♏", "order": 8, "degree_range": [210, 240],
+      "element": "water", "modality": "fixed",
+      "sign_classification": {"polarity_gender": "feminine", "diurnal_or_nocturnal": "nocturnal"},
+      "rulership": {"domicile_traditional": "Mars", "domicile_modern": "Pluto"},
+      "dignity": {
+        "exaltation": {"planet": null, "note": "Klasik tabloda atama yok — yücelmesiz 5 burçtan biri."},
+        "detriment": {"planet": "Venus"},
+        "fall": {
+          "planet": "Moon", "degree": 3, "source_ids": ["D1", "D2"],
+          "correction_note": "KRİTİK DÜZELTME: Önceki sürümde bu alan 'null' idi — bu hatalıydı. Ay'ın yücelme burcu Boğa'dır (bkz. zodiac_degrees_and_bounds.json exaltation_degrees.planets.moon); essential dignity sisteminde bir gezegenin düşüşü, yücelme burcunun KARŞIT burcudur. Boğa'nın karşıtı Akrep olduğundan, Ay'ın düşüşü Akrep'tir. Bu, Gezegenler modülü ay.md dosyasıyla (orada doğru biçimde 'Düşüş (Fall): Akrep' olarak kayıtlıdır) çapraz kontrol edilerek doğrulanmış ve düzeltilmiştir."
+        }
+      },
+      "disputed_modern_claims": [
+        {"claim": "Uranüs Akrep'te yücelmede", "status": "KONSENSÜS YOK", "note": "Bazı modern kaynaklar önerir ama evrensel kabul görmez. Bkz. Gezegenler modülü uranus.md §5."}
+      ],
+      "triplicity_ref": {"element": "water", "see": "triplicity_systems.json → dorothean_system.table.water / ptolemaic_lilly_system.table.water"},
+      "bounds_and_decans_ref": {"see": "zodiac_degrees_and_bounds.json → egyptian_terms_bounds.table.scorpio, decans.chaldean_system.table.scorpio, decans.triplicity_modern_system.table_traditional_rulers.scorpio"},
+      "opposite_sign": "taurus",
+      "dispositor_chain_note": "Akrep'in geleneksel yöneticisi Mars, modern yöneticisi Plüton'dur; bir haritada Akrep'teki gezegen hem Mars'a hem (modern yaklaşımda) Plüton'a dispoze olarak değerlendirilebilir — hangi sistemin kullanıldığı açıkça belirtilmelidir.",
+      "body_part": "üreme organları, boşaltım sistemi"
+    },
+    {
+      "id": "sagittarius", "tr_name": "Yay", "symbol": "♐", "order": 9, "degree_range": [240, 270],
+      "element": "fire", "modality": "mutable",
+      "sign_classification": {"polarity_gender": "masculine", "diurnal_or_nocturnal": "diurnal"},
+      "rulership": {"domicile_traditional": "Jupiter", "domicile_modern": "Jupiter"},
+      "dignity": {
+        "exaltation": {"planet": null, "note": "Klasik tabloda atama yok — yücelmesiz 5 burçtan biri."},
+        "detriment": {"planet": "Mercury"},
+        "fall": {"planet": null}
+      },
+      "disputed_modern_claims": [],
+      "triplicity_ref": {"element": "fire", "see": "triplicity_systems.json → dorothean_system.table.fire / ptolemaic_lilly_system.table.fire"},
+      "bounds_and_decans_ref": {"see": "zodiac_degrees_and_bounds.json → egyptian_terms_bounds.table.sagittarius, decans.chaldean_system.table.sagittarius, decans.triplicity_modern_system.table_traditional_rulers.sagittarius"},
+      "opposite_sign": "gemini",
+      "dispositor_chain_note": "Yay'ın yöneticisi Jüpiter'dir.",
+      "body_part": "kalçalar, uyluklar"
+    },
+    {
+      "id": "capricorn", "tr_name": "Oğlak", "symbol": "♑", "order": 10, "degree_range": [270, 300],
+      "element": "earth", "modality": "cardinal",
+      "sign_classification": {"polarity_gender": "feminine", "diurnal_or_nocturnal": "nocturnal"},
+      "rulership": {"domicile_traditional": "Saturn", "domicile_modern": "Saturn"},
+      "dignity": {
+        "exaltation": {"planet": "Mars", "degree": 28, "source_ids": ["D1"]},
+        "detriment": {"planet": "Moon"},
+        "fall": {"planet": "Jupiter", "degree": 28, "source_ids": ["D1", "D2"]}
+      },
+      "disputed_modern_claims": [],
+      "triplicity_ref": {"element": "earth", "see": "triplicity_systems.json → dorothean_system.table.earth / ptolemaic_lilly_system.table.earth"},
+      "bounds_and_decans_ref": {"see": "zodiac_degrees_and_bounds.json → egyptian_terms_bounds.table.capricorn, decans.chaldean_system.table.capricorn, decans.triplicity_modern_system.table_traditional_rulers.capricorn"},
+      "opposite_sign": "cancer",
+      "dispositor_chain_note": "Oğlak'ın yöneticisi Satürn'dür.",
+      "body_part": "dizler, kemikler, eklemler"
+    },
+    {
+      "id": "aquarius", "tr_name": "Kova", "symbol": "♒", "order": 11, "degree_range": [300, 330],
+      "element": "air", "modality": "fixed",
+      "sign_classification": {"polarity_gender": "masculine", "diurnal_or_nocturnal": "diurnal"},
+      "rulership": {"domicile_traditional": "Saturn", "domicile_modern": "Uranus"},
+      "dignity": {
+        "exaltation": {"planet": null, "note": "Klasik tabloda atama yok — yücelmesiz 5 burçtan biri. ÖNEMLİ: Merkür'ün Kova'da yücelmesi iddiası da bu burca atfen ortaya çıkmıştır ama doğrulanamamıştır (bkz. virgo exaltation.correction_note ve Gezegenler modülü merkur.md)."},
+        "detriment": {"planet": "Sun"},
+        "fall": {"planet": null}
+      },
+      "disputed_modern_claims": [
+        {"claim": "Plüton veya Merkür Kova'da yücelmede", "status": "DOĞRULANAMADI", "note": "Araştırma, Kova'nın klasik olarak hiçbir gezegen için yücelme/düşüş burcu olmadığını; bir kaynağın (masterseanchan.com) bunu açıkça teyit ettiğini göstermiştir. Bkz. Gezegenler modülü merkur.md §9 ve kaynakça."}
+      ],
+      "triplicity_ref": {"element": "air", "see": "triplicity_systems.json → dorothean_system.table.air / ptolemaic_lilly_system.table.air"},
+      "bounds_and_decans_ref": {"see": "zodiac_degrees_and_bounds.json → egyptian_terms_bounds.table.aquarius, decans.chaldean_system.table.aquarius, decans.triplicity_modern_system.table_traditional_rulers.aquarius"},
+      "opposite_sign": "leo",
+      "dispositor_chain_note": "Kova'nın geleneksel yöneticisi Satürn, modern yöneticisi Uranüs'tür.",
+      "body_part": "baldırlar, ayak bilekleri, dolaşım sistemi"
+    },
+    {
+      "id": "pisces", "tr_name": "Balık", "symbol": "♓", "order": 12, "degree_range": [330, 360],
+      "element": "water", "modality": "mutable",
+      "sign_classification": {"polarity_gender": "feminine", "diurnal_or_nocturnal": "nocturnal"},
+      "rulership": {"domicile_traditional": "Jupiter", "domicile_modern": "Neptune"},
+      "dignity": {
+        "exaltation": {"planet": "Venus", "degree": 27, "source_ids": ["D1"], "variant_degree_note": "Bir kaynakta 24° olarak da geçer."},
+        "detriment": {"planet": "Mercury"},
+        "fall": {"planet": "Mercury", "degree": 15, "source_ids": ["D1", "D2"], "note": "Balık, Merkür için hem detriment HEM fall konumudur — bu, Merkür'ün kendi yücelme/domicile burçlarının (Başak) tam karşıtı olmasından kaynaklanır (Balık, Başak'ın karşıtıdır ve Merkür'ün domicile'i de aynı zamanda Başak olduğundan detriment+fall çakışması oluşur). Bu çakışma hatalı değildir, essential dignity sisteminin bilinen bir özelliğidir."}
+      },
+      "disputed_modern_claims": [],
+      "triplicity_ref": {"element": "water", "see": "triplicity_systems.json → dorothean_system.table.water / ptolemaic_lilly_system.table.water"},
+      "bounds_and_decans_ref": {"see": "zodiac_degrees_and_bounds.json → egyptian_terms_bounds.table.pisces, decans.chaldean_system.table.pisces, decans.triplicity_modern_system.table_traditional_rulers.pisces"},
+      "opposite_sign": "virgo",
+      "dispositor_chain_note": "Balık'ın geleneksel yöneticisi Jüpiter, modern yöneticisi Neptün'dür.",
+      "body_part": "ayaklar"
+    }
+  ],
+
+  "elements": {
+    "fire": {"tr": "Ateş", "signs": ["aries", "leo", "sagittarius"], "polarity": "masculine", "nature": "girişken, enerjik, kendiliğinden"},
+    "earth": {"tr": "Toprak", "signs": ["taurus", "virgo", "capricorn"], "polarity": "feminine", "nature": "pratik, somut, duyusal"},
+    "air": {"tr": "Hava", "signs": ["gemini", "libra", "aquarius"], "polarity": "masculine", "nature": "zihinsel, sosyal, kavramsal"},
+    "water": {"tr": "Su", "signs": ["cancer", "scorpio", "pisces"], "polarity": "feminine", "nature": "duygusal, sezgisel, akışkan"}
+  },
+  "modalities": {
+    "cardinal": {"tr": "Öncü", "signs": ["aries", "cancer", "libra", "capricorn"], "nature": "başlatan, girişimci"},
+    "fixed": {"tr": "Sabit", "signs": ["taurus", "leo", "scorpio", "aquarius"], "nature": "sürdüren, kararlı, direnç gösteren"},
+    "mutable": {"tr": "Değişken", "signs": ["gemini", "virgo", "sagittarius", "pisces"], "nature": "uyarlanan, geçiş yapan, esnek"}
+  },
+  "opposite_pairs": [
+    ["aries", "libra"], ["taurus", "scorpio"], ["gemini", "sagittarius"],
+    ["cancer", "capricorn"], ["leo", "aquarius"], ["virgo", "pisces"]
+  ],
+
+  "chart_sect_disambiguation": {
+    "critical_note": "ÖNEMLİ: 'sign_classification.diurnal_or_nocturnal' (burcun KENDİ sabit, değişmez sınıfı — örn. Koç her zaman 'diurnal burç'tur) ile bir NATAL HARİTANIN gündüz haritası mı gece haritası mı olduğu (Güneş'in ufkun üstünde/altında olmasına göre, HER haritada FARKLI olabilen bir hesaplama) birbirinden tamamen bağımsızdır. Örneğin: gece doğan biri Koç yükselenine sahip olabilir — bu durumda harita 'gece haritası'dır ama Koç burcu yine de kendi sabit sınıfında 'diurnal burç' olarak kalır. Bu iki kavramı karıştırmak, triplicity yöneticisi hesaplamasında ve genel sect analizinde ciddi yorumlama hatalarına yol açar. Natal haritanın gündüz/gece hesaplanması bu modülün kapsamı dışındadır (bkz. C. Evler / E. Natal Astroloji modülleri)."
+  }
+}

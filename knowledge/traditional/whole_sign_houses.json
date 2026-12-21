@@ -1,0 +1,44 @@
+{
+  "_meta": {
+    "topic": "whole_sign_houses",
+    "module": "I. Geleneksel Batı Astrolojisi (Traditional Western Astrology)",
+    "last_verified": "2026-12-20",
+    "source_registry": {
+      "T1": {"name": "Chris Brennan - The Astrology Podcast Ep.52: Whole Sign Houses (The Best System of House Division)", "url": "theastrologypodcast.com/?p=2085", "type": "secondary/professional_practitioner"},
+      "T2": {"name": "The Astrology Podcast - Whole Sign Houses slayt/PDF sunumu", "url": "theastrologypodcast.com/wp-content/uploads/2015/11/whole-sign-houses.pdf", "type": "secondary/professional_practitioner"},
+      "T3": {"name": "Chris Brennan - Ep.227: Origins of the House Division Debate in Ancient Astrology", "url": "theastrologypodcast.com/?p=7009", "type": "secondary/professional_practitioner"},
+      "T4": {"name": "James Holden - 1982 AFA Journal of Research makalesi (whole sign houses'ın yeniden keşfi)", "type": "academic/historical_primary", "note": "Doğrudan erişilmedi; Chris Brennan'ın transkriptinden ikincil olarak aktarıldı"},
+      "T5": {"name": "Robert Schmidt & Robert Hand - 1990'ların ortasında whole sign houses'ın doğrulanması ve isimlendirilmesi (Project Hindsight)", "type": "academic/historical_primary", "note": "Doğrudan erişilmedi; ikincil kaynaklardan aktarıldı"},
+      "T6": {"name": "Fifth House Astrology (Substack) - Whole Sign Houses", "url": "fifthhouseastrology.substack.com/p/whole-sign-houses", "type": "secondary/practitioner_blog"},
+      "T7": {"name": "Scribd - House Systems in Astrology (genel ev sistemleri karşılaştırması)", "url": "scribd.com/document/628491417/House-Systems-in-Astrology", "type": "tertiary/aggregator"}
+    }
+  },
+  "definition": {
+    "text": "Whole Sign Houses (Tam Burç Evleri), Yükselen'in içinde bulunduğu burcun tamamının (0°-30°) 1. ev olarak kabul edildiği, bir sonraki burcun 2. ev olduğu ve bu şekilde devam eden bir ev hesaplama sistemidir. Her ev tam olarak bir burca karşılık gelir; ev kavşakları burç sınırlarıyla çakışır.",
+    "calculation_rule": "Yükselen hangi burçtaysa, o burç bütünüyle 1. ev olur (0°'den 30°'ye kadar). Yükselenin derecesi evin neresinde olduğunu etkilemez.",
+    "source_ids": ["T2"]
+  },
+  "historical_status": {
+    "antiquity_claim": "Whole Sign Houses, Batı astrolojisinin bilinen en eski ev sistemi olarak kabul edilir ve MÖ 1. yüzyıldan MS 7. yüzyıla kadar olan Helenistik dönemde neredeyse tüm astrologlarca kullanılmıştır — bu yaklaşık bin yıllık bir dönemdir.",
+    "rediscovery": "Sistem Batı astrolojisinde unutulmuş, ancak Hint (Vedik) astrolojisinde kesintisiz biçimde kullanılmaya devam etmiştir (Helenistik astrolojinin MÖ 1. yüzyılda Hindistan'a ulaşmasıyla). Batı astrolojisinde yeniden keşfi, astrolog James Holden'ın 1982'de American Federation of Astrologers Journal of Research'te yayınladığı bir makaleyle başlamış, 1990'ların ortasında Robert Schmidt ve Robert Hand tarafından doğrulanıp 'whole sign houses' adıyla popülerleştirilmiştir.",
+    "modern_adoption": "2000'lerin sonu/2010'ların başından itibaren Helenistik ve geleneksel astrolojiye duyulan ilginin artmasıyla yaygınlaşmaya başlamış, günümüzde bazı popüler modern astrologlar (örn. Chani Nicholas) tarafından da birincil sistem olarak benimsenmiştir.",
+    "source_ids": ["T1", "T2", "T3", "T4", "T5", "T6"]
+  },
+  "shift_to_quadrant_houses": {
+    "timing": "Erken Orta Çağ astrologları (örn. Sahl ibn Bishr ve Maşallah, yaklaşık MS 800) hâlâ ağırlıklı olarak Whole Sign Houses kullanıyordu. Ebu Ma'şer (Abu Ma'shar, yaklaşık MS 850) döneminde ve sonrasında ani bir kuadrant ev sistemlerine geçiş yaşandı.",
+    "reason_unknown": "Bu geçişin neden yaşandığı kesin olarak bilinmemektedir. Bu, projenin kalite kontrol ilkesi gereği açıkça 'bilinmiyor' olarak işaretlenmelidir — spekülatif teoriler (örn. Robert Hand'in öne sürdüğü 'çeviri hatası/yanlış anlama' teorisi) kesin bir açıklama olarak sunulmamalıdır.",
+    "is_speculative": true,
+    "alternative_theories_mentioned": "Yeni açı doktrinlerinin ortaya çıkışı ve ilgili kavramsal kaymalar da olası bir açıklama olarak öne sürülmüştür, ancak bu da kesinleşmiş bir sonuç değildir.",
+    "source_ids": ["T2", "T3"]
+  },
+  "relationship_to_other_doctrines": {
+    "aspect_and_house_connection": "Helenistik gelenekte pek çok ev anlamı ve doktrini (örn. bazı evlerin 'zor' kabul edilmesinin Yükselen'e açı yapmamasıyla ilişkilendirilmesi — örn. 'Spirit' ve 'Body' yerleri) yalnızca Whole Sign Houses bağlamında kavramsal olarak tutarlıdır. Aynı mantık kuadrant ev sistemlerinde aynı şekilde işlemez, çünkü kuadrant sistemlerde ev kavşakları burç sınırlarıyla çakışmaz ve bir evdeki gezegenin burcu ile Yükselen burcu arasındaki açısal ilişki whole sign mantığından farklılaşır.",
+    "source_ids": ["T2"]
+  },
+  "comparison_with_quadrant_systems": {
+    "key_difference": "Kuadrant ev sistemlerinde (Placidus, Koch, Regiomontanus vb.) ev kavşakları gökyüzünün gerçek zaman bazlı bölünmesiyle (örn. gündönümü çizgileri) hesaplanır ve genellikle burç sınırlarıyla çakışmaz; bir burç birden fazla evi kapsayabilir veya bir ev birden fazla burcu kapsayabilir (intercepted signs). Whole Sign Houses'ta bu durum oluşmaz; her ev tam olarak bir burca eşittir.",
+    "is_universal_standard": false,
+    "note": "Hangi ev sisteminin 'doğru' olduğu modern astroloji camiasında hâlâ tartışmalı bir konudur; bu belge hiçbir sistemi diğerine üstün ilan etmez, yalnızca tarihsel ve kavramsal farkları raporlar.",
+    "source_ids": ["T7", "T3"]
+  }
+}

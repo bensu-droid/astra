@@ -1,0 +1,53 @@
+{
+  "_meta": {
+    "topic": "traditional_vs_modern_rulership",
+    "module": "I. Geleneksel Batı Astrolojisi (Traditional Western Astrology)",
+    "last_verified": "2026-12-20",
+    "source_registry": {
+      "R1": {"name": "Wikipedia - Domicile (astrology)", "url": "en.wikipedia.org/wiki/Domicile_(astrology)", "type": "tertiary/encyclopedia"},
+      "R2": {"name": "Wikipedia - Chart Rulership", "url": "en.wikipedia.org/wiki/Chart_Rulership", "type": "tertiary/encyclopedia"},
+      "R3": {"name": "ElsaElsa - A Primer on Traditional and Modern Rulerships", "url": "elsaelsa.com/astrology/a-primer-on-traditional-and-modern-rulerships", "type": "secondary/practitioner_blog"},
+      "R4": {"name": "Medieval Astrology Guide - Traditional Planetary Domiciles", "url": "medievalastrologyguide.com/new-page-3", "type": "secondary/teaching_site"},
+      "R5": {"name": "Astro.com (Astrodienst) FAQ - Traditional Astrology Options ('Uranus-Pluto off')", "url": "astro.com/cgi/xa.cgi/faq/fq_fh_tradition_e.htm", "type": "primary/institutional"},
+      "R6": {"name": "Kepler College Library - Joseph Crane, dış gezegenlerin ev/burç yönetimine dahil edilmesi tarihi", "url": "library.keplercollege.org/?p=493", "type": "secondary/academic_teaching_material"},
+      "R7": {"name": "That Awkward Witch (Substack) - Traditional rulership ve prediktif teknikler uyumu", "url": "thatawkwardwitch.substack.com/p/beyond-usual-understanding", "type": "tertiary/practitioner_blog"},
+      "R8": {"name": "Chani Nicholas - What's the difference between traditional and modern astrology?", "url": "chani.com/astro-education/whats-the-difference-between-traditional-and-modern-astrology", "type": "secondary/professional_practitioner"},
+      "R9": {"name": "Patheos (Astrological Musings) - Traditional vs Modern Astrology (Dane Rudhyar ve transpersonal gezegen kavramı tarihi)", "url": "patheos.com/blogs/astrologicalmusings/?p=13566", "type": "secondary/practitioner_blog"},
+      "R10": {"name": "Astrolearn.com (Philip Graves) - Introduction to Rulership & Dignities 1", "url": "astrolearn.com/?p=14868", "type": "secondary/professional_practitioner"}
+    }
+  },
+  "definition": {
+    "text": "Geleneksel (traditional/klasik) yönetim sistemi, yalnızca çıplak gözle görülebilen 7 klasik gök cismine (Güneş, Ay, Merkür, Venüs, Mars, Jüpiter, Satürn) dayanır ve her burcun bir veya iki yöneticisi (domicile ruler) olduğunu kabul eder. Modern yönetim sistemi ise 18. yüzyıldan itibaren keşfedilen Uranüs, Neptün ve Plüton'u da yönetici gezegenler olarak üç burca (sırasıyla Kova, Balık, Akrep) ekler.",
+    "source_ids": ["R1", "R2"]
+  },
+  "traditional_rulership_table": {
+    "aries": "Mars", "taurus": "Venüs", "gemini": "Merkür", "cancer": "Ay",
+    "leo": "Güneş", "virgo": "Merkür", "libra": "Venüs", "scorpio": "Mars",
+    "sagittarius": "Jüpiter", "capricorn": "Satürn", "aquarius": "Satürn", "pisces": "Jüpiter",
+    "symmetry_note": "Bu sistemde Güneş ve Ay yalnızca birer burcu (Aslan ve Yengeç) yönetirken, diğer 5 klasik gezegen ikişer burcu yönetir — bu, Güneş/Ay'dan Satürn'e doğru simetrik bir yapı oluşturur.",
+    "source_ids": ["R1", "R3", "R10"]
+  },
+  "modern_rulership_additions": {
+    "aquarius": {"traditional": "Satürn", "modern": "Uranüs", "co_rulership_practice": "Bazı modern astrologlar her iki gezegeni de 'ortak yönetici' (co-ruler) olarak kullanır."},
+    "pisces": {"traditional": "Jüpiter", "modern": "Neptün", "co_rulership_practice": "Bazı modern astrologlar her iki gezegeni de 'ortak yönetici' olarak kullanır."},
+    "scorpio": {"traditional": "Mars", "modern": "Plüton", "co_rulership_practice": "Bazı modern astrologlar her iki gezegeni de 'ortak yönetici' olarak kullanır."},
+    "historical_timing": "Bu değişiklikler Uranüs'ün 1781, Neptün'ün 1846 ve Plüton'un 1930 keşiflerinin ardından, modern astrologların yeni gezegenleri sisteme dahil etme çabasıyla ortaya çıkmıştır.",
+    "source_ids": ["R1", "R2", "R6"]
+  },
+  "debate_and_considerations": {
+    "symmetry_loss_argument": "Geleneksel astrologlar, Uranüs/Neptün/Plüton'un sisteme eklenmesinin klasik yönetim tablosunun simetrisini bozduğunu ve bunun sistemin sahiciliğinden şüphe duyulması için bir gerekçe olarak öne sürüldüğünü belirtir.",
+    "dignity_system_incompatibility": "Bir kaynağa göre, burç yönetimi (domicile) 5 temel essential dignity türünden yalnızca biridir (bkz. Gezegenler/Burçlar modülleri); Uranüs, Neptün ve Plüton'un geleneksel yükseliş (exaltation), triplicity, terms (bounds) ve decan (face) sistemlerinde yerleri yoktur — bu nedenle yalnızca domicile düzeyinde modern sisteme dahil edilmeleri, dignity sisteminin bütünlüğünü tam olarak koruyamaz.",
+    "predictive_technique_incompatibility": "Bir ikincil kaynağa göre, profections ve zodiacal releasing gibi geleneksel prediktif teknikler (bkz. Prediktif Teknikler modülü) yapısal olarak geleneksel yönetim sistemine dayanır; bu tekniklerin modern yönetim sistemiyle (örn. Akrep'in yöneticisi olarak Plüton kullanılarak) uygulanmasının teknik olarak tutarsız olduğu iddia edilir. **Bu, tek bir ikincil/pratisyen kaynağına dayanan bir görüştür** ve tüm geleneksel astrologlarca bu kadar kesin biçimde ifade edilmeyebilir.",
+    "single_source_caveat": true,
+    "psychological_modern_view": "Modern/psikolojik astroloji ekolünde (örn. Dane Rudhyar'ın etkisiyle), Uranüs/Neptün/Plüton 'transpersonal' (kişiötesi) gezegenler olarak kavramsallaştırılır ve bireysel psikolojik büyüme ile kolektif/toplumsal güçler arasındaki bağlantıyı temsil ettiği düşünülür; bu çerçevede yönetim ilişkisi geleneksel 'domicile' kavramından farklı bir anlam taşır.",
+    "source_ids": ["R3", "R4", "R6", "R7", "R9"]
+  },
+  "astro_com_institutional_note": {
+    "text": "Astro.com (Astrodienst), yazılımında kullanıcıların 'Uranus-Pluto off' seçeneğini açarak klasik yönetim sistemine (Kova=Satürn, Balık=Jüpiter, Akrep=Mars) geri dönebilmelerini sağlayan resmi bir ayar sunar; bu, iki sistemin de profesyonel astroloji yazılımlarında eşit derecede meşru kabul edildiğinin kurumsal bir göstergesidir.",
+    "source_ids": ["R5"]
+  },
+  "no_universal_consensus": {
+    "note": "Hangi yönetim sisteminin 'doğru' olduğu konusunda astroloji camiasında görüş birliği yoktur ve bu durum devam eden canlı bir tartışmadır (astroloji topluluklarında sıkça 'Facebook tartışması' olarak anılacak kadar yaygın bir anlaşmazlık konusu). Bu belge hiçbir tarafı 'doğru' ilan etmez.",
+    "source_ids": ["R1"]
+  }
+}

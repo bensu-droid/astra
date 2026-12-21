@@ -1,0 +1,55 @@
+{
+  "_meta": {
+    "topic": "solar_arc_directions",
+    "module": "J. İleri Teknikler (Advanced Techniques)",
+    "last_verified": "2026-12-20",
+    "source_registry": {
+      "A1": {"name": "Astrograph Support - What is the difference between a Secondary and Solar Arc Progression?", "url": "support.astrograph.com/support/solutions/articles/66000521995", "type": "secondary/software_documentation"},
+      "A2": {"name": "Kerykeion.net - Introduction to Solar Arc Directions", "url": "kerykeion.net/content/learn-astrology/solar-arc-introduction", "type": "secondary/software_documentation"},
+      "A3": {"name": "Astrotheme - Secondary Progressions (Solar Arc karşılaştırması dahil)", "url": "astrotheme.com/secondary-progressions-astrology.php", "type": "secondary/teaching_site"},
+      "A4": {"name": "Augurine - Solar Arc Directions Calculator (4 tekniğin karşılaştırmalı tablosu)", "url": "augurine.com/tools/solar-arc-directions-calculator", "type": "secondary/teaching_site"},
+      "A5": {"name": "Augurine - Primary Directions Calculator (Naibod key açıklaması)", "url": "augurine.com/tools/primary-directions-calculator", "type": "secondary/teaching_site"},
+      "A6": {"name": "Scribd - Janus Solar Arc makalesi (hesaplama yöntemleri: 1°=1 yıl, Naiboda Key, Individual Solar Arc)", "url": "scribd.com/document/432510288/Janus-Solar-Arc-article-pdf", "type": "tertiary/software_documentation"},
+      "A7": {"name": "Kepler College Store - Solar Arc Directions ders materyali tanıtımı", "url": "store.keplercollege.org/?p=27872", "type": "secondary/academic_teaching_material"},
+      "A8": {"name": "Astrology Weekly - Solar Arcs: astrological predictive technique", "url": "astrologyweekly.com/astrological-techniques/solar-arcs.php", "type": "secondary/teaching_site"}
+    }
+  },
+  "definition": {
+    "text": "Solar Arc Directions (Güneş Yayı Yönlendirmeleri), natal haritadaki TÜM gezegenlerin ve hassas noktaların (Ascendant, MC dahil), progressed (ilerletilmiş) Güneş'in natal Güneş'ten o yıla kadar kat ettiği açısal mesafe (yay/arc) kadar aynı yönde ve aynı miktarda ileri hareket ettirilmesiyle hesaplanan bir prediktif/sembolik tekniktir.",
+    "source_ids": ["A1", "A2"]
+  },
+  "distinction_from_secondary_progression": {
+    "shared_basis": "Hem Solar Arc hem Secondary Progression, Güneş'in yaklaşık günde 1° hareket etmesi prensibine (gün-yıl formülü) dayanır ve bu nedenle her iki teknikte de progressed Güneş yılda yaklaşık 1° ilerler.",
+    "key_difference": "Secondary Progression'da her gezegen KENDİ GERÇEK günlük hızıyla ilerletilir (örn. progressed Ay yılda ~13° hareket edebilirken, progressed Plüton neredeyse hiç hareket etmez). Solar Arc'ta ise TÜM gezegenler ve noktalar, yalnızca progressed Güneş'in o yıla kadar aldığı YAY kadar (hepsi aynı miktarda) ileri hareket ettirilir — yani Solar Arc Plüton da Solar Arc Güneş ile aynı miktarda (yaklaşık 1°/yıl) hareket eder.",
+    "practical_implication": "Bu nedenle Solar Arc, natal harita içindeki açısal ilişkileri (natal aspektleri) korurken bütün haritayı tek bir birim olarak kaydırır; Secondary Progression'da ise gezegenler birbirinden bağımsız hızlarda hareket ettiği için yeni iç açılar (progressed-to-progressed aspects) oluşabilir.",
+    "source_ids": ["A1", "A2", "A4"]
+  },
+  "calculation_methods": {
+    "simple_method": {
+      "rule": "1 derece = 1 yaş (basitleştirilmiş, genel amaçlı hesaplama).",
+      "precision_note": "Bu basitleştirme, yorumlama hassasiyetinde yarım yıldan bir buçuk yıla kadar sapmaya yol açabilir; kritik zamanlama için yeterince hassas kabul edilmez.",
+      "source_ids": ["A6"]
+    },
+    "naibod_key": {
+      "rule": "Güneş'in ortalama günlük hareketi olan 0°59'08\" (yaklaşık 0.9856°) kullanılarak 1 yıl = 0°59'08\" formülüyle hesaplanır.",
+      "inverse_ratio": "Bu, 1°'lik bir yayın yaklaşık 1.0146 yıla karşılık geldiği anlamına gelir (Naibod Key, Primary Directions tekniğinde de kullanılan ortak bir standarttır).",
+      "source_ids": ["A5", "A6", "A3"]
+    },
+    "individual_solar_arc": {
+      "rule": "Doğum anındaki Güneş'in GERÇEK (ortalama değil, o günkü gerçek) günlük hareketi kullanılır; bu değer yılın zamanına göre 0°57'05\" ile 1°01'10\" arasında değişir (Dünya'nın eliptik yörüngesi nedeniyle Güneş'in görünür hızı mevsimsel olarak değişir).",
+      "precision_note": "En hassas ve en güvenilir yöntem olarak kabul edilir, kritik zamanlama için tercih edilir.",
+      "source_ids": ["A6"]
+    },
+    "methods_not_universally_standardized": true
+  },
+  "popularity_and_usage": {
+    "note": "Pek çok çağdaş astrolog tarafından Secondary Progression'a tercih edilen bir alternatif olarak kullanılır; bazı pratisyenler Solar Arc'ı önemli yaşam olaylarının zamanlamasında Secondary Progression'dan daha güvenilir bulur. Ancak bu bir pratisyen tercihidir, evrensel bir üstünlük iddiası değildir — Secondary Progression hâlâ en yaygın kullanılan tekniktir.",
+    "is_practitioner_preference_not_consensus": true,
+    "source_ids": ["A7", "A3"]
+  },
+  "relation_to_other_techniques": {
+    "primary_directions": "Solar Arc, tarihsel olarak çok daha eski ve hesaplaması çok daha karmaşık olan Primary Directions tekniğinin basitleştirilmiş/modernize edilmiş bir türevi olarak görülür; her ikisi de Naibod Key'i kullanabilir.",
+    "cosmobiology_connection": "Solar Arc Directions, Reinhold Ebertin'in Kozmobiyoloji okulunda midpoint tekniğiyle birlikte temel bir prediktif araç olarak kullanılır (bkz. `midpoints_cosmobiology.json`).",
+    "source_ids": ["A5", "A4"]
+  }
+}

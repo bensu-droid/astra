@@ -1,0 +1,63 @@
+{
+  "_meta": {
+    "topic": "zodiacal_releasing",
+    "module": "J. İleri Teknikler (Advanced Techniques)",
+    "last_verified": "2026-12-20",
+    "methodological_note": "Zodiacal Releasing, Vettius Valens'in Anthology'sinin (Kitap IV) 20. yüzyılın sonlarında yapılan çevirileriyle yeniden keşfedilmiş tek-kaynaklı (single source) bir Helenistik tekniktir. Bazı hesaplama parametrelerinde (yıl uzunluğu, Oğlak periyodunun süresi, 'loosing of the bond' hedefi) farklı modern yorumcular arasında varyasyon vardır; bu belgede 'Brennan/Modern Standart' olarak anılan en yaygın kabul gören varyant esas alınmış, alternatifler şeffaf biçimde not edilmiştir.",
+    "source_registry": {
+      "Z1": {"name": "Vettius Valens - Anthology, Kitap IV, böl. 4-10 (çev. Mark Riley / Project Hindsight)", "type": "primary/classic_translated_source", "note": "Doğrudan erişilmedi; ikincil kaynaklardan (Brennan, stellium.readthedocs.io) aktarıldı. Tekniğin TEK bilinen klasik kaynağıdır"},
+      "Z2": {"name": "Chris Brennan - The Astrology Podcast: Zodiacal Releasing, an Ancient Timing Technique", "url": "theastrologypodcast.com/2019/02/11/zodiacal-releasing-an-ancient-timing-technique", "type": "secondary/professional_practitioner", "note": "18 saatlik kapsamlı dersin kısa tanıtımı; Brennan bu tekniği modern astrolojiye yeniden kazandıran başlıca isimdir"},
+      "Z3": {"name": "Kerykeion.net - Zodiacal Releasing from the Lot of Fortune (giriş)", "url": "kerykeion.net/content/learn-astrology/predictive-zodiacal-releasing-fortune", "type": "secondary/software_documentation"},
+      "Z4": {"name": "Kerykeion.net - Zodiacal Releasing: Genel Giriş", "url": "kerykeion.net/content/learn-astrology/predictive-zodiacal-releasing-introduction", "type": "secondary/software_documentation"},
+      "Z5": {"name": "Kerykeion.net - Zodiacal Releasing from the Lot of Spirit", "url": "kerykeion.net/content/learn-astrology/predictive-zodiacal-releasing-spirit", "type": "secondary/software_documentation"},
+      "Z6": {"name": "stellium.readthedocs.io - Zodiacal Releasing metodoloji karşılaştırması (parametre varyasyonları)", "url": "stellium.readthedocs.io/en/stable/_sources/methodology/README.md.txt", "type": "tertiary/developer_documentation", "note": "Farklı yazılım/yorumcuların kullandığı parametre varyasyonlarını karşılaştıran teknik kaynak; yorumlama otoritesi olarak değil, metodolojik şeffaflık için kullanıldı"},
+      "Z7": {"name": "Cat Dory Squarespace Blog - How To Use Zodiacal Releasing As A Timing Technique", "url": "cat-dory-xxm7.squarespace.com/blog/how-to-use-zodiacal-releasing-as-a-timing-technique", "type": "tertiary/practitioner_blog"}
+    }
+  },
+  "definition": {
+    "text": "Zodiacal Releasing (Burç Serbestleme), Helenistik astrolog Vettius Valens (MS 2. yüzyıl) tarafından tanımlanan, bir 'Lot' (genellikle Lot of Fortune veya Lot of Spirit) üzerinden hesaplanan, hayatın farklı dönemlerini burçlara göre iç içe geçmiş periyotlara (zaman-efendisi/time-lord sistemi) bölen bir Helenistik zamanlama tekniğidir.",
+    "attribution_note": "Teknik bazı ikincil kaynaklarda Helenistik bir astrolog olan 'Abraham'a atfedilir, ancak bize ulaşan tek detaylı anlatımı Valens'in Anthology'sindedir; Abraham atfı doğrulanmamış/tek kaynaklı bir tarihsel iddiadır.",
+    "single_source_caveat": true,
+    "source_ids": ["Z1", "Z2", "Z4"]
+  },
+  "starting_points": {
+    "lot_of_fortune_releasing": {
+      "domain": "Beden, sağlık, maddi koşullar, kişinin başına gelen (kontrolü dışındaki) olaylar.",
+      "source_ids": ["Z3", "Z7"]
+    },
+    "lot_of_spirit_releasing": {
+      "domain": "Kariyer, yaşam amacı, bilinçli eylemler, kişinin aktif olarak yaptığı seçimler.",
+      "source_ids": ["Z5", "Z7"]
+    },
+    "lot_of_eros_releasing": {
+      "domain": "İlişkiler, evlilik, aşk.",
+      "note": "Bazı kaynaklarda üçüncü bir 'kitap' olarak anılır ancak Fortune/Spirit kadar yaygın kullanılmaz; bu modülde kapsam dışı bırakılmıştır (bkz. eksikler belgesi).",
+      "out_of_scope": true,
+      "source_ids": ["Z7"]
+    }
+  },
+  "mechanism": {
+    "basic_principle": "Seçilen Lot'un bulunduğu burçtan başlayarak, zodyak sırasıyla ilerleyen iç içe geçmiş 4 seviyeli (nested) periyotlar hesaplanır (Seviye 1: Büyük dönemler (Major periods), Seviye 2: Alt dönemler, Seviye 3: Alt-alt dönemler, Seviye 4: En küçük birim). Her burcun kendine ait, geleneksel yönetim sistemine dayanan bir yıl sayısı vardır (örn. Koç/Mars = 15 yıl, Oğlak/Satürn = standart olarak 27 yıl — bazı kaynaklarda 30 yıl).",
+    "capricorn_year_discrepancy": "Oğlak burcunun periyot süresi (standart olarak 27 yıl kabul edilir, ancak bir azınlık görüşü 30 yıl kullanır) konusunda kaynaklar arasında bir anlaşmazlık vardır.",
+    "is_unresolved_disagreement": true,
+    "source_ids": ["Z4", "Z6"]
+  },
+  "peak_periods_and_loosing_of_the_bond": {
+    "peak_periods": "Belirli burç periyotları, kişinin yaşamında yüksek önem/aktivite dönemleri (öne çıkma, geçiş, dönüm noktaları) olarak işaretlenir.",
+    "loosing_of_the_bond": "Bir seviyedeki periyot, başlangıç burcuna karşıt (opposite) burca ulaştığında özel bir aktivasyon/dönüşüm noktası ('bağın çözülmesi') olarak yorumlanır. **Şeffaflık notu**: Bu 'çözülme hedefinin' karşıt burç mu yoksa üçgen (trine) açı yapan burç mu olduğu konusunda Valens'in orijinal metninin yorumunda modern yorumcular arasında bir anlaşmazlık vardır; Valens'e dayandırılan çoğunluk görüşü karşıt burcu esas alır, bazı çağdaş pratisyenler üçgen açıyı tercih eder.",
+    "is_unresolved_disagreement": true,
+    "source_ids": ["Z3", "Z4", "Z6"]
+  },
+  "calculation_parameter_variations": {
+    "note": "Teknik modern yazılımlarla yeniden canlandırıldığından, farklı hesaplama parametreleri arasında teknik varyasyonlar tespit edilmiştir. Bu, projenin kalite kontrol ilkesi gereği şeffaf biçimde listelenir.",
+    "year_length": {"majority_view": "360 gün (Valens/Brennan geleneği)", "minority_view": "365.25 gün (bazı modern yazılımlar)"},
+    "fortune_spirit_sect_reversal": {"majority_view": "Lot'lar sect'e göre tersine çevrilir (Valens/Schmidt/Brennan)", "minority_view": "Tersine çevrilmez, her zaman tek formül kullanılır (Ptolemy/Lilly geleneği — bkz. Helenistik Lot'lar modülü, Geleneksel Batı Astrolojisi)"},
+    "is_universal_standard": false,
+    "source_ids": ["Z6"]
+  },
+  "modern_recovery_context": {
+    "note": "Teknik, Valens'in Anthology'sinin İngilizce'ye kapsamlı çevirisinin yapılmasına kadar (20. yüzyılın sonları) Batı astroloji camiasında büyük ölçüde unutulmuştu; bu nedenle modern yazılımlar ve derslerle erişilebilir hale gelmesi oldukça yakın tarihlidir. Hindistan astrolojisindeki 'dasha' sistemleriyle kavramsal benzerlik taşıdığı belirtilir (her ikisi de yaşamı iç içe geçmiş zaman-efendisi dönemlerine böler), ancak bu iki sistem arasında doğrudan tarihsel bir bağlantı kurulmamıştır; benzerlik yalnızca yapısal düzeydedir.",
+    "source_ids": ["Z2", "Z4"]
+  },
+  "requires_birth_time": true
+}

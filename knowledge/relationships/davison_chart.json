@@ -1,0 +1,63 @@
+{
+  "_meta": {
+    "topic": "davison_relationship_chart",
+    "module": "H. İlişki Astrolojisi (Relationship Astrology)",
+    "last_verified": "2026-12-20",
+    "source_registry": {
+      "Da1": {"name": "Astro.com (Astrodienst) FAQ - Davison Relationship Chart", "url": "astro.com/cgi/xa.cgi/faq/fq_fh_partner_e.htm", "type": "primary/institutional"},
+      "Da2": {"name": "Astro.com - Davison Relationship Chart, uncorrected", "url": "astro.com/cgi/h.cgi?f=gch&h=gch65", "type": "primary/institutional"},
+      "Da3": {"name": "Astro.com - Davison Relationship Chart, corrected", "url": "astro.com/cgi/h.cgi?f=gch&h=gch64", "type": "primary/institutional"},
+      "Da4": {"name": "Kerykeion.net - The Davison Relationship Chart: A Shared Moment in Time", "url": "kerykeion.net/content/learn-astrology/branches-davison-chart-introduction", "type": "secondary/software_documentation"},
+      "Da5": {"name": "Kerykeion.net - Guide: Reading the Davison Chart", "url": "kerykeion.net/content/learn-astrology/guide-reading-davison-chart", "type": "secondary/software_documentation"},
+      "Da6": {"name": "Ronald Davison - orijinal teknik geliştiricisi", "type": "historical/practitioner", "note": "Tekniğin adını aldığı astrolog; orijinal yayınına doğrudan erişilmedi, ikincil kaynaklardan (astro.com, kerykeion.net) aktarıldı"}
+    }
+  },
+  "definition": {
+    "text": "Davison Relationship Chart (Davison İlişki Haritası), iki kişinin doğum tarihleri, saatleri ve yerleri arasındaki zaman VE mekan ortalaması (midpoint) için hesaplanan gerçek bir doğum haritasıdır. İngiliz astrolog Ronald Davison tarafından geliştirilmiştir.",
+    "key_distinction_from_composite": "Composite chart gezegen pozisyonlarının matematiksel ortalamasını alırken (gerçek bir ana karşılık gelmeyen soyut bir kurgu), Davison chart gerçek bir zaman ve mekan anı için hesaplanır — yani gökyüzünün o 'orta an'daki gerçek konumunu gösteren, astronomik olarak var olmuş bir haritadır.",
+    "source_ids": ["Da1", "Da4", "Da5"]
+  },
+  "calculation_method": {
+    "time_midpoint": "İki doğum tarihi/saati arasındaki orta nokta hesaplanır (örn. Kişi A 1 Ocak 1990, Kişi B 1 Ocak 2000 doğumluysa, Davison anı yaklaşık 1 Ocak 1995'tir).",
+    "place_midpoint": "İki doğum yerinin enlem/boylam ortalaması (veya küresel/spherical orta nokta) hesaplanır.",
+    "chart_casting": "Bu hesaplanan orta tarih, saat ve yer için standart bir natal harita gibi gezegen pozisyonları, Ascendant, MC ve ev kavşakları hesaplanır.",
+    "source_ids": ["Da1", "Da4"]
+  },
+  "variants": {
+    "uncorrected": {
+      "description": "İki doğum zamanı arasındaki tam orta nokta kullanılır; ek bir düzeltme yapılmaz.",
+      "source_ids": ["Da2", "Da1"]
+    },
+    "corrected": {
+      "description": "Zaman, ortaya çıkan Midheaven'ın (MC) composite chart'ın MC'si ile tam kavuşum oluşturacak şekilde 'düzeltilir'. Bu, Davison Relationship Chart'ın orijinal/klasik hesaplama yöntemidir.",
+      "source_ids": ["Da3", "Da1"]
+    },
+    "spherical_midpoint": {
+      "description": "Uncorrected varyantın bir alt türüdür; doğum yerleri arasındaki 'orta nokta' küresel geometri kullanılarak (en kısa mesafe/great-circle) hesaplanır, düz enlem-boylam ortalaması yerine.",
+      "source_ids": ["Da1"]
+    },
+    "reference_place": {
+      "description": "Composite chart'taki reference place yöntemine benzer şekilde, kullanıcının belirlediği bir referans yer kullanılarak hesaplanan varyant.",
+      "source_ids": ["Da1"]
+    },
+    "variant_is_not_universally_standardized": true
+  },
+  "key_advantage_over_composite": {
+    "real_moment_enables_predictive_techniques": "Davison chart gerçek bir zaman/yer anına karşılık geldiği için, kendisine transit, progression (ilerletme), solar return gibi tüm standart prediktif teknikler composite chart'a göre çok daha az tartışmalı biçimde uygulanabilir. Composite chart'ın aksine (bkz. composite_chart.json 'limitations'), Davison chart'a transit yapan gezegenler ilişkinin dış baskılarını/aktivasyonlarını anlamlı biçimde temsil eder.",
+    "source_ids": ["Da4", "Da5", "Da1"]
+  },
+  "interpretation_note": {
+    "represents_real_historical_moment": "Davison chart, hesaplandığı tarihin/anın niteliklerini taşır (örn. o dönemde gerçekleşen kolektif/jenerasyonel gezegen döngüleri); bu nedenle bazı astrologlar bunu ilişkinin sembolik olarak 'ne zaman ve nerede başladığını' gösteren bir harita olarak yorumlar.",
+    "caution_against_overreliance": "Bir ikincil kaynak (Scribd belge), astrologların Davison chart'ı 'ruh eşi' kanıtı veya 'iyi bir evlilik tarihi' belirlemek için fazla kesin biçimde kullanmaya çalışan danışanlarla karşılaştığını, bu yaklaşımın astrolojik olarak sorunlu olduğunu belirtir. Bu, projenin genel ilkesiyle örtüşür: hiçbir teknik kesin/kaderci bir 'kanıt' olarak sunulmamalıdır.",
+    "source_ids": ["Da4"]
+  },
+  "comparison_with_other_techniques": {
+    "synastry_composite_davison_three_layers": {
+      "synastry": "İki haritayı yan yana karşılaştırır; 'kimya'yı (chemistry) ve anlık etkileşimi gösterir.",
+      "composite": "İki haritayı matematiksel olarak tek bir soyut haritada birleştirir; ilişkinin 'ne olduğunu' (bağımsız bir varlık olarak) gösterir, ancak gerçek bir ana karşılık gelmez.",
+      "davison": "Gerçek bir zaman-mekan orta noktası kullanır; ilişkinin 'amacını ve zamanlamasını' gösterdiği iddia edilir ve prediktif tekniklerle (transit, progression) uyumludur.",
+      "best_practice_note": "Bir ikincil kaynak (augurine.com), üç tekniğin de tamamlayıcı katmanlar olarak birlikte kullanılmasını önerir; tek bir teknik diğerlerinin yerini tutmaz.",
+      "source_ids": ["Da1"]
+    }
+  }
+}

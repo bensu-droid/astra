@@ -1,0 +1,149 @@
+{
+  "_meta": {
+    "description": "Majör ve minör açıların standardize edilmiş teknik verileri: derece, doğa (uyumlu/zorlayıcı/nötr), orb aralıkları, tarihsel köken.",
+    "schema_version": "1.0",
+    "last_updated": "2026-12-18",
+    "source_registry": {
+      "A1": {"title": "Astrological aspect", "author": "Wikipedia", "access": "Doğrudan erişildi (2026-12-18)", "supports": "Majör açı tanımları, Ptolemaic aspects, orb genel ilkeleri"},
+      "A2": {"title": "Aspects Macphereson (derleme)", "author": "slideshare.net üzerinden erişilen akademik derleme", "access": "Doğrudan erişildi", "supports": "Kepler'in majör/minör ayrımı, harmonic/integer-division mantığı, Ptolemy'nin conjunction'ı aspect saymadığı iddiası"},
+      "A3": {"title": "Llewellyn Encyclopedia - Aspects", "author": "llewellyn.com", "access": "Doğrudan erişildi", "supports": "Orb genel ilkeleri, minör açı listesi"},
+      "A4": {"title": "Guide: Orbs - Which to Use", "author": "kerykeion.net", "access": "Doğrudan erişildi", "supports": "Modern orb aralıkları, applying/separating, okul farkları (Vedic/Uranian)"},
+      "A5": {"title": "Foundation: Orbs", "author": "kerykeion.net", "access": "Doğrudan erişildi", "supports": "Standart orb aralıkları tablosu"},
+      "A6": {"title": "sta.co Glossary - Orbs", "author": "Society/STA eğitim portalı", "access": "Doğrudan erişildi", "supports": "Geleneksel 'moiety' sistemi (Lilly tarzı, gezegen bazlı orb + ortalama yöntemi)"},
+      "A7": {"title": "astrotheme.com - Astrological Aspects", "author": "astrotheme.com", "access": "Doğrudan erişildi", "supports": "11 açılı modern yazılım orb tablosu örneği (natal/transit farkı)"},
+      "A8": {"title": "Minor Aspects definition", "author": "astrolibrary.org", "access": "Doğrudan erişildi", "supports": "Minör açı derece listesi, septile/novile/biseptile/triseptile"},
+      "A9": {"title": "Sacred Texts - Astrology (aia06)", "author": "sacred-texts.com (tarihsel/geleneksel metin arşivi)", "access": "Doğrudan erişildi", "supports": "Geleneksel 'iyi/kötü açı' (good/evil aspects) sınıflandırması — tarihsel bir kaynak, modern bir norm olarak sunulmaz"},
+      "A10": {"title": "Orb of Influence", "author": "scribd.com üzerinden erişilen ders notu", "access": "Doğrudan erişildi", "supports": "Partile/applying/separating tanımları, gezegen bazlı orb örneği"}
+    },
+    "methodological_note": "Orb konusunda TEK BİR evrensel standart YOKTUR (bkz. A5: 'there is no single universal orb table'). Bu modül, birden fazla kaynaktan derlenen orb aralıklarını 'yaygın pratik' olarak sunar, 'tek doğru değer' olarak değil. Her açı kaydında birden fazla kaynağın orb önerisi ayrı ayrı belgelenmiştir."
+  },
+
+  "ptolemaic_major_aspects": [
+    {
+      "id": "conjunction",
+      "tr_name": "Kavuşum",
+      "degree": 0,
+      "division": 1,
+      "nature": "nötr (bağlamsal — gezegenlere göre uyumlu veya zorlayıcı olabilir)",
+      "historical_status": "Ptolemy'nin 'majör açı' listesine dahildir ancak bir kaynağa göre (A2) Ptolemy bizzat kavuşumu bağımsız bir 'açı' (aspect) olarak kabul ETMEMİŞTİR çünkü aralarında açısal bir 'ayrım' yoktur — bu, kaynaklar arasında tam netleşmemiş tarihsel bir noktadır ve bu bilgi bankası bunu çözülmüş gibi sunmaz.",
+      "orb_ranges_by_source": [
+        {"source_id": "A1", "range": "~0–10°, luminer yoksa bazı astrologlara göre maksimum 8°"},
+        {"source_id": "A5", "range": "8–10°, Güneş/Ay varsa daha geniş"},
+        {"source_id": "A6", "range": "Geleneksel 'moiety' yöntemi: Güneş 15°, Ay 12°, Merkür/Venüs/Mars 7°, bu değerlerin ortalaması hesaplanır (örn. Güneş-Ay: (15+12)/2=13°30')"}
+      ],
+      "interpretation_note": "İki gezegenin enerjisinin harmanlanması/birleşmesi olarak yorumlanır; doğası (kolay mı zor mu) harmanlanan gezegenlerin doğasına bağlıdır.",
+      "source_ids": ["A1", "A2", "A5", "A6"]
+    },
+    {
+      "id": "sextile",
+      "tr_name": "Altmışlık (Sextile)",
+      "degree": 60,
+      "division": 6,
+      "nature": "uyumlu (soft/easy)",
+      "orb_ranges_by_source": [
+        {"source_id": "A5", "range": "4–6°, luminer varsa daha geniş"},
+        {"source_id": "A7", "range": "Natal: 6.1° (örnek yazılım değeri); Transit: 2.3°"}
+      ],
+      "source_ids": ["A1", "A5", "A7"]
+    },
+    {
+      "id": "square",
+      "tr_name": "Kare (Square)",
+      "degree": 90,
+      "division": 4,
+      "nature": "zorlayıcı (hard/challenging)",
+      "orb_ranges_by_source": [
+        {"source_id": "A5", "range": "7–8°, luminer varsa daha geniş"},
+        {"source_id": "A7", "range": "Natal: 7.8° (örnek); Transit: 2.3°"}
+      ],
+      "special_note": "Güneş, Merkür ve Venüs natal haritada birbirleriyle ASLA kare açı yapamaz çünkü bu üç gezegen arasındaki maksimum ekliptik ayrım açısal olarak 90°'ye ulaşamayacak kadar sınırlıdır (Merkür Güneş'ten en fazla ~28°, Venüs ~47° uzaklaşabilir).",
+      "source_ids": ["A1", "A5", "A7"]
+    },
+    {
+      "id": "trine",
+      "tr_name": "Üçgen (Trine)",
+      "degree": 120,
+      "division": 3,
+      "nature": "uyumlu (soft/easy)",
+      "orb_ranges_by_source": [
+        {"source_id": "A5", "range": "7–8°, luminer varsa daha geniş"},
+        {"source_id": "A7", "range": "Natal örnek değer yakın aralıkta"}
+      ],
+      "special_note": "Aynı Güneş/Merkür/Venüs kısıtı burada da geçerlidir — bu üç gezegen birbirleriyle natal haritada asla trine açı da yapamaz.",
+      "source_ids": ["A1", "A5"]
+    },
+    {
+      "id": "opposition",
+      "tr_name": "Karşıtlık (Opposition)",
+      "degree": 180,
+      "division": 2,
+      "nature": "zorlayıcı (hard/challenging)",
+      "orb_ranges_by_source": [
+        {"source_id": "A5", "range": "7–8°, luminer varsa daha geniş"},
+        {"source_id": "A7", "range": "Natal örnek değer yakın aralıkta"}
+      ],
+      "source_ids": ["A1", "A5", "A7"]
+    }
+  ],
+
+  "traditional_minor_aspects": {
+    "note": "Bu iki açı, geleneksel astrologların çoğu tarafından da (sınırlı ölçüde) kullanılmıştır — diğer minör açılardan farklı olarak.",
+    "aspects": [
+      {
+        "id": "semisextile",
+        "tr_name": "Yarım-Altmışlık (Semisextile)",
+        "degree": 30,
+        "division": 12,
+        "nature": "hafif uyumlu",
+        "orb_ranges_by_source": [{"source_id": "A7", "range": "~1°"}],
+        "source_ids": ["A2", "A3", "A7", "A8"]
+      },
+      {
+        "id": "quincunx",
+        "tr_name": "Quincunx (Inconjunct)",
+        "degree": 150,
+        "division": 12,
+        "nature": "huzursuz/uyumsuz, kare veya karşıtlıktan farklı bir mekanizmayla işler (kaynak A3: 'works in a way which is quite different from the square or opposition... more subtle')",
+        "orb_ranges_by_source": [{"source_id": "A7", "range": "~2.7°"}, {"source_id": "scribd derleme (A9 dışı, ayrı not)", "range": "Bazı modern pratikte 3° sabit tutulur"}],
+        "source_ids": ["A2", "A3", "A7", "A8"]
+      }
+    ]
+  },
+
+  "rarely_used_minor_aspects": {
+    "note": "Bu açılar bazı modern/'harmonic astrology' uygulayıcıları tarafından kullanılır ancak çoğu geleneksel astrolog tarafından KULLANILMAMIŞTIR (bkz. kaynak 'advanced-astrology.com' derlemesi).",
+    "aspects": [
+      {"id": "semisquare", "tr_name": "Yarım-Kare (Semisquare/Octile)", "degree": 45, "division": 8, "nature": "hafif zorlayıcı", "orb_ranges_by_source": [{"source_id": "A7", "range": "~1.5°"}], "source_ids": ["A2", "A3", "A8"]},
+      {"id": "sesquiquadrate", "tr_name": "Sesquikare (Sesquiquadrate)", "degree": 135, "division": 8, "nature": "hafif zorlayıcı", "orb_ranges_by_source": [{"source_id": "A7", "range": "~2.5°"}], "source_ids": ["A2", "A3", "A8"]},
+      {"id": "quintile", "tr_name": "Beşlik (Quintile)", "degree": 72, "division": 5, "nature": "yaratıcı/özel yetenek (nötr-uyumlu)", "orb_ranges_by_source": [{"source_id": "A7", "range": "~0.8°"}], "source_ids": ["A2", "A8"]},
+      {"id": "biquintile", "tr_name": "Çift-Beşlik (Biquintile)", "degree": 144, "division": 5, "nature": "yaratıcı/özel yetenek (nötr-uyumlu)", "orb_ranges_by_source": [{"source_id": "A7", "range": "~0.8°"}], "source_ids": ["A2", "A8"]},
+      {"id": "decile", "tr_name": "Onluk (Decile)", "degree": 36, "division": 10, "nature": "hafif, az kullanılan", "orb_ranges_by_source": [], "source_ids": ["A2"]},
+      {"id": "septile", "tr_name": "Yedilik (Septile)", "degree": 51.43, "division": 7, "nature": "kaderci/mistik (bazı kaynaklara göre önemli addedilir — bkz. beliefnet.com kaynağı)", "orb_ranges_by_source": [], "source_ids": ["A8"]},
+      {"id": "biseptile", "tr_name": "Çift-Yedilik (Biseptile)", "degree": 102.86, "division": 7, "nature": "az kullanılan", "orb_ranges_by_source": [], "source_ids": ["A8"]},
+      {"id": "triseptile", "tr_name": "Üç-Yedilik (Triseptile)", "degree": 154.29, "division": 7, "nature": "az kullanılan", "orb_ranges_by_source": [], "source_ids": ["A8"]},
+      {"id": "novile", "tr_name": "Dokuzluk (Novile)", "degree": 40, "division": 9, "nature": "az kullanılan, manevi/ruhsal temalarla ilişkilendirilir", "orb_ranges_by_source": [], "source_ids": ["A8"]}
+    ]
+  },
+
+  "orb_methodology": {
+    "description": "Orb hesaplama yöntemleri konusunda kaynaklar arasında ÇEŞİTLİLİK vardır; bu bilgi bankası tek bir yöntemi zorunlu kılmaz.",
+    "methods": [
+      {
+        "name": "Sabit açı-bazlı orb tablosu (modern yaygın pratik)",
+        "description": "Her açı türüne (kavuşum, kare, vb.) sabit bir derece aralığı atanır; luminerler (Güneş/Ay) için orb genişletilir.",
+        "source_ids": ["A1", "A5", "A7"]
+      },
+      {
+        "name": "Gezegen-bazlı 'moiety' yöntemi (geleneksel, Lilly tarzı)",
+        "description": "Her gezegenin kendi 'orb'u (moiety) vardır (örn. Güneş 15°, Ay 12°, Merkür/Venüs/Mars 7°, muhtemelen Jüpiter/Satürn için de benzer değerler — bu oturumda Jüpiter/Satürn'ün tam değerleri doğrulanmamıştır, bu bir eksiklik olarak kaydedilmiştir). İki gezegen arasındaki orb, ikisinin moiety'sinin ORTALAMASI alınarak hesaplanır.",
+        "example": "Güneş (15°) ile Ay (12°) arası: (15+12)/2 = 13°30'",
+        "source_ids": ["A6"]
+      }
+    ],
+    "applying_vs_separating": {
+      "definition": "Bir açı 'applying' (yaklaşan) durumdadır eğer daha hızlı hareket eden gezegen tam açıya DOĞRU ilerliyorsa; 'separating' (uzaklaşan) durumdadır eğer tam açıdan UZAKLAŞIYORSA; 'partile' (tam) durumdadır eğer aradaki fark neredeyse sıfırsa.",
+      "interpretive_convention": "Çoğu kaynağa göre (A4, A10) applying açılar daha güçlü/belirleyici hissedilir ve gelişmekte olan bir dinamiği tanımlar; separating açılar zayıflayan bir etkiyi tanımlar — ANCAK hızlı gezegen retrograde ise bu kural tersine dönebilir (bir kaynak - A10 - bunu açıkça not eder).",
+      "source_ids": ["A4", "A10"]
+    }
+  }
+}

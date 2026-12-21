@@ -1,0 +1,37 @@
+{
+  "_meta": {
+    "description": "12 burcun hesaplama gerektiren teknik kuralları (element, nitelik, yönetici, derece aralığı). Yorum metinlerinden ayrı tutulur. DEPRECATED: Bu dosya artık ikincil/özet referanstır — birincil, denetlenmiş ve genişletilmiş veri kaynağı burclar_duzeltilmis_veriler.json dosyasıdır (schema v2.0). Bu dosya yalnızca geriye dönük uyumluluk için korunmuştur ve temel hatalar burada da düzeltilmiştir.",
+    "version": "1.1",
+    "superseded_by": "burclar_duzeltilmis_veriler.json",
+    "last_updated": "2026-12-18"
+  },
+  "signs": [
+    {"id": "aries", "tr_name": "Koç", "order": 1, "degree_range": [0, 30], "element": "fire", "modality": "cardinal", "polarity": "masculine", "ruler_traditional": "Mars", "ruler_modern": "Mars", "exaltation": "Sun", "detriment": "Venus", "fall": "Saturn", "body_part": "baş, yüz", "sign_sect_classification": "diurnal"},
+    {"id": "taurus", "tr_name": "Boğa", "order": 2, "degree_range": [30, 60], "element": "earth", "modality": "fixed", "polarity": "feminine", "ruler_traditional": "Venus", "ruler_modern": "Venus", "exaltation": "Moon", "detriment": "Mars", "fall": null, "body_part": "boyun, boğaz", "sign_sect_classification": "nocturnal"},
+    {"id": "gemini", "tr_name": "İkizler", "order": 3, "degree_range": [60, 90], "element": "air", "modality": "mutable", "polarity": "masculine", "ruler_traditional": "Mercury", "ruler_modern": "Mercury", "exaltation": null, "exaltation_note": "Klasik 7 gezegenlik yücelme tablosunda İkizler için atama yoktur.", "detriment": "Jupiter", "fall": null, "body_part": "omuzlar, kollar, eller, akciğerler", "sign_sect_classification": "diurnal"},
+    {"id": "cancer", "tr_name": "Yengeç", "order": 4, "degree_range": [90, 120], "element": "water", "modality": "cardinal", "polarity": "feminine", "ruler_traditional": "Moon", "ruler_modern": "Moon", "exaltation": "Jupiter", "detriment": "Saturn", "fall": "Mars", "body_part": "göğüs, mide", "sign_sect_classification": "nocturnal"},
+    {"id": "leo", "tr_name": "Aslan", "order": 5, "degree_range": [120, 150], "element": "fire", "modality": "fixed", "polarity": "masculine", "ruler_traditional": "Sun", "ruler_modern": "Sun", "exaltation": null, "exaltation_note": "Klasik tabloda atama yok; bazı modern kaynaklar Neptün önerir (evrensel kabul yok).", "detriment": "Saturn", "fall": null, "body_part": "kalp, sırt", "sign_sect_classification": "diurnal"},
+    {"id": "virgo", "tr_name": "Başak", "order": 6, "degree_range": [150, 180], "element": "earth", "modality": "mutable", "polarity": "feminine", "ruler_traditional": "Mercury", "ruler_modern": "Mercury", "exaltation": {"traditional": "Mercury", "modern_alt": "Mercury_or_Aquarius_debate_see_mercury_file"}, "detriment": "Jupiter", "fall": "Venus", "body_part": "bağırsaklar, sindirim sistemi", "sign_sect_classification": "nocturnal"},
+    {"id": "libra", "tr_name": "Terazi", "order": 7, "degree_range": [180, 210], "element": "air", "modality": "cardinal", "polarity": "masculine", "ruler_traditional": "Venus", "ruler_modern": "Venus", "exaltation": "Saturn", "detriment": "Mars", "fall": "Sun", "body_part": "böbrekler, bel", "sign_sect_classification": "diurnal"},
+    {"id": "scorpio", "tr_name": "Akrep", "order": 8, "degree_range": [210, 240], "element": "water", "modality": "fixed", "polarity": "feminine", "ruler_traditional": "Mars", "ruler_modern": "Pluto", "exaltation": null, "exaltation_note": "Klasik tabloda atama yok; bazı modern kaynaklar Uranüs önerir (evrensel kabul yok).", "detriment": "Venus", "fall": "Moon", "fall_correction_note": "DÜZELTİLDİ (2026-12-18 denetimi): Bu alan önceden hatalı biçimde null idi. Ay'ın yücelmesi Boğa'dadır, düşüşü karşıt burç olan Akrep'tedir. Bkz. burclar_duzeltilmis_veriler.json → scorpio.dignity.fall.correction_note.", "body_part": "üreme organları, boşaltım sistemi", "sign_sect_classification": "nocturnal", "sect_field_rename_note": "Bu alan önceden 'sect' olarak adlandırılmıştı; natal haritanın gündüz/gece (chart sect) hesabıyla karıştırılmaması için 'sign_sect_classification' olarak yeniden adlandırılmıştır. Bkz. burclar_duzeltilmis_veriler.json → chart_sect_disambiguation."},
+    {"id": "sagittarius", "tr_name": "Yay", "order": 9, "degree_range": [240, 270], "element": "fire", "modality": "mutable", "polarity": "masculine", "ruler_traditional": "Jupiter", "ruler_modern": "Jupiter", "exaltation": null, "exaltation_note": "Klasik 7 gezegenlik yücelme tablosunda Yay için atama yoktur.", "detriment": "Mercury", "fall": null, "body_part": "kalçalar, uyluklar", "sign_sect_classification": "diurnal"},
+    {"id": "capricorn", "tr_name": "Oğlak", "order": 10, "degree_range": [270, 300], "element": "earth", "modality": "cardinal", "polarity": "feminine", "ruler_traditional": "Saturn", "ruler_modern": "Saturn", "exaltation": "Mars", "detriment": "Moon", "fall": "Jupiter", "body_part": "dizler, kemikler, eklemler", "sign_sect_classification": "nocturnal"},
+    {"id": "aquarius", "tr_name": "Kova", "order": 11, "degree_range": [300, 330], "element": "air", "modality": "fixed", "polarity": "masculine", "ruler_traditional": "Saturn", "ruler_modern": "Uranus", "exaltation": null, "exaltation_note": "Klasik tabloda atama yok; bazı modern kaynaklar Plüton/Merkür önerir (evrensel kabul yok).", "detriment": "Sun", "fall": null, "body_part": "baldırlar, ayak bilekleri, dolaşım sistemi", "sign_sect_classification": "diurnal"},
+    {"id": "pisces", "tr_name": "Balık", "order": 12, "degree_range": [330, 360], "element": "water", "modality": "mutable", "polarity": "feminine", "ruler_traditional": "Jupiter", "ruler_modern": "Neptune", "exaltation": "Venus", "detriment": "Mercury", "fall": "Mercury", "body_part": "ayaklar", "sign_sect_classification": "nocturnal"}
+  ],
+  "elements": {
+    "fire": {"tr": "Ateş", "signs": ["aries", "leo", "sagittarius"], "polarity": "masculine", "nature": "girişken, enerjik, kendiliğinden"},
+    "earth": {"tr": "Toprak", "signs": ["taurus", "virgo", "capricorn"], "polarity": "feminine", "nature": "pratik, somut, duyusal"},
+    "air": {"tr": "Hava", "signs": ["gemini", "libra", "aquarius"], "polarity": "masculine", "nature": "zihinsel, sosyal, kavramsal"},
+    "water": {"tr": "Su", "signs": ["cancer", "scorpio", "pisces"], "polarity": "feminine", "nature": "duygusal, sezgisel, akışkan"}
+  },
+  "modalities": {
+    "cardinal": {"tr": "Öncü", "signs": ["aries", "cancer", "libra", "capricorn"], "nature": "başlatan, girişimci"},
+    "fixed": {"tr": "Sabit", "signs": ["taurus", "leo", "scorpio", "aquarius"], "nature": "sürdüren, kararlı, direnç gösteren"},
+    "mutable": {"tr": "Değişken", "signs": ["gemini", "virgo", "sagittarius", "pisces"], "nature": "uyarlanan, geçiş yapan, esnek"}
+  },
+  "opposite_pairs": [
+    ["aries", "libra"], ["taurus", "scorpio"], ["gemini", "sagittarius"],
+    ["cancer", "capricorn"], ["leo", "aquarius"], ["virgo", "pisces"]
+  ]
+}

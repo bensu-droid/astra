@@ -1,0 +1,96 @@
+{
+  "_meta": {
+    "description": "Farklı ev (house) hesaplama sistemlerinin matematiksel mantığı, tarihsel kökeni ve zaman/uzay yönelimi. Hiçbir sistem 'tek doğru' olarak sunulmaz; her biri kaynağıyla kaydedilmiştir.",
+    "schema_version": "1.0",
+    "last_updated": "2026-12-18",
+    "source_registry": {
+      "H1": {"title": "Compare Astrological House Systems Report", "author": "cafeastrology.com", "access": "Doğrudan erişildi (2026-12-18)", "supports": "Sistem listesi, genel karşılaştırma"},
+      "H2": {"title": "FAQ: House Systems", "author": "astro.com", "url": "astro.com/cgi/xa.cgi/faq/fq_fh_owhouse_e.htm", "access": "Doğrudan erişildi", "supports": "Placidus, Koch, Campanus, Regiomontanus, Equal, Porphyry, Alcabitius, Whole Sign — tanım ve tarihsel köken"},
+      "H3": {"title": "House Systems in Astrology", "author": "scribd (çeşitli derleme belgeler)", "access": "Doğrudan erişildi", "supports": "Tarihsel sıralama (Petosiris, Ptolemy, Porphyry), Equal/Whole Sign karşılaştırması"},
+      "H4": {"title": "Whole Sign Houses: 12 Arguments", "author": "Chris Brennan (Kepler College/The Astrology Podcast malzemesi)", "access": "Doğrudan erişildi", "supports": "Whole Sign'ın Helenistik kullanımı, Schmidt & Hand'in 1990'larda yeniden tanıtması"},
+      "H5": {"title": "House Division, Planetary Strength, and Cusps in Hellenistic Astrology", "author": "Robert Schmidt", "access": "Doğrudan erişildi (douban üzerinden özet)", "supports": "Valens'in Whole Sign kullanımı, Ptolemy'nin farklı yaklaşımı"}
+    }
+  },
+
+  "classification_note": "Ev sistemleri iki ana kategoriye ayrılır: (1) ZAMAN ODAKLI (time-oriented) sistemler, gök cisimlerinin ufuk üstü/altı hareketini zamana göre bölerek evleri hesaplar (Placidus, Koch); (2) UZAY ODAKLI (space-oriented) sistemler, gök küresini sabit geometrik düzlemlere göre böler (Campanus, Regiomontanus, Equal, Whole Sign). Bu ayrım, bir sistemin kutup dairelerine yakın enlemlerde neden matematiksel olarak hesaplanamayabileceğini açıklar.",
+
+  "systems": {
+    "whole_sign": {
+      "name_tr": "Tüm Burç (Whole Sign)",
+      "orientation": "uzay odaklı (burç/ekliptik tabanlı)",
+      "origin": {"era": "M.Ö. 1. yüzyıl civarı", "historical_users": ["Ptolemy (kısmen, tartışmalı)", "Vettius Valens", "Dorotheus of Sidon", "Rhetorius", "Manilius", "Masha'allah", "Sahl ibn Bishr", "Theophilus"], "modern_revival": "1990'larda Robert Schmidt ve Robert Hand tarafından 'Whole Sign Houses' adıyla yeniden tanıtıldı ve popülerleşti."},
+      "calculation": "Yükselen'in bulunduğu burç, bütünüyle (0°–30°) 1. ev olur. Bir sonraki burç 2. ev, ve bu şekilde devam eder. Her ev tam olarak bir burca eşittir ve her zaman 30° genişliğindedir. Yükselen derecesi genellikle 1. evin TAM ortasında veya herhangi bir noktasında olabilir — ev kapısıyla (cusp) çakışmak ZORUNDA DEĞİLDİR.",
+      "source_ids": ["H1", "H3", "H4", "H5"],
+      "scholarly_note": "Helenistik dönem astrologları arasında en yaygın kullanılan sistemdi (bkz. H4, H5). Ptolemy'nin Tetrabiblos'ta kullandığı yaklaşımın tam olarak Whole Sign mi yoksa erken bir quadrant/equal varyant mı olduğu akademik tartışma konusudur — bazı kaynaklar (H3) Ptolemy'yi 'equal house' sisteminin mucidi olarak anar, bazıları (H5) Valens'in 'Tetrabiblos'tan etkilenmemiş daha eski geleneği' temsil ettiğini belirterek Ptolemy'nin bir ayrışma noktası olduğunu ima eder. Bu bilgi bankası bu tartışmayı çözülmüş gibi sunmaz."
+    },
+
+    "equal_house": {
+      "name_tr": "Eşit Ev (Equal House)",
+      "orientation": "uzay odaklı (Yükselen tabanlı)",
+      "origin": {"era": "Antik çağ", "note": "Bazı kaynaklara göre (H3) en eski sistemdir ve Ptolemy'ye atfedilir; Whole Sign'dan farkı, 1. evin BAŞLANGICININ Yükselen'in TAM DERECESİNDEN başlamasıdır (burcun 0°'sinden değil)."},
+      "calculation": "1. ev kapısı, Yükselen'in tam derecesine yerleştirilir. Buradan itibaren her ev tam 30° genişliğinde art arda sıralanır. MC (Tepe Noktası) genellikle 10. ev kapısıyla ÇAKIŞMAZ — bu, Equal House'un Whole Sign'dan ayrılan özelliklerinden biridir.",
+      "source_ids": ["H1", "H2", "H3"]
+    },
+
+    "porphyry": {
+      "name_tr": "Porphyry",
+      "orientation": "uzay odaklı (quadrant tabanlı, basit bölüm)",
+      "origin": {"era": "M.S. 3. yüzyıl", "founder": "Porphyry (233–305? , antik filozof/alim)"},
+      "calculation": "Dört ana açı (ASC, MC, DESC, IC) arasındaki dört çeyrek (quadrant), her biri üç eşit parçaya bölünerek ara ev kapıları oluşturulur. Quadrant tabanlı sistemler arasında matematiksel olarak EN BASİT olanıdır.",
+      "source_ids": ["H1", "H2", "H3"],
+      "historical_rank_note": "Bir kaynağa göre (H3) 'ikinci en eski' sistemdir (Whole Sign'dan sonra)."
+    },
+
+    "alcabitius": {
+      "name_tr": "Alcabitius",
+      "orientation": "zaman odaklı (temporal/saat tabanlı)",
+      "origin": {"era": "M.S. 10. yüzyıl (ö. 967)", "founder": "Al-Qabisi (Abd al-Aziz ibn Uthman al-Qabisi), Arap astrolog"},
+      "calculation": "Doğum anındaki 'zamansal saatler' (temporal hours — gün/gece uzunluğunun 12'ye bölünmesiyle elde edilen değişken saat birimleri) esas alınarak hesaplanır. Ara ev kapıları, göksel ekvator üzerindeki bu zamansal bölümlerin ekliptikle kesişim noktalarıdır.",
+      "source_ids": ["H1", "H2"]
+    },
+
+    "regiomontanus": {
+      "name_tr": "Regiomontanus",
+      "orientation": "uzay odaklı (göksel ekvator tabanlı)",
+      "origin": {"era": "Kökeni M.S. 12. yüzyıl (İbn Ezra), adı M.S. 15. yüzyıldan", "founder_original": "Abraham ibn Ezra (İspanyol Yahudi astrolog, ö. 1167)", "named_after": "Johannes Müller 'Regiomontanus' (1436–1476), Alman matematikçi/astronom"},
+      "calculation": "Göksel ekvator 12 eşit dilime bölünür; bu dilimlerin sınırlarından geçen büyük daireler (meridyen çemberleri) ekliptikle kesiştirilerek ev kapıları elde edilir.",
+      "source_ids": ["H1", "H2"]
+    },
+
+    "campanus": {
+      "name_tr": "Campanus",
+      "orientation": "uzay odaklı (ana dikey/prime vertical tabanlı)",
+      "origin": {"era": "M.S. 13. yüzyıl", "founder": "Campanus of Novara (1220–1296), İtalyan matematikçi"},
+      "calculation": "Gök küresi, 'ana dikey' (prime vertical — Doğu noktası, zenit, Batı noktası ve nadir'den geçen büyük daire) üzerinde 12 eşit dilime (bir 'portakal'ın dilimlenmesi gibi) bölünür. Bu dilimlerin ekliptikle kesiştiği noktalar ev kapılarını oluşturur.",
+      "source_ids": ["H1", "H2"]
+    },
+
+    "placidus": {
+      "name_tr": "Placidus",
+      "orientation": "zaman odaklı (gündüz/gece yayı tabanlı)",
+      "origin": {"era": "Adı M.S. 17. yüzyıldan, gerçek mucidi daha erken", "named_after": "Placidus de Titis (1603–1668), İtalyan keşiş ve matematikçi", "actual_inventor": "Giovanni Antonio Magini (1555–1617), astronom ve matematikçi — sistem Placidus'un adını taşısa da onun icadı değildir"},
+      "calculation": "Bir gezegenin/burç derecesinin, doğum anındaki 'gündüz yayı' (diurnal arc — ufkun üstünde geçirdiği süre) veya 'gece yayı' (nocturnal arc) eşit zaman dilimlerine bölünerek ev kapıları belirlenir. Örneğin 11. ev kapısı, Yükselen'in MC'ye ulaşana kadarki yayının 2/3'ünü tamamladığı noktadır.",
+      "limitation": "Matematiksel nedenlerle kutup dairelerinin (Arctic/Antarctic Circle) ötesindeki enlemler için HESAPLANAMAZ.",
+      "source_ids": ["H1", "H2"],
+      "popularity_note": "Günümüz Batı astrolojisinde (özellikle modern/psikolojik ekolde) en yaygın kullanılan sistemdir."
+    },
+
+    "koch": {
+      "name_tr": "Koch ('doğum yeri sistemi')",
+      "orientation": "zaman odaklı (MC-IC ekseni tabanlı)",
+      "origin": {"era": "20. yüzyıl", "named_after": "Walter Koch (1895–1970), Alman astrolog", "actual_inventors": "Friedrich Zanzinger (1913–1967) ve Heinz Specht (1925–)"},
+      "calculation": "Doğum anındaki farklı zaman noktalarındaki ufuk çizgileri (horizon lines) esas alınarak hesaplanır; MC-IC eksenine özel bir ağırlık verir çünkü bölümleme, doğum anındaki MC derecesinin gündüz yayı üzerinden ölçülür.",
+      "limitation": "Placidus gibi, kutup dairelerinin ötesinde matematiksel olarak HESAPLANAMAZ.",
+      "source_ids": ["H1", "H2"]
+    },
+
+    "other_systems_not_detailed": {
+      "note": "Aşağıdaki sistemler kaynaklarda adı geçmekte ancak bu modülde tam matematiksel detaylarıyla işlenmemiştir — bu bir eksiklik olarak kaydedilmiştir, tahmin edilerek doldurulmamıştır (bkz. eksikler_ve_belirsizlikler.md):",
+      "systems": ["Morinus", "Topocentric", "Meridian", "Vehlow", "Krusinski-Pisa-Goelzer"]
+    }
+  },
+
+  "which_system_this_kb_uses": {
+    "policy": "Bu bilgi bankası tek bir ev sistemini 'doğru' olarak dayatmaz. Helenistik/geleneksel astroloji bağlamında (bkz. I. Geleneksel Batı Astrolojisi modülü) Whole Sign birincil referans olarak sunulur çünkü tarihsel önceliği ve Helenistik kaynaklarla doğrudan desteklenmesi güçlüdür (bkz. H4, H5). Modern/psikolojik astroloji bağlamında ise Placidus en yaygın kullanılan sistem olarak ayrıca not edilir. Bir AI sisteminin ev yorumu yaparken hangi sistemi kullandığını HER ZAMAN açıkça belirtmesi gerekir — özellikle Whole Sign ile quadrant sistemleri (Placidus, Koch vb.) arasında ev-burç ilişkisi (bir evin birden fazla burcu kapsayıp kapsamadığı, 'intercepted sign' durumu) önemli ölçüde farklılaşabilir."
+  }
+}

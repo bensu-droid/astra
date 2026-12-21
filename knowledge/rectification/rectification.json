@@ -1,0 +1,363 @@
+{
+  "_meta": {
+    "description": "Rektifikasyon (doğum saati düzeltme): veri kalitesi, saate duyarlılık, süreç, teknikler, kanıt durumu, hatalar, rapor formatı. Yorumlama/yöntem bilgisidir, hesaplama motoru değildir.",
+    "schema_version": "1.0",
+    "last_updated": "2026-12-21",
+    "method_doc": "../_method/arastirma_yontemi.md",
+    "source_registry": {
+      "R1": {
+        "title": "Rectification Methods",
+        "author": "kerykeion.net",
+        "tier": "T3",
+        "access": "2026-12-21"
+      },
+      "R2": {
+        "title": "Rectification Case Studies",
+        "author": "kerykeion.net",
+        "tier": "T3",
+        "access": "2026-12-21"
+      },
+      "R3": {
+        "title": "Primary Directions in Rectification",
+        "author": "kerykeion.net",
+        "tier": "T3",
+        "access": "2026-12-21"
+      },
+      "R4": {
+        "title": "The Prenatal Epoch Method",
+        "author": "kerykeion.net",
+        "tier": "T3",
+        "access": "2026-12-21"
+      },
+      "R5": {
+        "title": "The Astrology Podcast Ep.169 – Rectification",
+        "author": "Brennan, Schaim, Watson",
+        "tier": "T2",
+        "access": "2026-12-21"
+      },
+      "R6": {
+        "title": "Computational Birth-Time Rectification — An Empirical Study",
+        "author": "stellium (2026-07-11)",
+        "tier": "T4",
+        "peer_reviewed": false,
+        "access": "2026-12-21"
+      },
+      "R7": {
+        "title": "Primary direction (astrology)",
+        "author": "Wikipedia",
+        "tier": "T5",
+        "access": "2026-12-21"
+      },
+      "R8": {
+        "title": "Ascendant",
+        "author": "Wikipedia",
+        "tier": "T5",
+        "access": "2026-12-21"
+      },
+      "R9": {
+        "title": "Astrodatabank / Lois Rodden",
+        "author": "Wikipedia",
+        "tier": "T5",
+        "access": "2026-12-21"
+      },
+      "R10": {
+        "title": "Birth time in astrology",
+        "author": "astrotheme.com",
+        "tier": "T3",
+        "access": "2026-12-21"
+      },
+      "R11": {
+        "title": "Birth Data, Data Rating and Astro-Research",
+        "author": "D. W. Sutton, Church of Light",
+        "tier": "T2",
+        "access": "2026-12-21"
+      },
+      "R12": {
+        "title": "An interesting rectification; The Problem with Birth Time Rectification",
+        "author": "Anthony Louis",
+        "tier": "T2",
+        "access": "2026-12-21"
+      },
+      "R13": {
+        "title": "The Animodar Effect",
+        "author": "João Ventura",
+        "tier": "T2",
+        "access": "2026-12-21"
+      },
+      "R14": {
+        "title": "Birth Time Rectification in Astrology",
+        "author": "selfgazer.com",
+        "tier": "T6",
+        "access": "2026-12-21"
+      },
+      "R15": {
+        "title": "Prenatal Epoch",
+        "author": "Michael Erlewine, Astro*Dictionary",
+        "tier": "T5",
+        "access": "2026-12-21"
+      },
+      "R16": {
+        "title": "The Prenatal Epoch",
+        "author": "scribd document",
+        "tier": "T6",
+        "verified": false,
+        "access": "2026-12-21"
+      },
+      "R17": {
+        "title": "A Rectification Manual",
+        "author": "Regulus Astrology (scribd)",
+        "tier": "T2",
+        "access": "2026-12-21"
+      }
+    }
+  },
+  "data_quality": {
+    "rodden": {
+      "AA": "Doğum belgesi, resmî kayıt ya da yazılı aile kaydı",
+      "A": "Kişinin kendisi, yakını ya da yakın çevresinden aktarılan",
+      "B": "Biyografi",
+      "C": "Belirsiz ya da izlenemeyen kaynak",
+      "DD": "Çelişkili ya da spekülatif veri",
+      "X": "Saat bilinmiyor",
+      "XX": "Tarih ya da saat çelişkili"
+    },
+    "notes": [
+      "AA bile yuvarlanmış ya da sonradan yazılmış olabilir",
+      "Saat dilimi ve yaz saati dönüşüm hataları Yükseleni değiştirebilir",
+      "Rektifiye saat AA gibi sunulamaz"
+    ],
+    "sources": [
+      "R9",
+      "R10",
+      "R11",
+      "R5",
+      "R6"
+    ]
+  },
+  "time_sensitivity": {
+    "MC": "yaklaşık 4 dakikada 1 derece",
+    "ASC": "4 dk = 1° yalnızca ortalama; enlem ve burca göre değişir (kuzey yarımkürede Oğlak–İkizler kısa, Yengeç–Yay uzun yükselimli; güneyde tersi)",
+    "Moon": "günde yaklaşık 13 derece; 24 saatlik pencerede burç değiştirebilir",
+    "conflict_note": "R1 kuralı R8 tablolarıyla karşılaştırıldı ve Yükselen için ortalama değer olduğu belirtildi",
+    "sources": [
+      "R1",
+      "R8",
+      "R5"
+    ]
+  },
+  "process": [
+    "Kayıt ara",
+    "Pencereyi ve pencere içinde değişen göstergeleri tanımla",
+    "Önce Yükselen burcu, sonra derece",
+    "Tarihli olayları ev konularına göre topla",
+    "Teknik setini ve orbları adaylara bakmadan sabitle; her adayı aynı olay setiyle test et",
+    "Ayrılmış olaylarla doğrula",
+    "Destekleyen ve çelişen göstergeleri, aralığı ve belirsizliği raporla"
+  ],
+  "event_houses": {
+    "1": "karakter, beden, ciddi sağlık",
+    "2": "para, mal",
+    "3": "kardeşler, kısa yolculuk, eğitim",
+    "4": "ebeveynler, ev, taşınma",
+    "5": "çocuklar",
+    "6": "hastalık, sakatlanma, iş",
+    "7": "ilişki, evlilik",
+    "8": "ölüm, başkalarının parası, miras",
+    "9": "inanç, uzak yolculuk, yükseköğrenim",
+    "10": "kariyer, itibar",
+    "11": "arkadaşlar, gruplar",
+    "12": "düşmanlar, kayıp, yalnızlık"
+  },
+  "techniques": [
+    {
+      "id": "rising_sign",
+      "name_tr": "Yükselen burcu (karakter/görünüş)",
+      "sensitivity": "burç",
+      "use": "aday daraltma",
+      "caveats": [
+        "öznel",
+        "tek başına saat vermez"
+      ],
+      "sources": [
+        "R1",
+        "R5"
+      ]
+    },
+    {
+      "id": "sect",
+      "name_tr": "Sect ve benefik/malefik gezegenler",
+      "sensitivity": "gündüz/gece",
+      "use": "24 saatlik pencerede ilk eleme",
+      "caveats": [
+        "hafifletici etkenler okumayı karıştırabilir"
+      ],
+      "empirical": "R6: sect yaklaşık %70 doğrulukla geri bulundu (gündüz uzunluğu + sect'e aykırı malefik)",
+      "sources": [
+        "R5",
+        "R6"
+      ]
+    },
+    {
+      "id": "asc_ruler",
+      "name_tr": "Yükselen yöneticisi",
+      "sensitivity": "burç",
+      "use": "karakter ve hayat yönüyle karşılaştırma",
+      "sources": [
+        "R5"
+      ]
+    },
+    {
+      "id": "moon_changes",
+      "name_tr": "Ay'ın burç ve açı değişimleri",
+      "sensitivity": "saat",
+      "sources": [
+        "R5"
+      ]
+    },
+    {
+      "id": "transits",
+      "name_tr": "Açılara ve evlere transitler",
+      "sensitivity": "açılara bağlı",
+      "use": "doğrulama; yavaş gezegenler",
+      "sources": [
+        "R1",
+        "R5"
+      ]
+    },
+    {
+      "id": "profections",
+      "name_tr": "Yıllık profeksiyonlar",
+      "sensitivity": "burç",
+      "sources": [
+        "R5"
+      ],
+      "empirical": "R6: tek başına 59. yüzdelik"
+    },
+    {
+      "id": "zr",
+      "name_tr": "Zodiacal Releasing",
+      "sensitivity": "Lot'ların burç değiştirdiği noktalar",
+      "sources": [
+        "R5"
+      ]
+    },
+    {
+      "id": "secondary_progressions",
+      "name_tr": "İkincil ilerletmeler",
+      "sensitivity": "ilerlemiş açılar saate duyarlı",
+      "notes": [
+        "ilerlemiş Ay ayda yaklaşık 1°",
+        "ilerlemiş Güneş yaklaşık 30 yılda bir burç"
+      ],
+      "sources": [
+        "R1"
+      ]
+    },
+    {
+      "id": "solar_arc",
+      "name_tr": "Solar Arc direksiyonları",
+      "sensitivity": "orta",
+      "notes": [
+        "yılda yaklaşık 1°",
+        "35 yaşta olan olay için gezegen ile açı arasında yaklaşık 35°"
+      ],
+      "sources": [
+        "R1"
+      ]
+    },
+    {
+      "id": "primary_directions",
+      "name_tr": "Primer direksiyonlar",
+      "sensitivity": "en yüksek",
+      "for": [
+        "4 dk ≈ 1 yıl (R7)",
+        "bağımsız kanıt hattı (R3)"
+      ],
+      "against": [
+        "genelde birkaç aylık dönem gösterir (R12)",
+        "yöntem ve anahtar seçimi sonucu değiştirir (R12)",
+        "son adım olarak kullanılmalı (R17)"
+      ],
+      "empirical": "R6: ortalama hata 406 dk; rastgelede beklenen yaklaşık 360 dk; tek başına 55. yüzdelik",
+      "must_report": [
+        "yöntem (Placidus semi-arc / Regiomontanus / Ptolemaios)",
+        "anahtar (Ptolemaios / Naibod)",
+        "enlem dahil mi"
+      ],
+      "sources": [
+        "R3",
+        "R7",
+        "R12",
+        "R17",
+        "R6"
+      ]
+    },
+    {
+      "id": "prenatal_epoch",
+      "name_tr": "Prenatal Epoch / Hermes Terazisi",
+      "sensitivity": "teoride yüksek",
+      "use": "yalnızca doğrulayıcı",
+      "claim": "doğumdan yaklaşık 273 gün önceki an; Ay ile Yükselen yer değiştirir",
+      "evidence": "bağımsız ampirik doğrulama bulunamadı; Sepharial kökeni doğrulanmadı",
+      "sources": [
+        "R4",
+        "R15",
+        "R16"
+      ]
+    },
+    {
+      "id": "animodar",
+      "name_tr": "Animodar",
+      "sensitivity": "derece",
+      "claim": "doğum öncesi syzygy ile Yükselen derecesini düzeltme (Ptolemaios, Tetrabiblos III; Lilly)",
+      "evidence": "modern doğrulaması yok",
+      "sources": [
+        "R13"
+      ]
+    }
+  ],
+  "evidence": {
+    "practitioner": {
+      "claim": "Birden çok tekniğin aynı saatte buluşması güveni belirgin biçimde artırır",
+      "sources": [
+        "R1"
+      ]
+    },
+    "empirical": {
+      "source": "R6",
+      "n": 63,
+      "ratings": "48 AA + 15 A",
+      "events": 888,
+      "holdout": "1970 sonrası 20 kişi",
+      "findings": [
+        "dakika düzeyinde saat geri bulunamadı",
+        "tek teknik: 55.–59. yüzdelik",
+        "kör birleştirme: 51. → 49. yüzdelik",
+        "sect: yaklaşık %70 (dışarıda tutulan grupta %70,6)"
+      ],
+      "limitations": [
+        "n küçük",
+        "yalnızca ünlü kişilerden veri",
+        "anahtar kelime listelerinde araştırmacı seçim payı"
+      ]
+    },
+    "policy": "Çelişki birleştirilmez. Teknik ve orblar önceden sabitlenmeden ve ayrılmış olaylarla test edilmeden 'teknikler buluştu' kanıt sayılmaz; sonuç her zaman aralık ve güven düzeyiyle sunulur."
+  },
+  "pitfalls": [
+    "aşırı uyum (overfitting)",
+    "doğrulama yanlılığı",
+    "güvenilmez hafıza",
+    "olağandışı deneyimlerin normalleştirilmesi",
+    "her haritayı rektifiye etmek",
+    "yöntemi belirtmemek",
+    "rektifiye saati AA gibi sunmak"
+  ],
+  "report_required": [
+    "girdi ve veri kalitesi",
+    "önceden sabitlenmiş teknikler, ev sistemi, yöntem, anahtar ve orblar",
+    "kullanılan ve ayrılmış olaylar",
+    "aday başına destekleyen ve çelişen göstergeler",
+    "saat aralığı, alternatifler ve belirsizlik",
+    "tahmin uyarısı"
+  ]
+}

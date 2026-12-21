@@ -1,0 +1,130 @@
+{
+  "_meta": {
+    "description": "12 evin standardize edilmiş teknik verileri: doğal burç/yönetici, angularity sınıfı, Helenistik isimler, gezegen sevinci (joy) referansı. Ev HESAPLAMA sistemleri house_systems.json'da ayrı tutulur.",
+    "schema_version": "1.0",
+    "last_updated": "2026-12-18",
+    "degree_convention": "Whole Sign sisteminde her ev tam 30°'dir ve ilgili burca eşittir; quadrant sistemlerinde (Placidus vb.) genişlik değişkendir — bkz. house_systems.json",
+    "source_registry": {
+      "HM1": {"title": "The Planetary Joys", "author": "Chris Brennan (Kepler College PDF)", "url": "library.keplercollege.org", "access": "Doğrudan erişildi (2026-12-18)", "supports": "Helenistik ev isimleri, gezegen sevinci (joy) ev ataması"},
+      "HM2": {"title": "Houses of the Horoscope", "author": "cafeastrology.com", "access": "Doğrudan erişildi", "supports": "Doğal burç/yönetici, angularity sınıfı"},
+      "HM3": {"title": "House (astrology)", "author": "Wikipedia", "access": "Doğrudan erişildi", "supports": "Angular/Succedent/Cadent sınıflandırması ve anahtar kelimeleri"},
+      "HM4": {"title": "Mysteries in Hellenistic Astrology", "author": "Kepler College PDF", "access": "Doğrudan erişildi", "supports": "Zoe/Bios ayrımı (1. ve 2. ev)"},
+      "HM5": {"title": "Hermes/Asclepius house name traditions (tartışmalı, ikincil aktarım)", "author": "tarotforum.net forum gönderisi", "access": "Doğrudan erişildi ama birincil kaynak DEĞİL — ikincil/forum aktarımı", "supports": "2. ve 8. evin 'ölüm/Hades' temasıyla ilişkisi konusunda farklı antik gelenekler arası çelişki"}
+    },
+    "disputed_note": "2. ve 8. evlerin Helenistik isimlendirmesi kaynaklar arasında ÇELİŞKİLİDİR: Brennan'ın joy-temelli listesinde (HM1) bu iki eve özel bir joy-ismi atanmamıştır (hiçbir gezegenin sevinci 2. veya 8. evde değildir). Ancak bir ikincil/forum kaynağı (HM5, birincil kaynak değildir) '2. ev = Gates of Hades' ve '8. ev = Life and Livelihood (sonradan 2. eve kaydı)' gibi alternatif ve birbiriyle çelişen bir atıf zinciri sunar. Bu bilgi bankası bu çelişkiyi ÇÖZÜLMÜŞ gibi sunmaz — her iki eve de 'tartışmalı/doğrulanamamış isimlendirme' notu eklenmiştir."
+  },
+
+  "houses": [
+    {
+      "number": 1, "tr_name": "1. Ev", "latin_angle": "Ascendant (ASC)",
+      "natural_sign": "aries", "natural_ruler_traditional": "Mars", "natural_ruler_modern": "Mars",
+      "angularity": "angular", "personal_or_interpersonal": "personal",
+      "hellenistic_name": {"name": "Hōroskopos / 'Dümen' (Helm, oiax)", "joy_planet": "Mercury", "source_ids": ["HM1"], "note": "Ayrıca 'Zoe' (fiziksel yaşam) olarak da anılır (bkz. HM4)."},
+      "core_themes": ["benlik", "kimlik", "fiziksel beden", "dış görünüş", "yaşama yaklaşım biçimi", "hayatın başlangıcı"],
+      "dispositor_note": "Bu evin yöneticisi, Yükselen burcunun yöneticisidir (natal haritaya özgü, doğal yönetici Mars'tan farklı olabilir)."
+    },
+    {
+      "number": 2, "tr_name": "2. Ev", "latin_angle": null,
+      "natural_sign": "taurus", "natural_ruler_traditional": "Venus", "natural_ruler_modern": "Venus",
+      "angularity": "succedent", "personal_or_interpersonal": "personal",
+      "hellenistic_name": {"name": null, "joy_planet": null, "disputed_alternative": "Bazı ikincil/forum kaynaklarında (HM5) 'Gates of Hades' olarak anılır — bu BİRİNCİL KAYNAKLARLA DOĞRULANMAMIŞTIR, çelişkili bir atıf olarak işaretlenmiştir.", "source_ids": ["HM5"]},
+      "core_themes": ["para", "kişisel mülkiyet", "öz-değer", "somut kaynaklar", "Bios (geçim/yaşamı sürdürme)"],
+      "dispositor_note": "2. ev yöneticisinin natal konumu, kişinin gelir/kaynak yaratma biçimini gösterir."
+    },
+    {
+      "number": 3, "tr_name": "3. Ev", "latin_angle": null,
+      "natural_sign": "gemini", "natural_ruler_traditional": "Mercury", "natural_ruler_modern": "Mercury",
+      "angularity": "cadent", "personal_or_interpersonal": "personal",
+      "hellenistic_name": {"name": "Thea (Tanrıça/Goddess)", "joy_planet": "Moon", "source_ids": ["HM1"]},
+      "core_themes": ["iletişim", "kardeşler", "kısa yolculuklar", "temel öğrenme", "yerel çevre"],
+      "dispositor_note": "3. ev yöneticisinin konumu, kişinin iletişim/öğrenme tarzını gösterir."
+    },
+    {
+      "number": 4, "tr_name": "4. Ev", "latin_angle": "Imum Coeli (IC)",
+      "natural_sign": "cancer", "natural_ruler_traditional": "Moon", "natural_ruler_modern": "Moon",
+      "angularity": "angular", "personal_or_interpersonal": "personal",
+      "hellenistic_name": {"name": "Hupogeion (Yeraltı/Subterraneous)", "joy_planet": null, "source_ids": ["HM1"], "note": "Astronomik konumuna dayalı tanımlayıcı bir isimdir, joy ataması yoktur."},
+      "core_themes": ["ev", "aile", "kökler", "ebeveynler (genellikle biri)", "yaşamın temeli/sonu"],
+      "dispositor_note": "4. ev yöneticisinin konumu, aile dinamiklerini ve köklere bağlılığı gösterir."
+    },
+    {
+      "number": 5, "tr_name": "5. Ev", "latin_angle": null,
+      "natural_sign": "leo", "natural_ruler_traditional": "Sun", "natural_ruler_modern": "Sun",
+      "angularity": "succedent", "personal_or_interpersonal": "personal",
+      "hellenistic_name": {"name": "Agathē Tuchē (İyi Şans/Good Fortune)", "joy_planet": "Venus", "source_ids": ["HM1"]},
+      "core_themes": ["yaratıcılık", "romantizm", "çocuklar", "kendini ifade", "zevk/eğlence"],
+      "dispositor_note": "5. ev yöneticisinin konumu, yaratıcı/romantik ifade biçimini gösterir."
+    },
+    {
+      "number": 6, "tr_name": "6. Ev", "latin_angle": null,
+      "natural_sign": "virgo", "natural_ruler_traditional": "Mercury", "natural_ruler_modern": "Mercury",
+      "angularity": "cadent", "personal_or_interpersonal": "personal",
+      "hellenistic_name": {"name": "Kakē Tuchē (Kötü Şans/Bad Fortune)", "joy_planet": "Mars", "source_ids": ["HM1"]},
+      "core_themes": ["günlük iş/rutin", "sağlık", "hizmet", "alışkanlıklar", "astların/çalışanların yönetimi"],
+      "dispositor_note": "6. ev yöneticisinin konumu, çalışma tarzı ve sağlık alışkanlıklarını gösterir."
+    },
+    {
+      "number": 7, "tr_name": "7. Ev", "latin_angle": "Descendant (DESC)",
+      "natural_sign": "libra", "natural_ruler_traditional": "Venus", "natural_ruler_modern": "Venus",
+      "angularity": "angular", "personal_or_interpersonal": "interpersonal",
+      "hellenistic_name": {"name": "Dusis (Batış/Setting)", "joy_planet": null, "source_ids": ["HM1"], "note": "Astronomik konumuna dayalı tanımlayıcı isim; bazı ikincil kaynaklarda (HM5) ayrıca 'Ölüm' (Death, 1. evin/Yaşam'ın karşıtı olarak) teması da atfedilir — bu atıf birincil kaynaklarla net biçimde doğrulanmamıştır."},
+      "core_themes": ["evlilik/ortaklık", "açık düşmanlar", "sözleşmeler", "'diğeri' ile ilişki"],
+      "dispositor_note": "7. ev yöneticisinin konumu, ilişki/ortaklık dinamiklerini gösterir."
+    },
+    {
+      "number": 8, "tr_name": "8. Ev", "latin_angle": null,
+      "natural_sign": "scorpio", "natural_ruler_traditional": "Mars", "natural_ruler_modern": "Pluto",
+      "angularity": "succedent", "personal_or_interpersonal": "interpersonal",
+      "hellenistic_name": {"name": null, "joy_planet": null, "disputed_alternative": "Bir ikincil/forum kaynağı (HM5) bu evi 'Yaşam ve Geçim' (Life and Livelihood) olarak anar ve bu temanın sonradan 2. eve kaydığını iddia eder — bu, standart joy-temelli isimlendirme listesiyle (HM1) ÇELİŞİR ve birincil kaynakla doğrulanmamıştır.", "source_ids": ["HM5"]},
+      "core_themes": ["ölüm", "dönüşüm", "ortak kaynaklar/miras", "paylaşılan finans", "gizli/derin konular"],
+      "dispositor_note": "8. ev yöneticisinin konumu, dönüşüm süreçlerini ve paylaşılan kaynakları gösterir."
+    },
+    {
+      "number": 9, "tr_name": "9. Ev", "latin_angle": null,
+      "natural_sign": "sagittarius", "natural_ruler_traditional": "Jupiter", "natural_ruler_modern": "Jupiter",
+      "angularity": "cadent", "personal_or_interpersonal": "interpersonal",
+      "hellenistic_name": {"name": "Theos (Tanrı/God)", "joy_planet": "Sun", "source_ids": ["HM1"]},
+      "core_themes": ["felsefe", "yüksek öğrenim", "uzun yolculuklar/yurt dışı", "din/maneviyat", "yayıncılık"],
+      "dispositor_note": "9. ev yöneticisinin konumu, inanç sistemi ve genişleme arayışını gösterir."
+    },
+    {
+      "number": 10, "tr_name": "10. Ev", "latin_angle": "Medium Coeli / Midheaven (MC)",
+      "natural_sign": "capricorn", "natural_ruler_traditional": "Saturn", "natural_ruler_modern": "Saturn",
+      "angularity": "angular", "personal_or_interpersonal": "interpersonal",
+      "hellenistic_name": {"name": "Mesouranēma (Tepe Noktası/Midheaven)", "joy_planet": null, "source_ids": ["HM1"], "note": "Astronomik konumuna dayalı tanımlayıcı isim; joy ataması yoktur."},
+      "core_themes": ["kariyer", "kamusal itibar", "otorite", "yaşam amacı/yönü", "toplumsal konum"],
+      "dispositor_note": "10. ev yöneticisinin konumu, kariyer yolu ve kamusal imajı gösterir."
+    },
+    {
+      "number": 11, "tr_name": "11. Ev", "latin_angle": null,
+      "natural_sign": "aquarius", "natural_ruler_traditional": "Saturn", "natural_ruler_modern": "Uranus",
+      "angularity": "succedent", "personal_or_interpersonal": "interpersonal",
+      "hellenistic_name": {"name": "Agathos Daimōn (İyi Ruh/Good Spirit)", "joy_planet": "Jupiter", "source_ids": ["HM1"]},
+      "core_themes": ["arkadaşlıklar", "topluluklar/gruplar", "umutlar ve hedefler", "kolektif projeler"],
+      "dispositor_note": "11. ev yöneticisinin konumu, sosyal çevre ve uzun vadeli hedefleri gösterir."
+    },
+    {
+      "number": 12, "tr_name": "12. Ev", "latin_angle": null,
+      "natural_sign": "pisces", "natural_ruler_traditional": "Jupiter", "natural_ruler_modern": "Neptune",
+      "angularity": "cadent", "personal_or_interpersonal": "interpersonal",
+      "hellenistic_name": {"name": "Kakos Daimōn (Kötü Ruh/Bad Spirit)", "joy_planet": "Saturn", "source_ids": ["HM1"]},
+      "core_themes": ["bilinçaltı", "izolasyon/geri çekilme", "gizli düşmanlar", "manevi arayış", "kısıtlamalar (hastane, kurum)"],
+      "dispositor_note": "12. ev yöneticisinin konumu, bilinçaltı örüntüleri ve geri çekilme biçimini gösterir."
+    }
+  ],
+
+  "angularity_classification": {
+    "description": "Evler, burçların modalite (cardinal/fixed/mutable) sınıflandırmasına paralel biçimde üçe ayrılır.",
+    "source_ids": ["HM2", "HM3"],
+    "angular": {"houses": [1, 4, 7, 10], "keyword": "Eylem (Action)", "parallel_modality": "Öncü (Cardinal)", "note": "En güçlü/belirgin kabul edilir; dört ana açıyı (ASC/IC/DESC/MC) içerir."},
+    "succedent": {"houses": [2, 5, 8, 11], "keyword": "Güvenlik/İstikrar (Security)", "parallel_modality": "Sabit (Fixed)"},
+    "cadent": {"houses": [3, 6, 9, 12], "keyword": "Öğrenme/Uyum (Learning)", "parallel_modality": "Değişken (Mutable)"}
+  },
+
+  "personal_interpersonal_classification": {
+    "description": "Bazı modern kaynaklarda (dictionary.com tarzı popüler kaynaklar) evler 1-6 'kişisel evler' (kendini ve kendi dünyasını tanıma), 7-12 ise 'kişilerarası evler' (başkalarıyla ilişki ve toplumsal bağlam) olarak ikiye ayrılır.",
+    "status": "Bu, teknik/geleneksel bir sınıflandırma DEĞİL, popüler/pedagojik bir basitleştirmedir — essential dignity veya angularity gibi hesaplamaya dayalı bir sistem değildir. Bu bilgi bankası bunu 'ek, isteğe bağlı bir çerçeve' olarak sunar, zorunlu bir teknik kural olarak değil.",
+    "personal": [1, 2, 3, 4, 5, 6],
+    "interpersonal": [7, 8, 9, 10, 11, 12]
+  }
+}

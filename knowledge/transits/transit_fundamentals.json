@@ -1,0 +1,167 @@
+{
+  "_meta": {
+    "description": "Transit astrolojisinin temel ilkeleri: transit tanımı, orb metodolojisi, ev/açı transiti ayrımı, retrograde üçleme (triple pass).",
+    "schema_version": "1.0",
+    "last_updated": "2026-12-20",
+    "source_registry": {
+      "T1": {
+        "title": "Astrological transit",
+        "author": "Wikipedia",
+        "access": "Doğrudan erişildi (2026-12-20)",
+        "supports": "Transit tanımı, prediktif astrolojideki yeri"
+      },
+      "T2": {
+        "title": "Transits 1 / Transits 2",
+        "author": "cafeastrology.com",
+        "access": "Doğrudan erişildi",
+        "supports": "Transit yorumlama genel ilkeleri, ev bazlı transit okuma"
+      },
+      "T3": {
+        "title": "What Are Transits In Astrology? – Lesson 18",
+        "author": "astrolibrary.org (Corinne Lane)",
+        "access": "Doğrudan erişildi",
+        "supports": "Transit teknik tanımı — gezegenler her zaman 'hareket halinde' ama 'transit' terimi yalnızca natal noktaya açı yaptıklarında kullanılır"
+      },
+      "T4": {
+        "title": "Planetary Transits & Aspects Explained (5 Types)",
+        "author": "numerologist.com",
+        "access": "Doğrudan erişildi",
+        "supports": "İç gezegen (human-scale) vs dış gezegen (transpersonal) transit ayrımı"
+      },
+      "T5": {
+        "title": "How to Read Transits in Your Birth Chart",
+        "author": "bonniesorsby.com",
+        "access": "Doğrudan erişildi",
+        "supports": "Transit gezegenin iki görevi (ev + açı), transit yorumlama adımları"
+      },
+      "T6": {
+        "title": "Transit Introduction",
+        "author": "kerykeion.net",
+        "access": "Doğrudan erişildi",
+        "supports": "Ev transiti vs açı transiti ayrımı, açı anlamları"
+      },
+      "T7": {
+        "title": "Guide: Orbs — Which to Use",
+        "author": "kerykeion.net",
+        "access": "Doğrudan erişildi",
+        "supports": "Transit orblarının natal orblardan daha dar tutulması gerektiği, dış/iç gezegen orb farkı"
+      },
+      "T8": {
+        "title": "Foundation: Orbs",
+        "author": "kerykeion.net",
+        "access": "Doğrudan erişildi",
+        "supports": "Orb gradyan ilkesi — orb sabit bir eşik değil, kademeli bir güç ölçüsüdür"
+      },
+      "T9": {
+        "title": "newfile10 (Astrology Library ders notu)",
+        "author": "scribd.com",
+        "access": "Doğrudan erişildi",
+        "supports": "Transit-natal orb örneği (1° kullanım, 2° planlama için)"
+      },
+      "T10": {
+        "title": "alt.astrology.moderated forum tartışması (1999)",
+        "author": "Usenet arşivi (groups.google.com)",
+        "access": "Doğrudan erişildi — İKİNCİL/forum kaynağı",
+        "supports": "Transit orbunda uygulayan (applying) ve ayrılan (separating) açı için farklı orb kullanımı önerisi"
+      },
+      "T11": {
+        "title": "The Retrograde Story Part 1 & 2",
+        "author": "passitonastrology.substack.com",
+        "access": "Doğrudan erişildi",
+        "supports": "Retrograde döngüsünün 3 fazı (lead-up, retrograde, completion), 3 geçiş noktası"
+      },
+      "T12": {
+        "title": "How personal is... (retrograde triple pass)",
+        "author": "patreon.com (bireysel astrolog)",
+        "access": "Doğrudan erişildi — İKİNCİL kaynak",
+        "supports": "Retrograde geçişin natal noktaya 3 kez (Neptün/Plüton için 5 kez) değme olasılığı"
+      },
+      "T13": {
+        "title": "Sol-Lunar Three-peats",
+        "author": "Janet Booth (scribd.com üzerinden erişilen ders notu)",
+        "access": "Doğrudan erişildi",
+        "supports": "Güneş/Ay'ın retrograde yapmamasına rağmen oluşan 'üçleme' (three-peat) fenomeni farkı"
+      },
+      "T14": {
+        "title": "Astrology Secrets Revealed",
+        "author": "Eric Francis (planetwaves.net)",
+        "access": "Doğrudan erişildi",
+        "supports": "Orb büyüklüğünün açı türüne göre değişmesi gerektiği ilkesi"
+      }
+    },
+    "methodological_note": "Transit orb konusunda TEK bir evrensel standart YOKTUR — kaynaklar 0.5°'den 8°'ye kadar değişen öneriler sunar. Bu bilgi bankası bir aralık sunar ve bunun kesin/zorunlu olmadığını açıkça belirtir."
+  },
+  "transit_definition": {
+    "basic_definition": "Bir transit, gökyüzündeki bir gezegenin (veya Güneş/Ay'ın) o anki konumunun, bir kişinin natal haritasındaki bir gezegen/nokta ile açı oluşturmasıdır.",
+    "technical_note": "Teknik olarak gezegenler her zaman 'hareket halindedir' (in transit), ancak astrolojide 'transit' terimi özellikle bir gezegenin natal bir noktaya AÇI YAPTIĞI zaman kullanılır (bkz. T3).",
+    "predictive_astrology_context": "Transitler, prediktif astrolojinin (natal haritayı zaman içinde ileriye taşıyan yöntemler) iki ana aracından biridir; diğeri 'progression' (ilerletme) yöntemidir. Transitler gerçek gezegen konumlarını kullanırken, progression sembolik bir ilerletme yöntemi kullanır — bu modülde yalnızca transitler ele alınmıştır, progression'lar kapsam dışıdır (bkz. eksiklikler raporu).",
+    "source_ids": [
+      "T1",
+      "T3"
+    ]
+  },
+  "two_layers_of_transit_reading": {
+    "description": "Kaynak T5 ve T6'ya göre her transit gezegeni ikili bir işlev görür:",
+    "layer_1_house_transit": {
+      "name": "Ev Transiti (House Transit)",
+      "definition": "Transit eden gezegenin, natal haritadaki hangi EV'den geçtiği — bu, gezegenin etkisinin hangi YAŞAM ALANINA (iş, ilişki, sağlık vb.) odaklandığını gösterir.",
+      "example": "Jüpiter'in natal 7. evden geçmesi, ortaklıklar/ilişkiler alanında genişleme getirir (bkz. T6, T9)."
+    },
+    "layer_2_aspect_transit": {
+      "name": "Açı Transiti (Aspect Transit)",
+      "definition": "Transit eden gezegenin, natal gezegenlere/noktalara hangi AÇIYI yaptığı — bu, hangi natal temanın AKTİVE EDİLDİĞİNİ gösterir.",
+      "example": "Transit Plüton'un natal Ay'a kare açı yapması, duygusal/köklü bir dönüşüm sürecini tetikler."
+    },
+    "combined_reading": "Tam bir transit yorumu, hem ev hem açı katmanını BİRLİKTE değerlendirir — yalnızca birine bakmak eksik bir yorum üretir.",
+    "source_ids": [
+      "T5",
+      "T6",
+      "T9"
+    ]
+  },
+  "inner_vs_outer_planet_transits": {
+    "claim": "Bir kaynağa göre (T4) transit okumada en pratik ayrım 'insan-ölçekli' (human-scale) ve 'kişi-ötesi' (transpersonal) transitler arasındaki farktır:",
+    "human_scale": "İç gezegenler (Merkür, Venüs, Mars) + Jüpiter ve Satürn — bunlar kişisel, günlük yaşamla ilgili krizler ve içgörüler üretir.",
+    "transpersonal": "Dış/kişi-ötesi gezegenler (Uranüs, Neptün, Plüton) — bunlar bireysel yaşamın ötesinde, kuşaksal/toplumsal temaları da taşır ve genellikle çok daha uzun süreli, derin dönüşümsel etkiler yaratır.",
+    "status_note": "Bu ayrım TEK bir kaynağa (T4) dayanmaktadır; yaygın bir sınıflandırma olmakla birlikte burada tek kaynaklı olarak işaretlenmiştir."
+  },
+  "orb_methodology_for_transits": {
+    "general_principle": "Transit orbları, NATAL harita orblarından daha DAR tutulur — çünkü transit yorumunda zamanlama kesinliği (ne zaman tam olacağı) daha kritik önem taşır (bkz. T7, kaynak zodiac-astrology-horoscopes.com).",
+    "example_ranges": {
+      "note": "Aşağıdaki aralıklar ÖRNEK niteliğindedir, evrensel standart DEĞİLDİR — kaynaklar arasında önemli farklılık vardır:",
+      "tight_convention": "Bazı kaynaklara göre (T9, astrolibrary.org) transit orbu 1° olarak kullanılır, ileriye dönük planlama için 2°'ye kadar genişletilebilir.",
+      "outer_vs_inner": "Bir kaynağa göre (T7) dış gezegen transitlerinde 1-3° orb, iç gezegen transitlerinde 1° veya daha az orb kullanılır.",
+      "wide_convention": "Bazı yazılım/platform kaynakları (T10 forum tartışması) 8° gibi çok daha geniş orblar kullanıldığını da belirtir — bu, kaynaklar arasındaki tutarsızlığı gösterir."
+    },
+    "applying_vs_separating": "Bir kaynağa göre (T10 — ikincil/forum niteliğinde) uygulayan (applying) açı için daha geniş, ayrılan (separating) açı için daha dar orb kullanılabilir çünkü transit etkisinin uygulanırken daha güçlü hissedildiği düşünülür. Bu Açılar modülündeki applying/separating ilkesiyle tutarlıdır.",
+    "gradient_principle": "Kaynak T8'e göre orb sabit bir açık/kapalı eşik DEĞİLDİR — bir açı tam dereceye (0 orb) yaklaştıkça güçlenir, uzaklaştıkça zayıflar; 8°15' bir açı, orb sınırı 8° olsa bile aniden 'durmaz', yalnızca 5°'lik bir açıdan daha zayıftır.",
+    "slow_planets_note": "Yavaş hareket eden gezegenler (Satürn, Uranüs, Neptün, Plüton) bir orb aralığında ayLARca/yıllarca kalabilir — bu nedenle dar orb kullanımı, 'etkide' olma süresinin gerçekçi biçimde sınırlı tutulması için önemlidir.",
+    "source_ids": [
+      "T7",
+      "T8",
+      "T9",
+      "T10"
+    ]
+  },
+  "retrograde_triple_pass": {
+    "definition": "Bir gezegen retro harekete geçtiğinde, zodyak üzerinde kendi retro döngüsünün kapsadığı dar bir boylam aralığını EN AZ 3 KEZ geçer — ANCAK bu yalnızca natal hedef derece o aralığın İÇİNDE kalıyorsa geçerlidir. Aralığın dışındaki bir natal nokta için geçiş yalnızca BİR KEZ (tek, direkt) gerçekleşir. Üçleme koşulsuz/evrensel bir kural değil, koşullu bir olasılıktır.",
+    "three_phases": "Kaynak T11'e göre, natal hedef derece retro aralığının içindeyse, döngünün 3 fazı şöyledir: (1) ileri hareketle yaklaşma (lead-up/yaklaşma geçişi), (2) retro hareket sırasında geçiş, (3) tekrar ileri harekete geçtikten sonra tamamlama geçişi (completion/bütünleştirme geçişi). Natal hedef derece aralığın dışındaysa yalnızca (1) gerçekleşir, (2) ve (3) hiç oluşmaz.",
+    "example": "Bir kaynağa göre (T12) natal Venüs'e karşıtlık (opposition) yapacak transit Venüs: (1) ileri hareketle bir kez karşıtlık yapar, (2) retro sırasında ikinci kez karşıtlık yapar, (3) tekrar ileri harekete geçtikten sonra üçüncü kez karşıtlık yapar.",
+    "neptune_pluto_exception": "Neptün ve özellikle Plüton için retrograde döngüsü bazen geçişin 5 KEZE kadar tekrarlanmasına yol açabilir (bkz. T12 — bu bir ikincil kaynak iddiasıdır, çapraz doğrulanmamıştır).",
+    "interpretive_significance": "İlk geçiş genellikle temayı 'tanıtır/keşfettirir' (reconnaissance), retro geçiş içe dönük bir yeniden-değerlendirme/entegrasyon fırsatı sunar, son geçiş ise temanın nihai olarak 'netleştiği/tamamlandığı' an olarak yorumlanır (bkz. T11).",
+    "sol_lunar_distinction": "⚠️ Güneş ve Ay RETROGRADE YAPMAZ, ancak kaynak T13'e göre statik bir natal referans noktasına göre yine de bir tür 'üçleme' (three-peat) oluşabilir — bu farklı bir mekanizmadır (Ay'ın yeni/dolunay fazlarının art arda geçişi), retrograde üçlemeyle karıştırılmamalıdır. Bu bilgi bankası bu ayrımı korur.",
+    "source_ids": [
+      "T11",
+      "T12",
+      "T13"
+    ],
+    "correction_log": [
+      {
+        "date": "2026-12-20",
+        "previous_claim": "Zodyak üzerinde belirli bir bölgeyi EN AZ 3 KEZ geçer — bu nedenle o bölgedeki HERHANGİ BİR natal nokta, aynı transit açısını üç kez alır.",
+        "reason_for_correction": "Önceki ifade koşulsuzdu; üçleme yalnızca natal hedef derece, gezegenin retro hareketle fiilen geri gittiği boylam aralığı içindeyse gerçekleşir. Bu aralığın dışında kalan natal noktalar için sadece tek bir (direkt) geçiş olur.",
+        "corrected_by": "uzman denetimi (kullanıcı geri bildirimi), 2026-12-20"
+      }
+    ]
+  }
+}

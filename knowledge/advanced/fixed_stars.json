@@ -1,0 +1,62 @@
+{
+  "_meta": {
+    "topic": "fixed_stars",
+    "module": "J. İleri Teknikler (Advanced Techniques)",
+    "last_verified": "2026-12-20",
+    "methodological_note": "Sabit yıldızların kullanım orb'u (etki alanı) konusunda astrologlar arasında geniş bir görüş yelpazesi vardır (1° ile 3° arasında değişen öneriler); bu belgede farklı görüşler şeffaf biçimde sunulmuştur, tek bir 'doğru' orb ilan edilmemiştir.",
+    "source_registry": {
+      "F1": {"name": "Wikipedia - Stars in astrology", "url": "en.wikipedia.com/wiki/Stars_in_astrology", "type": "tertiary/encyclopedia"},
+      "F2": {"name": "Tapatalk forum - Fixed Stars Info (Behenian Stars, orb tartışması)", "url": "tapatalk.com/groups/horoscopeschat/fixed-stars-info-for-you-all-t412.html", "type": "tertiary/forum_aggregator", "note": "Vivian Robson ve Table of Hermes gibi klasik kaynaklara atıf yapar; forum kaynağı olduğu için düşük güvenilirlikte, yalnızca genel bağlam için kullanıldı"},
+      "F3": {"name": "LoveToKnow - Decoding the Power of Stars in Astrology", "url": "lovetoknow.com/life/astrology/stars-astrology", "type": "secondary/popular_press"},
+      "F4": {"name": "Augurine - Fixed Stars in Astrology (Behenian Stars, presesyon notu)", "url": "augurine.com/learn/fixed-stars-in-astrology", "type": "secondary/teaching_site"},
+      "F5": {"name": "Kerykeion.net - Introduction to Fixed Stars (büyüklüğe göre orb tablosu)", "url": "kerykeion.net/content/learn-astrology/fixed-stars-introduction", "type": "secondary/software_documentation"},
+      "F6": {"name": "Wellbeing.com.au - Fixed Stars (3 kullanım yöntemi)", "url": "wellbeing.com.au/?p=47610", "type": "secondary/popular_press"},
+      "F7": {"name": "Slideshare - Fixed Stars sunumu (Bernadette Brady, Ebertin-Hoffman, Vivian Robson referansları)", "url": "slideshare.net/JosedeTayob/fixedstar", "type": "tertiary/aggregator"},
+      "F8": {"name": "Vivian Robson - The Fixed Stars & Constellations in Astrology (klasik 20.yy kaynağı)", "type": "book/primary_classic", "note": "Doğrudan erişilmedi; ikincil kaynaklardan (F7) atıfla aktarıldı"},
+      "F9": {"name": "Ebertin & Hoffman - Fixed Stars and Their Interpretation (klasik kaynak)", "type": "book/primary_classic", "note": "Doğrudan erişilmedi; ikincil kaynaklardan (F7) atıfla aktarıldı"},
+      "F10": {"name": "Bernadette Brady - Solar Maps yazılımı / sabit yıldız araştırmaları (parans tekniği)", "type": "secondary/professional_practitioner", "note": "Doğrudan erişilmedi; ikincil kaynaklardan (F7) atıfla aktarıldı. Modern sabit yıldız astrolojisinde 'paran' tekniğinin yeniden canlandırılmasıyla tanınır"}
+    }
+  },
+  "definition": {
+    "text": "Sabit yıldızlar (fixed stars; Latince 'stellae fixae'), gezegenlerin aksine Güneş Sistemi dışında yer alan ve gökyüzünde birbirine göre neredeyse hareketsiz görünen yıldızlardır (astrolojide gezegenler 'gezen yıldızlar/planētēs' olarak adlandırılırken, sabit yıldızlar ayrı bir kategoride ele alınmıştır). Çıplak gözle görülebilen yaklaşık 5000 yıldızdan yalnızca ~100 kadarı astrolojik uygulamada kullanılır.",
+    "source_ids": ["F1", "F3"]
+  },
+  "precession_consideration": {
+    "note": "Ekinoksların presesyonu (axial precession) nedeniyle, sabit yıldızların TROPİKAL zodyak üzerindeki konumları yaklaşık her 72 yılda 1° kayar. Bu yavaş kayma nedeniyle, bir yıldızın hangi burçta göründüğü her çağ için yeniden hesaplanmalıdır; bir yıldızın zodyak burcu, yıldızın geleneksel doğası/anlamı kadar önemli değildir — önemli olan yıldızın gezegenle olan gerçek açısal (longitude) teması ve geleneksel niteliğidir.",
+    "source_ids": ["F4"]
+  },
+  "usage_methods": {
+    "conjunction_primary": "Geleneksel uygulamada sabit yıldızlar öncelikle KAVUŞUM (conjunction) yoluyla ifade edilir — bir gezegen veya harita açısı bir yıldızın zodyak konumuna dar bir orb içinde yaklaştığında, yıldızın arketipsel niteliği o gezegenin işleviyle harmanlanır. Kare, üçgen gibi diğer majör açılar geleneksel uygulamada sabit yıldızlarla genellikle kullanılmaz; kavuşum birincil yöntem olarak kalır.",
+    "angularity_emphasis": "Sabit yıldızlar özellikle Yükselen, Orta Gök gibi harita açılarında veya Güneş/Ay'a yakın olduklarında özellikle önemli kabul edilir.",
+    "parans_method": "Bazı modern astrologlar (özellikle Bernadette Brady'nin araştırmalarıyla yeniden canlandırılan) 'paran' tekniğini kullanır — bu, bir yıldız ile bir gezegenin aynı anda ufuk çizgisi veya meridyen gibi belirli göksel çizgilere değmesine dayanan, zodyak boylamından (longitude) farklı bir eşleştirme yöntemidir. Bu yöntem bu modülde yalnızca ismen belirtilmiş, detaylandırılmamıştır (bkz. eksikler belgesi).",
+    "out_of_scope_detail": ["parans tekniğinin tam hesaplama yöntemi"],
+    "source_ids": ["F5", "F6", "F10"]
+  },
+  "orb_debate": {
+    "modern_view": "Çoğu modern astrolog çok dar bir orb kullanma eğilimindedir, genellikle yıldızın görünür parlaklığına (magnitude) göre ölçeklendirilir.",
+    "magnitude_based_orb_table": {
+      "1st_magnitude_brightest": "1°30' – 2°",
+      "note": "Daha sönük yıldızlar için daha dar orb önerilir; tam tablo kaynakta eksiksiz verilmemiştir."
+    },
+    "traditional_view": "Geleneksel astroloji daha az sayıda yıldız kullanır ancak özellikle 4 'Kraliyet Yıldızı' (Aldebaran, Regulus, Antares, Fomalhaut) ile Sirius, Spica ve Caput Algol için daha geniş bir orb'a izin verir.",
+    "is_universal_standard": false,
+    "source_ids": ["F2", "F5"]
+  },
+  "behenian_fixed_stars": {
+    "definition": "Orta Çağ Avrupa ve Arap astrolojisinde özellikle 'manyetik/büyüsel' uygulamalar için önemli kabul edilen 15 sabit yıldız grubudur ('Behenian', Arapça kökenli bir terimdir).",
+    "list": ["Algol", "Pleiades (Ülker)", "Aldebaran", "Capella", "Sirius", "Procyon", "Regulus", "Alkaid", "Algorab", "Spica", "Arcturus", "Alphecca", "Antares", "Vega", "Deneb Algedi"],
+    "overlap_with_royal_stars": "Bu listenin bir kısmı 'Kraliyet Yıldızları' (Royal Stars: Aldebaran, Regulus, Antares, Fomalhaut) ile örtüşür, ancak Fomalhaut Behenian listesinde yer almaz — iki sınıflandırma kısmen farklıdır.",
+    "source_ids": ["F4", "F5", "F2"]
+  },
+  "selected_star_meanings": {
+    "note": "Bu modülde yalnızca en sık atıfta bulunulan birkaç yıldızın geleneksel niteliği örnek olarak verilmiştir; kapsamlı bir yıldız kataloğu bu modülün kapsamı dışındadır.",
+    "regulus": {"nature": "Kraliyet Yıldızı; geleneksel olarak güç, liderlik, şeref ile ilişkilendirilir, ancak 'düşüşten korunmak koşuluyla' nitelikli bir uyarı taşıdığı belirtilir (tam detay doğrulanmadı — eksik olarak işaretlendi).", "verification_status": "kısmen doğrulanmamış"},
+    "algol": {"nature": "Geleneksel olarak astrolojinin 'en şiddetli/olumsuz' yıldızlarından biri olarak kabul edilir; baş kesme, boğulma, şiddet, felaket gibi temalarla ilişkilendirilir ('Caput Algol' / 'İblis Başı' olarak da anılır). Bu, birden fazla bağımsız kaynakta (F2, popüler kaynaklar) tutarlı biçimde tekrarlanan geleneksel bir atıftır.", "verification_status": "çoklu kaynakla tutarlı"},
+    "spica": {"nature": "Venüs-Merkür doğasında, genellikle olumlu/hayırlı bir yıldız olarak kabul edilir; yetenek, başarı, ruhsal büyüklükle ilişkilendirilir.", "verification_status": "tek-ikincil-kaynak"},
+    "source_ids": ["F2", "F6"]
+  },
+  "modern_secondary_role": {
+    "note": "Günümüz natal astroloji pratiğinde sabit yıldızlar genellikle BİRİNCİL değil, İKİNCİL/tamamlayıcı bir bilgi kaynağı olarak kullanılır; bazı astrologlar hiç kullanmaz, bazıları yoğun biçimde kullanır. Bu, astrologlar arasında kişisel tercihe dayalı bir uygulama farkıdır, evrensel bir standart değildir.",
+    "source_ids": ["F3"]
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "_meta": {
+    "topic": "hellenistic_lots_arabic_parts",
+    "module": "I. Geleneksel Batı Astrolojisi (Traditional Western Astrology)",
+    "last_verified": "2026-12-20",
+    "methodological_note": "Lot of Fortune'un gece doğumlarında hangi formülün kullanılması gerektiği konusunda kaynaklar arasında tarihsel bir anlaşmazlık vardır (Ptolemy tartışması); bu belgede her iki görüş de şeffaf biçimde sunulmuştur.",
+    "source_registry": {
+      "L1": {"name": "Wikipedia - Arabic parts", "url": "en.wikipedia.org/wiki/Arabic_parts", "type": "tertiary/encyclopedia"},
+      "L2": {"name": "Goodreads (yazar blogu) - Part of Fortune: to reverse or not to reverse? (Demetra George veya benzeri Helenistik araştırmacı)", "url": "goodreads.com/author_blog_posts/26184726", "type": "secondary/professional_practitioner"},
+      "L3": {"name": "Scribd - Brennan, Theoretical Rationale (Lot hesaplama mantığı)", "url": "scribd.com/doc/182979588/Brennan-Theoretical-Rationale-pdf", "type": "secondary/professional_practitioner"},
+      "L4": {"name": "Augurine - Lot of Fortune", "url": "augurine.com/learn/lot-of-fortune", "type": "secondary/teaching_site"},
+      "L5": {"name": "Augurine - Lot of Spirit", "url": "augurine.com/learn/lot-of-spirit", "type": "secondary/teaching_site"},
+      "L6": {"name": "Augurine - Arabic Parts (genel bakış, Hermetik Lotlar tablosu)", "url": "augurine.com/learn/arabic-parts", "type": "secondary/teaching_site"},
+      "L7": {"name": "Vettius Valens - Anthologies, Kitap II (MS 2. yüzyıl), çev. Mark Riley ve Robert Schmidt (Project Hindsight)", "type": "primary/classic_translated_source", "note": "Doğrudan erişilmedi; augurine.com üzerinden ikincil aktarım. Lot of Spirit formülü ve sect-tabanlı tersine çevirme kuralının kaynağı olarak gösterilir"},
+      "L8": {"name": "Paul of Alexandria (Helenistik astrolog) - Lot of Fortune hesaplama yöntemi", "type": "primary/classic_source", "note": "Doğrudan erişilmedi; Brennan'ın ikincil aktarımından (L3) özetlendi"},
+      "L9": {"name": "Scribd - The Lot or Part of Fortune (Ptolemy tartışması detayı)", "url": "scribd.com/document/613846424/The-Lot-or-Part-of-Fortune", "type": "secondary/professional_practitioner"},
+      "L10": {"name": "William Lilly - Christian Astrology (1647) [Açılar/Natal modüllerinde zaten kaydedilen klasik kaynak]", "type": "book/primary_classic", "note": "Doğrudan erişilmedi; ikincil kaynaklardan (Goodreads yazar blogu) aktarıldı — Lilly'nin yalnızca 'gündüz formülünü' kullandığı belirtilir"}
+    }
+  },
+  "definition": {
+    "text": "Lot'lar (Helenistik Yunanca 'kleros'; Arapça aktarımla 'Parça/Part' olarak da anılır), bir haritadaki üç noktanın (genellikle Yükselen artı iki gezegen/nokta arasındaki açısal mesafe) matematiksel bir formülle birleştirilmesiyle hesaplanan sembolik noktalardır. En eski ve en önemli ikisi Lot of Fortune (Kısmet Noktası) ve Lot of Spirit'tir (Ruh Noktası).",
+    "terminology_shift": "'Lot' terimi MS 8-9. yüzyıllardaki Arapça aktarım döneminde 'Part' (Parça) olarak değişmiştir; her iki terim de aynı hesaplamayı ifade eder ('Arabic Parts' adı buradan gelir).",
+    "source_ids": ["L1", "L4", "L6"]
+  },
+  "general_calculation_principle": {
+    "method": "Çoğu Helenistik Lot hesaplaması şu mantıkla yapılır: İki nokta (A'dan B'ye) arasındaki açısal mesafe (ark) ölçülür, ardından bu mesafe Yükselen'den itibaren aynı yönde 'sayılarak' projekte edilir.",
+    "source_ids": ["L3"]
+  },
+  "lot_of_fortune": {
+    "also_known_as": ["Kısmet Noktası", "Part of Fortune", "Lot of the Moon", "Fortuna"],
+    "day_formula": "Yükselen + Ay − Güneş",
+    "night_formula": "Yükselen + Güneş − Ay",
+    "sect_dependency": "Formül, haritanın gündüz mü gece mi olduğuna (sect) bağlı olarak değişir.",
+    "domain": "Bedensel/maddi koşullar, somutlaşma, kader/şans.",
+    "function_note": "Bazı kaynaklara göre Lot of Fortune her zaman (gündüz veya gece fark etmeksizin) 'Ay'ın Yükseleni' gibi işlev görür — yani Ay'ın o haritadaki bedensel/maddi tezahürünü simgeler.",
+    "source_ids": ["L1", "L4", "L6"]
+  },
+  "lot_of_spirit": {
+    "also_known_as": ["Ruh Noktası", "Part of Spirit", "Lot of Daemon (Daimon)", "Lot of the Sun"],
+    "day_formula": "Yükselen + Güneş − Ay",
+    "night_formula": "Yükselen + Ay − Güneş",
+    "relation_to_fortune": "Lot of Spirit, Lot of Fortune'un tam tersi (reverse) formülüyle hesaplanır; bu nedenle ikisi her zaman Yükselen'den aynı açısal mesafede ama zıt yönlerde yer alır.",
+    "domain": "İrade, amaç, bilinçli seçimler, kariyer, eyleyicilik (agency).",
+    "source_ids": ["L5", "L6", "L7"]
+  },
+  "day_night_formula_controversy": {
+    "description": "Lot of Fortune'un gece doğumlarında hangi formülün kullanılması gerektiği konusunda tarihsel bir anlaşmazlık vardır. Ptolemy'nin (ve ondan etkilenen bazı sonraki otoritelerin, örn. William Lilly) yalnızca 'gündüz formülünü' (Yükselen + Ay − Güneş) hem gündüz hem gece doğumlar için kullandığı; buna karşılık çoğu diğer Helenistik kaynağın (örn. Paul of Alexandria, Vettius Valens) formülü sect'e göre tersine çevirdiği belirtilir.",
+    "modern_scholarly_view": "Project Hindsight'ın (Robert Schmidt ve ekibi) yeni çevirilerine dayanan modern araştırmacılar, Ptolemy'nin metninin aslında bu şekilde (yalnızca gündüz formülü) yorumlanmasının yanlış olabileceğini, Ptolemy'nin de sect-tabanlı tersine çevirmeyi kastetmiş olabileceğini öne sürer. Bu, kesinleşmemiş bir filolojik/tarihsel tartışmadır.",
+    "practical_consequence": "Bu anlaşmazlık nedeniyle, gece doğan biri için farklı astrologlar/yazılımlar farklı Lot of Fortune sonuçları üretebilir. Bazı modern web hesaplayıcıları, sect ayrımını hiç yapmadan her zaman gündüz formülünü kullanmaktadır — bu, projenin kalite kontrol ilkesi gereği bir hata kaynağı olarak işaretlenmelidir.",
+    "is_unresolved_disagreement": true,
+    "source_ids": ["L2", "L9", "L10", "L3"]
+  },
+  "other_hermetic_lots_overview": {
+    "note": "Lot of Fortune ve Lot of Spirit dışında, Helenistik gelenekte Lot of Eros (aşk), Lot of Necessity, Lot of Courage, Lot of Victory gibi çok sayıda ek Lot tanımlanmıştır. Bu modülde yalnızca en temel iki Lot detaylandırılmış, diğerleri kapsam dışı bırakılmıştır (bkz. eksikler belgesi).",
+    "out_of_scope_lots": ["Lot of Eros", "Lot of Necessity", "Lot of Courage", "Lot of Victory", "Lot of Nemesis"],
+    "source_ids": ["L6"]
+  },
+  "requires_birth_time": true
+}

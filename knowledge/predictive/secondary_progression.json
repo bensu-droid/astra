@@ -1,0 +1,50 @@
+{
+  "_meta": {
+    "description": "Secondary Progression (İkincil İlerletme) tekniği: 'bir gün = bir yıl' formülü, progressed Ay/Güneş döngüleri, progressed açılar.",
+    "schema_version": "1.0",
+    "last_updated": "2026-12-20",
+    "source_registry": {
+      "P1": {"title": "Astrological progression", "author": "Wikipedia", "access": "Doğrudan erişildi (2026-12-20)", "supports": "İki ana progression türü (secondary, solar arc), secondary'nin en yaygın/önemli kabul edilmesi"},
+      "P2": {"title": "Secondary Progressions", "author": "cafeastrology.com", "access": "Doğrudan erişildi", "supports": "Day-for-a-year yöntemi, önemli progression türleri listesi"},
+      "P3": {"title": "Secondary Progressions Guide", "author": "scribd.com (ders notu)", "access": "Doğrudan erişildi", "supports": "Teknik hesaplama mantığı — gezegenlerin zodyaktaki gerçek günlük hareketi"},
+      "P4": {"title": "Secondary Progressions in Astrology", "author": "astrotheme.com", "access": "Doğrudan erişildi", "supports": "Burç değişimlerinin önceliği, iç konfigürasyonların ikincil önemi"},
+      "P5": {"title": "Reflections on Secondary Progressions", "author": "goodreads.com (Vettius Valens alıntısı)", "access": "Doğrudan erişildi", "supports": "Tekniğin Hellenistik kökeni — Vettius Valens'in (2. yy) 'gün-yıl' ilkesine atfı"},
+      "P6": {"title": "The Technique of Prediction", "author": "R. C. Davidson (1955, archive.org)", "access": "Doğrudan erişildi", "supports": "Temel ilke tanımı — her doğum sonrası gün, yaşamın bir yılını temsil eder"},
+      "P7": {"title": "Progressed Lunar/Solar Phases", "author": "lovetoknow.com", "access": "Doğrudan erişildi", "supports": "Progressed Ay'ın ~28 yıllık döngüsü, Progressed Güneş ile 8 dinamik bağlantı"},
+      "P8": {"title": "Ep. 144/153, Secondary Progressions", "author": "theastrologypodcast.com (Kelly Surtees röportajı)", "access": "Doğrudan erişildi", "supports": "Hesaplama yöntemi adımları — doğum günü = yıl 0, ephemeris kullanımı"},
+      "P9": {"title": "progressed chart", "author": "astrostyle.com", "access": "Doğrudan erişildi", "supports": "Progressed Ay'ın merkeziliği, hangi gezegenlerin izlendiği"}
+    },
+    "methodological_note": "Secondary progression DIŞINDA solar arc progression, tertiary progression, quaternary (minor) progression gibi alternatif ilerletme yöntemleri de mevcuttur — bu bilgi bankası yalnızca EN YAYGIN kullanılan secondary progression'ı detaylandırır, diğerleri eksiklikler raporunda kaydedilmiştir."
+  },
+
+  "definition": {
+    "basic": "Secondary progression (a-day-for-a-year / gün-yıl ilerletmesi), doğum sonrası her günün, yaşamın bir yılını simgelediği bir tekniktir. Örneğin kişinin 10. yaşındaki temaları görmek için, doğumdan 10 gün sonraki gezegen konumlarına bakılır.",
+    "historical_origin": "Tekniğin kökeni Hellenistik astrologa Vettius Valens'e (2. yüzyıl) kadar uzanır; Valens'in yazılarında 'gün-yıl' ilkesine açık referanslar bulunur.",
+    "two_main_progression_types": {
+      "secondary": "'Gün-yıl' (day-for-a-year) ilerletmesi — çoğunluk astrolog tarafından EN ÖNEMLİ/yaygın progression türü olarak kabul edilir.",
+      "solar_arc": "'Derece-yıl' (degree-for-a-year) yönlendirmesi — tüm natal harita, Güneş'in günlük ortalama hareketine (~1°) eşit şekilde her yıl için 1° ileri taşınır. Bu teknik bu modülde detaylandırılmamıştır (bkz. eksiklikler)."
+    },
+    "source_ids": ["P1", "P5", "P6"]
+  },
+
+  "calculation_method": {
+    "basic_rule": "Doğum günü = Yaşam yılı 0. Doğumdan sonraki 1. gün = yaşamın 1. yılı. Doğumdan sonraki 30. gün = yaşamın 30. yılı. (Örnek kaynak: bir kişinin 10. yaşındaki progressed konumları görmek için, doğum tarihinin ephemeriste 10 gün sonrasına bakılır.)",
+    "planetary_speeds": "Güneş günde ortalama ~1° hareket eder (bu nedenle progressed Güneş'in derecesi kabaca kişinin yaşına eşittir); Ay günde ortalama ~12-13° hareket eder; diğer gezegenler kendi ortalama günlük hızlarında ilerler.",
+    "note_on_angles": "Bazı sistemler Yükselen ve MC'yi (açıları) de ilerletir, bazıları yalnızca gezegenleri ilerletip açıları natal olarak sabit bırakır — bu konuda astrologlar arasında uygulama farkı vardır (bu bilgi bankası tek bir yöntem dayatmaz).",
+    "source_ids": ["P3", "P8"]
+  },
+
+  "key_progressed_points": {
+    "progressed_sun": {
+      "description": "Progressed Güneş, yaşam boyunca yavaşça ilerler ve genellikle ömür boyunca yalnızca 2-3 kez burç değiştirir.",
+      "significance": "Progressed Güneş'in burç değiştirmesi, kişinin yaşamında temel bir kimlik/yönelim değişimi olarak kabul edilen önemli bir dönemdir."
+    },
+    "progressed_moon": {
+      "description": "Progressed Ay, doğal Ay hareketinden çok daha yavaş ilerler ve TÜM doğum haritasını (12 burcu) dolaşması yaklaşık 27-28 yıl sürer.",
+      "significance": "Progressed Ay'ın natal gezegenlere yaptığı açılar ve burç/ev değişimleri, aylık/yıllık duygusal ve yaşamsal temaların zamanlamasında önemli bir gösterge olarak kabul edilir — genellikle secondary progression'ın en sık izlenen unsurudur.",
+      "progressed_lunation_cycle": "Progressed Güneş ve progressed Ay arasındaki ilişki, 'progressed lunation cycle' (progressed yeni ay'dan bir sonraki progressed yeni ay'a) olarak adlandırılır ve yaklaşık 27-28 yılda bir tam döngü tamamlar. Bu döngü boyunca progressed Ay, progressed Güneş'le 8 farklı fazda (yeni ay, hilal, ilk dördün vb.) dinamik ilişkiler kurar."
+    },
+    "critical_degrees": "Progressed Ay'ın belirli 'kritik derecelere' ulaşması da bazı astrologlarca önemli zamanlama işaretleri olarak kabul edilir.",
+    "source_ids": ["P2", "P7", "P9"]
+  }
+}

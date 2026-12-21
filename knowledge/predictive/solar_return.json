@@ -1,0 +1,46 @@
+{
+  "_meta": {
+    "description": "Solar Return (Güneş Dönüşü) tekniği: tanım, hesaplama, relocation (yer değiştirme) tartışması, yorumlama ilkeleri.",
+    "schema_version": "1.0",
+    "last_updated": "2026-12-20",
+    "source_registry": {
+      "S1": {"title": "Solar Return Introduction", "author": "kerykeion.net", "access": "Doğrudan erişildi (2026-12-20)", "supports": "Solar return tanımı, relocation ilkesi, ev değişimi vs açı sabitliği"},
+      "S2": {"title": "What Is a Solar Return Chart?", "author": "cafeastrology.com", "access": "Doğrudan erişildi", "supports": "Solar return hesaplama temeli, doğum yerinde hesaplama alternatifi"},
+      "S3": {"title": "Timing Techniques: Solar Return Charts", "author": "augurine.com", "access": "Doğrudan erişildi", "supports": "Solar return hesaplama adımları, SR-natal açı yorumu, diğer tekniklerle katmanlama uyarısı"},
+      "S4": {"title": "Solar Return Chart in Astrology", "author": "my-zodiac-ai.com", "access": "Doğrudan erişildi", "supports": "SR haritasının natal ile birlikte okunması, SR Yükseleni'nin önemi"},
+      "S5": {"title": "Solar Return Chart Reading", "author": "thalira.com", "access": "Doğrudan erişildi", "supports": "Relocation'ın modern tarihçesi (Jim Lewis, locational astrology hareketi), hassas hesaplama gerekliliği"},
+      "S6": {"title": "Solar Return Chart", "author": "grimoire-3sj.pages.dev", "access": "Doğrudan erişildi", "supports": "Hellenistik köken (MÖ 2. yüzyıl), ev sistemi tartışmaları"},
+      "S7": {"title": "What Your Solar Return Means In Astrology", "author": "yourtango.com", "access": "Doğrudan erişildi", "supports": "SR Güneş'in ev konumunun yıllık tema göstergesi olması"}
+    },
+    "methodological_note": "Solar return relocation (yer değiştirerek SR haritasını değiştirme) pratiği TÜM astrologlar tarafından KABUL EDİLMEZ — bazı kaynaklar yalnızca doğum yerinde veya kişinin o an gerçekten bulunduğu yerde hesaplanan SR haritasını geçerli sayar. Bu bilgi bankası her iki görüşü de kaydeder, birini zorunlu kılmaz."
+  },
+
+  "definition": {
+    "basic": "Solar return, transit Güneş'in doğumdaki aynı dereceye (natal Güneş derecesi) geri döndüğü anda çizilen bir haritadır — doğum gününe yakın (genellikle 24 saat içinde) gerçekleşir.",
+    "tradition": "Solar return, Hellenistik astroloji geleneğine (MÖ 2. yüzyıldan itibaren) dayanan, olay-bazlı/prediktif astrolojinin bir parçasıdır.",
+    "calculation_basics": "Hesaplama, doğum anındaki Güneş derecesinin hangi tarihte/saatte tekrar aynı dereceye ulaştığının bulunmasıyla başlar; bu an ve seçilen konum için standart harita inşası (Yükselen, ev dilimleri, gezegen konumları, açılar) yapılır.",
+    "source_ids": ["S1", "S2", "S3", "S6"]
+  },
+
+  "location_and_relocation": {
+    "core_principle": "Solar return haritası, dönüşün gerçekleştiği KONUMA göre hesaplanır — kişi evinde kalsa da seyahat etse de, o konum için çizilen harita o döngü için geçerli kabul edilir.",
+    "natal_location_option": "Bazı astrologlara göre harita doğum yerinde de hesaplanabilir, hatta kişi artık orada yaşamıyor olsa bile — ancak bu, relocation (yer değiştirme) haritası kadar 'belirleyici' kabul edilmez.",
+    "relocation_practice": {
+      "definition": "'Solar return relocation', kişinin doğum gününde kasıtlı olarak belirli bir konuma seyahat ederek SR haritasının Yükselen'ini ve açılarını istenen biçimde şekillendirme pratiğidir.",
+      "modern_history": "Bir kaynağa göre bu pratiğin modern/popüler versiyonu astrolog Jim Lewis ve 'yerel astroloji' (locational astrology) hareketiyle gelişmiştir.",
+      "effect": "Relocation, EV konumlarını ve Yükselen'i değiştirir, ancak gezegenler arasındaki AÇILARI değiştirmez — yani temel dinamikler aynı kalır, yalnızca bu dinamiklerin hangi yaşam alanından ifade bulacağı değişir (bkz. S1)."
+    },
+    "status_note": "Relocation pratiğinin GEÇERLİLİĞİ astrologlar arasında tartışmalıdır — bazı kaynaklar bunu güçlü bir teknik olarak savunurken bazıları yalnızca doğum yerinde veya kişinin fiilen bulunduğu yerde hesaplanan haritayı kullanır. Bu bilgi bankası bir taraf tutmaz.",
+    "source_ids": ["S1", "S2", "S5"]
+  },
+
+  "interpretation_principles": {
+    "sr_with_natal": "Solar return haritası her zaman NATAL harita ile BİRLİKTE okunur — SR haritası tek başına yorumlanmaz. SR yerleşimleri tarafından 'aktive edilen' natal gezegenler, o yılın temaları olarak kabul edilir.",
+    "sr_ascendant_importance": "SR Yükseleni ve SR'deki stellium'lar (gezegen kümelenmeleri) özellikle önemli kabul edilir.",
+    "sr_natal_conjunctions": "SR gezegenlerinin natal gezegenlere kavuşum yapması özellikle güçlü bir gösterge olarak kabul edilir.",
+    "sun_house_theme": "SR haritasında Güneş'in bulunduğu ev, o yıl enerjinin/odağın hangi yaşam alanına yönlendirileceğinin genel bir göstergesi olarak okunur.",
+    "layering_warning": "Bir kaynağa göre (S3) solar return, tek başına kullanılmamalı — profections (yıllık burç devri) ve zodiacal releasing gibi diğer Hellenistik zamanlama teknikleriyle KATMANLANARAK okunmalıdır; hiçbiri tek başına 'nihai söz' olarak alınmamalıdır.",
+    "validity_period": "Bir SR haritası, bir sonraki doğum gününe kadar (yaklaşık 1 yıl) geçerli kabul edilir.",
+    "source_ids": ["S3", "S4", "S7"]
+  }
+}

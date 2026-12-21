@@ -1,0 +1,80 @@
+{
+  "_meta": {
+    "description": "Hellenistik/Ortaçağ 'zaman efendisi' (time-lord) teknikleri: Annual Profections (yıllık burç devri) ve Firdaria (gezegensel dönemler).",
+    "schema_version": "1.0",
+    "last_updated": "2026-12-20",
+    "source_registry": {
+      "H1": {"title": "Ep. 153: Annual Profections: An Ancient Time-Lord Technique", "author": "Chris Brennan (theastrologypodcast.com, transkript)", "access": "Doğrudan erişildi (2026-12-20)", "supports": "Profections'ın time-lord (chronocrator) sistemleri içindeki yeri, temel tanım"},
+      "H2": {"title": "Annual Profections Slides", "author": "theastrologypodcast.com (Chris Brennan)", "access": "Doğrudan erişildi", "supports": "Profection hesaplama yöntemi (Yükselen'den başlayarak 1 burç/yıl sayma), lord of the year tanımı"},
+      "H3": {"title": "Everything to Know About the Annual Profections Astrology Technique", "author": "aol.com (astrolog Babs Cheung alıntısı)", "access": "Doğrudan erişildi", "supports": "Tüm burç devri tam burç sistemi (whole sign) kullanımı"},
+      "H4": {"title": "profections hellenistic time lords", "author": "augurine.com", "access": "Doğrudan erişildi", "supports": "Lord of the year doktrini, Dorotheus ve Valens'e atıf"},
+      "H5": {"title": "Plan Your Year with This Ancient Astrology Tool", "author": "astrostyle.com (astrolog Leisa Schaim röportajı)", "access": "Doğrudan erişildi", "supports": "Profection'ın Hellenistik dönem (MÖ 1. yy - MS 7. yy) kapsamı"},
+      "H6": {"title": "Should annual profections be measured in years of 360 days?", "author": "Anthony Louis (goodreads.com blog)", "access": "Doğrudan erişildi — İKİNCİL/kişisel blog kaynağı", "supports": "360 günlük 'yıl' tartışması — Vettius Valens'in zodiacal releasing'de 360 gün kullanması, ancak profections için bunun tartışmalı olduğu"},
+      "H7": {"title": "Astrological Prediction: A Handbook of Techniques", "author": "scribd.com (ders kitabı alıntısı)", "access": "Doğrudan erişildi", "supports": "Firdaria'nın genel tanımı, Ebu Mashar'a atfı, Vedik dasha sistemine benzerliği"},
+      "H8": {"title": "Firdaria: Periods of Life", "author": "Anthony Louis (kitap tanıtımı, blackwells.co.uk)", "access": "Doğrudan erişildi", "supports": "Firdaria'nın Pers kökeni, Al-Andarzaghar (7. yy) ve Ebu Mashar'a (9. yy) atfı"},
+      "H9": {"title": "Firdaria: Understanding Planetary Periods in Astrology", "author": "kerykeion.net", "access": "Doğrudan erişildi", "supports": "Firdaria gün/gece doğum sırası, dönem süreleri, modern canlanma (Zoller, Robert Hand)"},
+      "H10": {"title": "How to Use Firdaria as a Timing Technique", "author": "cat-dory-xxm7.squarespace.com", "access": "Doğrudan erişildi", "supports": "Gün/gece doğum dönem listesi, alt-dönem (sub-period) kavramı"},
+      "H11": {"title": "Medieval Timing Technique: Firdaria", "author": "augurine.com", "access": "Doğrudan erişildi", "supports": "75 yıllık tam döngü, 9 bölüm (7 gezegen + 2 ay düğümü), Bonatti/Dykes gece varyantı"},
+      "H12": {"title": "Firdaria methodology research", "author": "stellium.readthedocs.io (yazılım dokümantasyonu)", "access": "Doğrudan erişildi", "supports": "Dönem sürelerinin kaynaklar arasında neredeyse evrensel tutarlılığı (Schoener, Ibn Ezra, Lilly), ay düğümü yerleşimi tartışması"},
+      "H13": {"title": "Firdar, Alfridaria, or Alfridaries", "author": "arhatmedia.com", "access": "Doğrudan erişildi", "supports": "Kaldean sıra tanımı, alternatif/eski bir düğüm sıralaması örneği"},
+      "H14": {"title": "Firdaria Period Ages Revealed", "author": "Paul Heath (player.captivate.fm podcast)", "access": "Doğrudan erişildi", "supports": "Gün/gece doğum için tam yaş aralıkları"}
+    },
+    "methodological_note": "Firdaria'daki Ay Düğümlerinin (North/South Node) dizideki TAM YERİ konusunda kaynaklar arasında belgelenmiş bir anlaşmazlık vardır (bkz. firdaria.node_placement_controversy) — bu bilgi bankası bunu açıkça çözülmemiş olarak kaydeder."
+  },
+
+  "annual_profections": {
+    "definition": "Annual Profections (Yıllık Burç Devri), Hellenistik astrolojiden gelen bir 'zaman efendisi' (time-lord / Yunanca: chronocrator) tekniğidir. Natal Yükselen'den başlanarak, her yaş için zodyakta bir burç ileri sayılır — kişinin yaşına denk gelen burcun yöneticisi, o yılın 'efendisi' (Lord of the Year / LOTY) olarak kabul edilir.",
+    "calculation_method": {
+      "step_1": "Natal Yükselen burcu, 0. yaş (doğum) için 1. ev olarak alınır.",
+      "step_2": "Her yaş için bir burç ileri sayılır (1. yaş = 2. ev burcu, 2. yaş = 3. ev burcu, ... 12. yaş = tekrar 1. ev burcu, böyle devam eder).",
+      "step_3": "O yaşa denk gelen burcun GELENEKSEL yöneticisi (bkz. Burçlar modülü domicile verileri), o yılın 'Lord of the Year'i olarak belirlenir.",
+      "house_system_note": "Profections tam burç ev sistemi (whole sign houses) kullanılarak hesaplanır (bkz. Evler modülü)."
+    },
+    "interpretation": {
+      "activated_house": "Profection, hangi natal EVİN o yıl 'aktive edildiğini' gösterir — o evin temaları, o yıl boyunca öne çıkar.",
+      "lord_of_year_condition": "O yılın efendisi olan gezegenin natal haritadaki durumu (burcu, evi, aldığı açılar, dignity durumu) o yılın niteliğini belirler — iyi konumlanmış bir efendi olumlu, zorlu konumlanmış bir efendi (örn. tekin olmayan burçta, zararlı açılar alan) daha zorlu bir yıl olarak yorumlanır.",
+      "malefic_benefic_note": "Zararlı gezegenlerin (Mars, Satürn) yılın efendisi olması genellikle daha zorlayıcı, hayırlı gezegenlerin (Jüpiter, Venüs) efendi olması genellikle daha kolay bir yıl olarak yorumlanır — ancak bu sect (gündüz/gece doğum) durumuna göre nüanslanır (bkz. Gezegenler modülü sect verileri)."
+    },
+    "year_length_controversy": {
+      "claim": "Bir kaynağa göre (H6 — İKİNCİL/kişisel blog kaynağı) bazı Hellenistik teknikler (özellikle zodiacal releasing'de Vettius Valens) 360 günlük bir 'yıl' kullanır; yazar bunun profections için de kullanılıp kullanılmaması gerektiğini sorgular.",
+      "status": "Bu, TEK bir kaynağın kişisel spekülasyonudur, standart bir uygulama olarak sunulmaz — çoğunluk kaynak standart güneş yılını (365 gün) kullanır."
+    },
+    "advanced_method_note": "Bazı astrologlara göre profection yalnızca Yükselen'den değil, herhangi bir gezegen, ev veya noktadan da yapılabilir ('contextual time-lord technique') — bu ileri yöntem bu modülde detaylandırılmamıştır (eksiklik olarak kaydedilmiştir).",
+    "source_ids": ["H1", "H2", "H3", "H4", "H5", "H6"]
+  },
+
+  "firdaria": {
+    "definition": "Firdaria (tekil: firdar), yaşamı sabit bir gezegensel dönemler dizisine bölen bir Ortaçağ Pers/Arap zamanlama tekniğidir. Vedik astrolojideki 'dasha' sistemine benzer şekilde, her gezegen sırayla belirli bir yaşam döneminin 'efendisi' olur.",
+    "historical_origin": "Teknik Pers astroloji geleneğinden gelir; bazı kaynaklara göre 7. yüzyıl astroloğu Al-Andarzaghar'a kadar uzanır, ancak en bilinen erken kaynak 9. yüzyıl astroloğu Ebu Mashar'dır (Abu Ma'shar). Modern Batı astrolojisinde 1990'lardan itibaren Robert Zoller ve Robert Hand gibi astrologların geleneksel astrolojiyi yeniden canlandırma çalışmalarıyla tekrar ilgi görmüştür.",
+    "cycle_length": "Tam döngü 75 yıl sürer ve 9 bölüme (7 klasik gezegen + 2 Ay Düğümü) ayrılır.",
+    "period_lengths": {
+      "note": "Dönem SÜRELERİ (yıl sayıları) kaynaklar arasında neredeyse evrensel bir tutarlılık gösterir (Schoener, Ibn Ezra, William Lilly dahil) — bu rakamlar güvenilir kabul edilir:",
+      "Saturn": 11, "Jupiter": 12, "Mars": 7, "Sun": 10, "Venus": 8, "Mercury": 13, "Moon": 9,
+      "North_Node": 3, "South_Node": 2
+    },
+    "day_night_sequence": {
+      "principle": "Dizinin BAŞLANGICI ve SIRASI, doğumun gündüz mü (Güneş ufkun üstünde) yoksa gece mi (Güneş ufkun altında) olduğuna göre belirlenir — bu nedenle doğru sect (gündüz/gece) tespiti kritik önem taşır (bkz. Gezegenler modülü sect verileri).",
+      "diurnal_day_birth": {
+        "sequence": ["Sun (10)", "Venus (8)", "Mercury (13)", "Moon (9)", "Saturn (11)", "Jupiter (12)", "Mars (7)", "North Node (3)", "South Node (2)"],
+        "approximate_ages": {"Sun": "0-10", "Venus": "10-18", "Mercury": "18-31", "Moon": "31-40", "Saturn": "40-51", "Jupiter": "51-63", "Mars": "63-70", "North Node": "70-73", "South Node": "73-75"}
+      },
+      "nocturnal_night_birth": {
+        "sequence_mainstream": ["Moon (9)", "Saturn (11)", "Jupiter (12)", "Mars (7)", "North Node (3)", "South Node (2)", "Sun (10)", "Venus (8)", "Mercury (13)"],
+        "approximate_ages": {"Moon": "0-9", "Saturn": "9-20", "Jupiter": "20-32", "Mars": "32-39", "North Node": "39-42", "South Node": "42-44", "Sun": "44-54", "Venus": "54-62", "Mercury": "62-75"},
+        "note": "Bu sıralama, gece haritasında Ay Düğümlerinin Mars'tan HEMEN SONRA (Güneş'ten önce) yerleştirildiği 'Bonatti/Dykes gece varyantı'nı izler — çoğu modern kaynak ve yazılım bu sıralamayı kullanır."
+      }
+    },
+    "node_placement_controversy": {
+      "description": "⚠️ Kaynak H12'ye göre Ay Düğümlerinin TAM YERİ, firdaria'daki 'merkezi metodolojik çatallanma' noktasıdır:",
+      "mainstream_view": "Çoğu modern kaynak (H9, H10, H11, H14) ve yazılım, gece doğumunda düğümleri Mars'tan hemen sonra, Güneş'ten önce yerleştirir (yukarıdaki nocturnal_night_birth sırası).",
+      "alternative_view": "Bir eski/alternatif kaynağa göre (H13, arhatmedia.com) hem gündüz hem gece dizisinde düğümler dizinin EN SONUNA konur — gündüz: Güneş,Venüs,Merkür,Ay,Satürn,Jüpiter,[Düğümler]; gece: Ay,Satürn,Jüpiter,Mars,[Düğümler],Güneş,Venüs,Merkür şeklinde farklı bir sıralama önerir. Bu kaynak kendisi de bunun 'herkesin verdiği sıralamadan farklı' olduğunu kabul eder.",
+      "resolution_status": "Bu bilgi bankası bu anlaşmazlığı ÇÖZÜLMÜŞ olarak SUNMAZ — ana akım/modern yazılım görüşünü (Bonatti/Dykes varyantı) birincil referans olarak kaydeder, alternatif görüşü şeffaf biçimde belgeler."
+    },
+    "sub_periods": {
+      "definition": "Her ana dönem (major period), 7 alt-döneme (sub-period) bölünür — alt-dönemler ana dönemin yöneticisinden başlayarak Kaldean sırayla (Güneş, Venüs, Merkür, Ay, Satürn, Jüpiter, Mars) ilerler.",
+      "nodes_exception": "Ay Düğümleri'nin kendi alt-dönemleri YOKTUR ve alt-dönem yöneticisi olarak da görev almazlar (bkz. H9, H12) — yalnızca ana dönem olarak yer alırlar."
+    },
+    "interpretation_note": "Bir dönemin niteliği, o dönemin yöneticisi olan gezegenin NATAL haritadaki durumuna (dignity, sect durumu, aldığı açılar) bağlıdır — örneğin iyi konumlanmış bir natal Venüs, Venüs firdaria döneminde olumlu deneyimlerle ilişkilendirilir.",
+    "source_ids": ["H7", "H8", "H9", "H10", "H11", "H12", "H13", "H14"]
+  }
+}

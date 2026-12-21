@@ -1,0 +1,79 @@
+{
+  "_meta": {
+    "topic": "synastry",
+    "module": "H. İlişki Astrolojisi (Relationship Astrology)",
+    "last_verified": "2026-12-20",
+    "source_registry": {
+      "Sy1": {"name": "Cafe Astrology - Summary of Techniques (Synastry & Relationship Astrology)", "url": "cafeastrology.com/synastry_astrology_relationships.html", "type": "secondary/teaching_site", "note": "uzun süredir yayında, kitap referanslarıyla destekli"},
+      "Sy2": {"name": "Cafe Astrology - House Overlays", "url": "cafeastrology.com/synastry_house_overlays.html", "type": "secondary/teaching_site"},
+      "Sy3": {"name": "Cafe Astrology - Aspects Between Charts (Interchart Aspects)", "url": "cafeastrology.com/synastry//interchartaspects.html", "type": "secondary/teaching_site"},
+      "Sy4": {"name": "Cafe Astrology - Compatibility Analysis (weighted aspect list)", "url": "cafeastrology.com/synastry-2.html", "type": "secondary/teaching_site", "note": "ağırlıklandırma sistemi kendi editoryal sentezleri; evrensel standart değil"},
+      "Sy5": {"name": "Astrology-Numerology.com - Synastry", "url": "astrology-numerology.com/astrology/synastry", "type": "secondary/teaching_site"},
+      "Sy6": {"name": "Robert Blaschke - Relationship Analysis", "type": "book", "note": "Cafe Astrology tarafından referans gösterilen kitap; doğrudan erişilmedi"},
+      "Sy7": {"name": "Nance McCullough - Love Formulas-2", "type": "book", "note": "Cafe Astrology tarafından referans gösterilen kitap; doğrudan erişilmedi"},
+      "Sy8": {"name": "Review42 - Best Marriage Aspects in Synastry", "url": "review42.com/resources/best-marriage-aspects-in-synastry", "type": "secondary/aggregator"},
+      "Sy9": {"name": "Well+Good / FindYourFate - 7th House in Synastry", "url": "wellandgood.com; findyourfate.com/synastry/synastry-basic.html", "type": "secondary/popular_press"},
+      "Sy10": {"name": "The Astrology Podcast Ep.243 - Relationship Placements in the Birth Chart (Chris Brennan)", "url": "theastrologypodcast.com/?p=13455", "type": "secondary/professional_practitioner", "note": "profesyonel astrolog Chris Brennan'ın transkripti"},
+      "Sy11": {"name": "Philip Graves - Introduction to Relationship Astrology 2: Synastry", "url": "astrolearn.com/?p=14849", "type": "secondary/professional_practitioner"}
+    }
+  },
+  "definition": {
+    "text": "Synastry, iki kişinin natal haritalarının karşılaştırılması ve aralarındaki açıların (interaspect/interchart aspect) ve ev örtüşmelerinin (house overlay) incelenmesi yoluyla ilişkinin dinamiklerini okuma tekniğidir.",
+    "source_ids": ["Sy1", "Sy5"]
+  },
+  "two_main_components": {
+    "interchart_aspects": {
+      "definition": "Bir kişinin gezegenleri ile diğer kişinin gezegenleri arasında hesaplanan açılar (örn. A'nın Venüsü ile B'nin Marsı arasındaki açı). Bazı astrologlar bunu tek bir haritadaki açılardan ayırmak için 'interaspect' terimini kullanır.",
+      "source_ids": ["Sy1", "Sy3", "Sy5"]
+    },
+    "house_overlays": {
+      "definition": "Bir kişinin gezegenlerinin diğer kişinin ev sisteminin hangi evine düştüğünün incelenmesi (transposed houses). Doğum saati gerektirir; saat bilgisi olmadan ev örtüşmeleri hesaplanamaz.",
+      "interpretation_principle": "Bir kişinin gezegeni diğerinin bir evine düştüğünde, o gezegenin transit sırasında o evden geçmesiyle benzer bir etki yarattığı kabul edilir (örn. A'nın Güneşi B'nin 6. evine düşüyorsa, A'nın B'nin hayatında 'yararlı/işlevsel' bir etkisi olduğu yorumlanır).",
+      "requires_birth_time": true,
+      "source_ids": ["Sy1", "Sy2"]
+    }
+  },
+  "key_synastry_contacts": {
+    "priority_order_note": "Kaynaklar arasında kesin bir öncelik sırası konusunda tam görüş birliği yoktur; ancak Ay, Venüs-Mars ve Güneş-Ay teması neredeyse tüm kaynaklarda öncelikli olarak vurgulanır.",
+    "moon_contacts": {
+      "significance": "Duygusal uyum ve günlük yaşam rahatlığının en önemli göstergelerinden biri olarak kabul edilir.",
+      "source_ids": ["Sy4"]
+    },
+    "sun_moon_contacts": {
+      "significance": "Kişiliklerin (Güneş) duygusal ihtiyaçlarla (Ay) ne ölçüde uyum sağladığını gösterir; klasik 'tamamlayıcılık' göstergesi.",
+      "source_ids": ["Sy4", "Sy10"]
+    },
+    "venus_mars_contacts": {
+      "significance": "Fiziksel çekim ve romantik/cinsel dinamiğin klasik göstergesi; kavuşum, kare ve karşıtlık dahil sert açılar bile çekim yaratabilir, ancak gerilim de getirebilir.",
+      "source_ids": ["Sy1", "Sy8", "Sy10"]
+    },
+    "saturn_contacts": {
+      "significance": "İlişkiye istikrar, bağlılık ve ciddiyet getirir; ancak aynı zamanda en talepkar ve kısıtlayıcı temaslardan biri olarak tanımlanır. Evlilik/uzun vadeli bağlılık potansiyeliyle ilişkilendirilir.",
+      "source_ids": ["Sy8"]
+    },
+    "ascendant_descendant_overlays": {
+      "significance": "Bir kişinin gezegeninin diğerinin Yükselen-Alçalan eksenine değmesi, klasik 'ilk görüşte çekim' ve projeksiyon göstergesi olarak yorumlanır; Alçalan/7. ev, kişinin ilişkilerde aradığı veya kendinde göremediği nitelikleri yansıtır.",
+      "source_ids": ["Sy4", "Sy1"]
+    },
+    "node_contacts": {
+      "significance": "Kuzey Ay Düğümü temasları bazı astrologlarca (özellikle karma odaklı yaklaşımlarda) kader/büyüme teması olarak önemli görülür; bu yorum ekolü tüm astrologlarca paylaşılmaz.",
+      "single_source_caveat": true,
+      "source_ids": ["Sy8"]
+    },
+    "seventh_house_and_ruler": {
+      "significance": "7. ev ve onun yöneticisinin durumu, klasik olarak evlilik ve resmi bağlılık göstergesi sayılır; bir kişinin gezegenlerinin diğerinin 7. evine düşmesi evlilik potansiyeli olarak yorumlanır (bazı kaynaklarda iddialı/kesin bir dille sunulur, bu tür kesin öngörüler ihtiyatla değerlendirilmelidir).",
+      "caveat": "'Gezegenleriniz 7. evimde ise evleneceksiniz' türü kesin ifadeler popüler kaynaklarda sıkça geçer ancak profesyonel kaynaklar bunu tek başına yeterli bir gösterge olarak sunmaz; bütün haritanın değerlendirilmesi gerektiği vurgulanır.",
+      "source_ids": ["Sy9", "Sy10"]
+    }
+  },
+  "interpretive_caution": {
+    "no_single_aspect_determines_outcome": "Hiçbir tek açı veya ev örtüşmesi tek başına bir ilişkinin başarılı ya da başarısız olacağını belirlemez; kaynaklar tutarlı biçimde bütüncül değerlendirme ve tekrar eden temaların önemine vurgu yapar.",
+    "bidirectionality": "Synastry temasları yönlüdür (A'nın gezegeni B'nin neyine değiyor vs. tersi) ve bir yöndeki etki diğer yönde farklı hissedilebilir; bir temas bir kişi için güçlü bir pozitif iken diğeri için fark edilmeyen bir etki olabilir.",
+    "source_ids": ["Sy1", "Sy10"]
+  },
+  "weighting_systems": {
+    "note": "Bazı öğretim siteleri (örn. Cafe Astrology) belirli aspektlere sayısal ağırlık puanları atayan sistemler sunar (örn. Ay-Alçalan kavuşumu: 4 puan). Bu sistemler evrensel bir standart değil, bireysel öğretmenlerin/yazarların kendi sentezleridir ve farklı astrologlar farklı ağırlıklandırmalar kullanabilir.",
+    "is_universal_standard": false,
+    "source_ids": ["Sy4"]
+  }
+}

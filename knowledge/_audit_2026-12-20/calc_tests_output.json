@@ -1,0 +1,308 @@
+{
+  "total": 12,
+  "passed": 12,
+  "failed": 0,
+  "results": [
+    {
+      "name": "Dairesel acı farki testi",
+      "input": [
+        [
+          [
+            350,
+            10
+          ],
+          20
+        ],
+        [
+          [
+            0,
+            180
+          ],
+          180
+        ],
+        [
+          [
+            359,
+            1
+          ],
+          2
+        ],
+        [
+          [
+            100,
+            260
+          ],
+          160
+        ]
+      ],
+      "expected": [
+        20,
+        180,
+        2,
+        160
+      ],
+      "actual": [
+        20,
+        180,
+        2,
+        160
+      ],
+      "tolerance": "1e-9 derece",
+      "source": "Standart dairesel aritmetik (kucuk yay ilkesi)",
+      "passed": true
+    },
+    {
+      "name": "Dairesel midpoint testi (350/10 ornegi dahil)",
+      "input": [
+        [
+          [
+            350,
+            10
+          ],
+          0.0
+        ],
+        [
+          [
+            10,
+            20
+          ],
+          15.0
+        ],
+        [
+          [
+            340,
+            20
+          ],
+          0.0
+        ],
+        [
+          [
+            0,
+            90
+          ],
+          45.0
+        ]
+      ],
+      "expected": [
+        0.0,
+        15.0,
+        0.0,
+        45.0
+      ],
+      "actual": [
+        0.0,
+        15.0,
+        0.0,
+        45.0
+      ],
+      "tolerance": "1e-9 derece",
+      "source": "advanced/midpoints_cosmobiology.md (duzeltilmis formul, 2026-12-20)",
+      "passed": true
+    },
+    {
+      "name": "Antipodal midpoint belirsizligi testi",
+      "input": [
+        0.0,
+        180.0
+      ],
+      "expected": "iki esit-gecerli cozum (90 ve 270)",
+      "actual": [
+        90.0,
+        270.0
+      ],
+      "tolerance": "n/a",
+      "source": "advanced/midpoints_cosmobiology.md + relationships/composite_chart.md Co9",
+      "passed": true
+    },
+    {
+      "name": "Sect: Whole-Sign yaklasikligi ile gercek ufuk yontemi sinir-durum karsilastirmasi",
+      "input": {
+        "asc_lon": 2.0,
+        "sun_lon": 181.0,
+        "whole_sign_house": 7
+      },
+      "expected": "whole-sign (hatali) ve gercek-derece yontemi bu sinir durumda FARKLI sonuc vermelidir",
+      "actual": {
+        "whole_sign_result": "diurnal",
+        "true_horizon_result": "nocturnal",
+        "mismatch": true
+      },
+      "tolerance": "n/a (sinir-durum/boundary-case testi)",
+      "source": "traditional/sect.md (duzeltilmis, 2026-12-20) -- whole-sign ev sinirlari ile gercek Yukselen derecesinin cakismadigi durum",
+      "passed": true
+    },
+    {
+      "name": "Retro uclu gecis testi (kosullu mantik)",
+      "input": {
+        "caseA_natal": 8.0,
+        "caseB_natal": 20.0,
+        "retro_araligi": [
+          1.0,
+          15.0
+        ]
+      },
+      "expected": {
+        "caseA_expected": 3,
+        "caseB_expected": 1
+      },
+      "actual": {
+        "caseA_actual": 3,
+        "caseB_actual": 1
+      },
+      "tolerance": "tam sayi esitligi",
+      "source": "transits/transit_temelleri.md §5 (duzeltilmis, 2026-12-20)",
+      "passed": true
+    },
+    {
+      "name": "Transit kesinlesme tarihi testi (lineer enterpolasyon)",
+      "input": {
+        "transit_lon": 10.0,
+        "speed": 0.5,
+        "natal_lon": 15.0,
+        "aspect": 0
+      },
+      "expected": 10.0,
+      "actual": 10.0,
+      "tolerance": "1e-9 gun",
+      "source": "transits/transit_temelleri.md §4 (orb/kesinlesme mantigi)",
+      "passed": true
+    },
+    {
+      "name": "Whole Sign ev sistemi atama testi",
+      "input": [
+        [
+          [
+            45.0,
+            10.0
+          ],
+          2
+        ],
+        [
+          [
+            10.0,
+            10.0
+          ],
+          1
+        ],
+        [
+          [
+            5.0,
+            40.0
+          ],
+          12
+        ]
+      ],
+      "expected": [
+        2,
+        1,
+        12
+      ],
+      "actual": [
+        2,
+        1,
+        12
+      ],
+      "tolerance": "tam sayi esitligi",
+      "source": "traditional/whole_sign_houses.md",
+      "passed": true
+    },
+    {
+      "name": "Annual Profections ev/yas testi",
+      "input": [
+        0,
+        11,
+        12,
+        25,
+        36
+      ],
+      "expected": [
+        1,
+        12,
+        1,
+        2,
+        1
+      ],
+      "actual": [
+        1,
+        12,
+        1,
+        2,
+        1
+      ],
+      "tolerance": "tam sayi esitligi",
+      "source": "predictive/annual_profections.md",
+      "passed": true
+    },
+    {
+      "name": "Solar Return yakinsama testi (Astra uygulamasi sunRet() ile ayni mantik)",
+      "input": {
+        "natal_sun_lon": 0.3209,
+        "initial_guess_lon": 1.5
+      },
+      "expected": "yakinsama: |fark| < 1e-4 derece",
+      "actual": {
+        "final_lon": 0.3209000000000515,
+        "offset_days": -1.1963268676284242
+      },
+      "tolerance": "1e-4 derece",
+      "source": "Astra index.html sunRet() fonksiyonu (bu oturumda daha once Node vm ile de test edilmisti)",
+      "passed": true
+    },
+    {
+      "name": "Composite midpoint testi (Gunes)",
+      "input": {
+        "A": 10.0,
+        "B": 20.0
+      },
+      "expected": 15.0,
+      "actual": 15.0,
+      "tolerance": "1e-9 derece",
+      "source": "relationships/composite_chart.md §Hesaplama Yontemi",
+      "passed": true
+    },
+    {
+      "name": "Composite midpoint testi (0/360 sinirini asan cift)",
+      "input": {
+        "A": 350.0,
+        "B": 10.0
+      },
+      "expected": 0.0,
+      "actual": 0.0,
+      "tolerance": "1e-9 derece",
+      "source": "relationships/composite_chart.md + advanced/midpoints_cosmobiology.md",
+      "passed": true
+    },
+    {
+      "name": "Merkur dignity dogrulama testi (Tetrabiblos referansli)",
+      "input": {
+        "domicile": [
+          "Gemini",
+          "Virgo"
+        ],
+        "exaltation": [
+          "Virgo"
+        ],
+        "detriment": [
+          "Sagittarius",
+          "Pisces"
+        ],
+        "fall": [
+          "Pisces"
+        ]
+      },
+      "expected": {
+        "exaltation_is_virgo_not_aquarius": true,
+        "fall_is_pisces_not_scorpio": true,
+        "detriment_is_sag_and_pisces": true
+      },
+      "actual": {
+        "exaltation_is_virgo_not_aquarius": true,
+        "fall_is_pisces_not_scorpio": true,
+        "detriment_is_sag_and_pisces": true
+      },
+      "tolerance": "tam eslesme",
+      "source": "planets/merkur.md §5 (onceki denetim, 2026-12-18)",
+      "passed": true
+    }
+  ]
+}

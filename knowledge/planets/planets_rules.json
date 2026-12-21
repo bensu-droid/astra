@@ -1,0 +1,248 @@
+{
+  "_meta": {
+    "description": "Gezegenlerin hesaplama gerektiren teknik kuralları. Her bilgi kaydı modern/geleneksel ayrımı ve kaynak kimliği ile birlikte verilmiştir. Yorum/anlatım metinlerinden ayrı tutulur.",
+    "schema_version": "2.0",
+    "last_updated": "2026-12-18",
+    "revision_note": "v2: Uzman denetimi sonrası düzeltildi. Satürn sect hatası giderildi, Güneş doğal ev tutarsızlığı giderildi, 'doğal ev' (natural_house) ve 'gezegen sevinci' (planetary_joy) ayrı alanlara bölündü, dignity alanları tüm gezegenlerde aynı nesne yapısına standartlaştırıldı, her iddiaya source_ids eklendi.",
+    "source_registry": {
+      "S1": {"title": "Christian Astrology", "author": "William Lilly", "year": 1647, "access": "kamu malı (public domain)", "note": "Doğrudan tam metin incelenmedi; dignity tablosu astroloji camiasında yaygın ikincil kaynaklarla (S6, S7) çapraz doğrulandı."},
+      "S2": {"title": "Horoscope Symbols", "author": "Robert Hand", "year": 1981, "publisher": "Whitford Press", "access": "ikincil kaynaklardan doğrulandı, doğrudan sayfa numarası verilemiyor", "note": "bkz. gezegenler_duzeltilmis_kaynaklar.md"},
+      "S3": {"title": "Hellenistic Astrology: The Study of Fate and Fortune", "author": "Chris Brennan", "year": 2017, "publisher": "Amor Fati Publications", "access": "ikincil kaynaklardan doğrulandı"},
+      "S4": {"title": "Astrology of Sect", "source": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Astrology_of_sect", "accessed": "2026-12-18", "supports": "sect sınıflandırması (diurnal/nocturnal)"},
+      "S5": {"title": "Introduction to Sect in Astrology", "source": "Kerykeion.net (Astrologer API dokümantasyonu)", "url": "https://kerykeion.net/content/learn-astrology/sect-introduction", "accessed": "2026-12-18", "supports": "Satürn'ün gündüz (diurnal) sect sınıflandırması"},
+      "S6": {"title": "Introduction to Sect (W101 Wk5)", "source": "Kepler College ders notu, Robert Hand'e atıfla", "url": "https://library.keplercollege.org/wp-content/uploads/2022/01/Introduction-to-Sect-W101-Wk5-1.pdf", "accessed": "2026-12-18", "supports": "sect tablosu, Chris Brennan alıntısı"},
+      "S7": {"title": "The Planetary Joys", "source": "Kepler College ders notu", "url": "https://library.keplercollege.org/wp-content/uploads/2022/01/the-planetary-joys.pdf", "accessed": "2026-12-18", "supports": "planetary joy ev ataması (Güneş 9, Ay 3, Jüpiter 11, Venüs 5, Mars 6, Satürn 12, Merkür 1)"},
+      "S8": {"title": "Tetrabiblos (Sacred Texts çevirisi)", "author": "Claudius Ptolemy", "url": "https://sacred-texts.com/astro/ptb/ptb25.htm", "accessed": "2026-12-18", "supports": "Merkür'ün yücelmesi Başak, düşüşü Balık"},
+      "S9": {"title": "Essential Dignities (tartışma/yorum)", "source": "Scribd (Dignity.pdf)", "url": "https://www.scribd.com/document/441349313/Dignity-pdf", "accessed": "2026-12-18", "supports": "yücelmesi olmayan burçlar: Leo, Scorpio, Aquarius (+Gemini, Sagittarius)"},
+      "S10": {"title": "Exaltation (astrology)", "source": "Wikipedia", "url": "https://en.wikipedia.org/wiki/Exaltation_(astrology)", "accessed": "2026-12-18", "supports": "Uranüs/Neptün/Plüton yücelme önerilerinin çelişkili ve konsensüs dışı olduğu"},
+      "S11": {"title": "The 4 Essential Dignities of Planets", "source": "AstroStyle (The AstroTwins)", "url": "https://astrostyle.com/astrology/essential-dignities/", "accessed": "2026-12-18", "supports": "modern dignity tablosu (bir varyant): Uranüs-Akrep/Boğa, Neptün-Aslan/Kova, Plüton-Koç/Terazi"},
+      "S12": {"title": "Planetary Rulerships", "source": "Astrotheme", "url": "https://www.astrotheme.com/astrology_planetary-rulerships.php", "accessed": "2026-12-18", "supports": "Neptün yücelmesi için Aslan/Yengeç ayrımının yazara göre değiştiği notu"},
+      "S13": {"title": "The first published sources for Neptune being granted rulership of Pisces", "source": "Astrolearn.com (tarihsel araştırma)", "url": "https://www.astrolearn.com/?p=11865", "accessed": "2026-12-18", "supports": "19./20. yüzyıl başı kaynaklarda Uranüs-İkizler, Neptün-Akrep gibi tamamen farklı erken önerilerin varlığı"},
+      "S14": {"title": "Mercury in Aquarius (natal)", "source": "masterseanchan.com", "url": "https://www.masterseanchan.com/mercury-in-aquarius-natal/", "accessed": "2026-12-18", "supports": "BU KAYNAK Merkür'ün Kova'da yücelmede OLMADIĞINI belirtir: 'yücelmesi ve düşüşü olmayan burçlar: İkizler, Aslan, Yay, Kova' — bu bilgi bankasının önceki sürümündeki 'Merkür Kova'da yücelme' iddiasını DOĞRULAMAZ, tam tersini gösterir."},
+      "S15": {"title": "Swiss Ephemeris Documentation", "publisher": "Astrodienst AG", "url": "https://www.astro.com/swisseph/", "note": "yalnızca astronomik/matematiksel hesaplama referansı olarak kullanılır; astrolojik yorum kaynağı DEĞİLDİR."}
+    }
+  },
+  "sect_system": {
+    "diurnal_planets": {"planets": ["sun", "jupiter", "saturn"], "sources": ["S4", "S5", "S6"]},
+    "nocturnal_planets": {"planets": ["moon", "venus", "mars"], "sources": ["S4", "S5", "S6"]},
+    "common_planet": {"planets": ["mercury"], "note": "Merkür'ün sect'i sabit değildir; Güneş'e göre konumuna (doğuş/batış, sabah/akşam yıldızı) bağlı olarak değişir.", "sources": ["S4", "S5"]}
+  },
+  "planetary_joys": {
+    "description": "Hellenistik/geleneksel 'gezegen sevinçleri' (joys of the planets) — bir gezegenin 'en mutlu' olduğu ev. BU, 'doğal ev' (natural_house, modern burç-yöneticiliği eşlemesi) sisteminden FARKLI ve BAĞIMSIZ bir sistemdir. Yalnızca 7 geleneksel gezegen için atanmıştır; Uranüs, Neptün, Plüton için klasik bir joy ataması yoktur.",
+    "assignments": {
+      "mercury": 1, "moon": 3, "venus": 5, "mars": 6, "sun": 9, "jupiter": 11, "saturn": 12
+    },
+    "sources": ["S6", "S7"]
+  },
+  "planets": [
+    {
+      "id": "sun", "tr_name": "Güneş", "symbol": "☉", "type": "luminary", "classical": true,
+      "sect": {"category": "diurnal", "source_ids": ["S4", "S5"]},
+      "dignity": {
+        "domicile": {"traditional": ["Leo"], "modern": ["Leo"]},
+        "exaltation": {"traditional": "Aries", "modern_consensus": "Aries", "disputed": false, "source_ids": ["S8", "S11"]},
+        "detriment": {"traditional": ["Aquarius"], "modern": ["Aquarius"]},
+        "fall": {"traditional": "Libra", "disputed": false}
+      },
+      "house_associations": {
+        "natural_house_modern": [5], "natural_house_traditional": [5],
+        "planetary_joy": 9,
+        "note": "ÖNEMLİ DÜZELTME: önceki sürümde doğal ev yanlışlıkla '1' olarak JSON'a girilmişti; Markdown dosyasıyla tutarsızdı. Doğru değer 5'tir (Aslan yöneticiliği üzerinden). Gezegen sevinci (joy) ise ayrı bir sistemle 9. evdir — ikisi karıştırılmamalıdır.",
+        "source_ids": ["S6", "S7"]
+      },
+      "astronomical": {"avg_degrees_per_day": 0.9856, "cycle_days": 365.25, "can_retrograde": false, "retrograde_note": "Geocentric sistemde asla retro olmaz.", "orb_degrees": {"min": 8, "max": 10}, "source_ids": ["S15"]}
+    },
+    {
+      "id": "moon", "tr_name": "Ay", "symbol": "☽", "type": "luminary", "classical": true,
+      "sect": {"category": "nocturnal", "source_ids": ["S4", "S5"]},
+      "dignity": {
+        "domicile": {"traditional": ["Cancer"], "modern": ["Cancer"]},
+        "exaltation": {"traditional": "Taurus", "modern_consensus": "Taurus", "disputed": false, "source_ids": ["S11"]},
+        "detriment": {"traditional": ["Capricorn"], "modern": ["Capricorn"]},
+        "fall": {"traditional": "Scorpio", "disputed": false}
+      },
+      "house_associations": {
+        "natural_house_modern": [4], "natural_house_traditional": [4],
+        "planetary_joy": 3,
+        "source_ids": ["S6", "S7"]
+      },
+      "astronomical": {"avg_degrees_per_day": 13.176, "cycle_days": 27.32, "synodic_cycle_days": 29.53, "can_retrograde": false, "retrograde_note": "Geocentric sistemde asla retro olmaz.", "orb_degrees": {"min": 6, "max": 8}, "source_ids": ["S15"]}
+    },
+    {
+      "id": "mercury", "tr_name": "Merkür", "symbol": "☿", "type": "personal", "classical": true,
+      "sect": {"category": "common", "note": "Güneş'e göre konuma bağlı değişken", "source_ids": ["S4", "S5"]},
+      "dignity": {
+        "domicile": {"traditional": ["Gemini", "Virgo"], "modern": ["Gemini", "Virgo"]},
+        "exaltation": {
+          "traditional": "Virgo", "modern_consensus": "Virgo", "disputed": false,
+          "rejected_claim": {"sign": "Aquarius", "status": "DOĞRULANAMADI", "explanation": "Bu bilgi bankasının önceki sürümünde 'bazı modern kaynaklara göre Kova' ifadesiyle sunulmuştu. Yapılan kaynak taramasında Merkür'ün Kova'da yücelmesine dair GÜVENİLİR bir kaynak bulunamadı; aksine bulunan bir kaynak (S14) Kova'yı Merkür için 'yücelmesi ve düşüşü olmayan burçlardan biri' olarak tanımlamaktadır. Bu iddia artık doğrulanmış bilgi olarak SUNULMAMAKTADIR."},
+          "source_ids": ["S8", "S9", "S14"]
+        },
+        "detriment": {"traditional": ["Sagittarius", "Pisces"], "modern": ["Sagittarius", "Pisces"]},
+        "fall": {"traditional": "Pisces", "disputed": false, "source_ids": ["S8"]}
+      },
+      "house_associations": {
+        "natural_house_modern": [3, 6], "natural_house_traditional": [3, 6],
+        "planetary_joy": 1,
+        "source_ids": ["S6", "S7"]
+      },
+      "astronomical": {"max_elongation_degrees": 28, "cycle_days": 87.97, "can_retrograde": true, "retrograde_frequency_per_year": 3.5, "retrograde_duration_days": 21, "orb_degrees": {"min": 4, "max": 7}, "source_ids": ["S15"]}
+    },
+    {
+      "id": "venus", "tr_name": "Venüs", "symbol": "♀", "type": "personal", "classical": true,
+      "sect": {"category": "nocturnal", "source_ids": ["S4", "S5"]},
+      "dignity": {
+        "domicile": {"traditional": ["Taurus", "Libra"], "modern": ["Taurus", "Libra"]},
+        "exaltation": {"traditional": "Pisces", "modern_consensus": "Pisces", "disputed": false, "source_ids": ["S8", "S11"]},
+        "detriment": {"traditional": ["Scorpio", "Aries"], "modern": ["Scorpio", "Aries"]},
+        "fall": {"traditional": "Virgo", "disputed": false, "source_ids": ["S8"]}
+      },
+      "house_associations": {
+        "natural_house_modern": [2, 7], "natural_house_traditional": [2, 7],
+        "planetary_joy": 5,
+        "source_ids": ["S6", "S7"]
+      },
+      "astronomical": {"max_elongation_degrees": 48, "cycle_days": 224.7, "can_retrograde": true, "retrograde_frequency": "~18 ayda bir", "retrograde_duration_days": 42, "retrograde_pattern_note": "yaklaşık 8 yılda bir tekrarlayan 'pentagram' deseni", "orb_degrees": {"min": 4, "max": 7}, "source_ids": ["S15"]}
+    },
+    {
+      "id": "mars", "tr_name": "Mars", "symbol": "♂", "type": "personal", "classical": true,
+      "sect": {"category": "nocturnal", "source_ids": ["S4", "S5"]},
+      "dignity": {
+        "domicile": {"traditional": ["Aries", "Scorpio"], "modern": ["Aries"]},
+        "exaltation": {"traditional": "Capricorn", "modern_consensus": "Capricorn", "disputed": false, "source_ids": ["S8", "S11"]},
+        "detriment": {"traditional": ["Libra", "Taurus"], "modern": ["Libra"]},
+        "fall": {"traditional": "Cancer", "disputed": false, "source_ids": ["S8"]}
+      },
+      "house_associations": {
+        "natural_house_modern": [1], "natural_house_traditional": [1, 8],
+        "planetary_joy": 6,
+        "note": "Modern sistemde 8. ev Plüton'a devredildiği için Mars'ın modern doğal evi yalnızca 1'dir; geleneksel sistemde 1 ve 8 birlikte sayılır.",
+        "source_ids": ["S6", "S7"]
+      },
+      "astronomical": {"cycle_days": 686.98, "can_retrograde": true, "retrograde_frequency": "~2 yılda bir", "retrograde_duration_days": 72, "orb_degrees": {"min": 4, "max": 7}, "source_ids": ["S15"]}
+    },
+    {
+      "id": "jupiter", "tr_name": "Jüpiter", "symbol": "♃", "type": "social", "classical": true,
+      "sect": {"category": "diurnal", "source_ids": ["S4", "S5"]},
+      "dignity": {
+        "domicile": {"traditional": ["Sagittarius", "Pisces"], "modern": ["Sagittarius"]},
+        "exaltation": {"traditional": "Cancer", "modern_consensus": "Cancer", "disputed": false, "source_ids": ["S8", "S11"]},
+        "detriment": {"traditional": ["Gemini", "Virgo"], "modern": ["Gemini"]},
+        "fall": {"traditional": "Capricorn", "disputed": false, "source_ids": ["S8"]}
+      },
+      "house_associations": {
+        "natural_house_modern": [9], "natural_house_traditional": [9, 12],
+        "planetary_joy": 11,
+        "note": "Modern sistemde 12. ev Neptün'e devredildiği için Jüpiter'in modern doğal evi yalnızca 9'dur.",
+        "source_ids": ["S6", "S7"]
+      },
+      "astronomical": {"cycle_days": 4332.6, "cycle_years": 11.86, "can_retrograde": true, "retrograde_frequency": "yılda 1 kez", "retrograde_duration_days": 120, "orb_degrees": {"min": 4, "max": 7}, "source_ids": ["S15"]}
+    },
+    {
+      "id": "saturn", "tr_name": "Satürn", "symbol": "♄", "type": "social", "classical": true,
+      "sect": {"category": "diurnal", "correction_note": "ÖNEMLİ DÜZELTME: önceki sürümde yanlışlıkla 'nocturnal' olarak işaretlenmişti. Satürn, Güneş ve Jüpiter ile birlikte GÜNDÜZ (diurnal) üçlüsünün üyesidir. Bu, çoklu bağımsız kaynakla doğrulanmıştır.", "source_ids": ["S4", "S5", "S6"]},
+      "dignity": {
+        "domicile": {"traditional": ["Capricorn", "Aquarius"], "modern": ["Capricorn"]},
+        "exaltation": {"traditional": "Libra", "modern_consensus": "Libra", "disputed": false, "source_ids": ["S8", "S11"]},
+        "detriment": {"traditional": ["Cancer", "Leo"], "modern": ["Cancer"]},
+        "fall": {"traditional": "Aries", "disputed": false, "source_ids": ["S8"]}
+      },
+      "house_associations": {
+        "natural_house_modern": [10], "natural_house_traditional": [10, 11],
+        "planetary_joy": 12,
+        "note": "Modern sistemde 11. ev Uranüs'e devredildiği için Satürn'ün modern doğal evi yalnızca 10'dur.",
+        "source_ids": ["S6", "S7"]
+      },
+      "astronomical": {"cycle_days": 10759.2, "cycle_years": 29.46, "can_retrograde": true, "retrograde_frequency": "yılda 1 kez", "retrograde_duration_days": 138, "orb_degrees": {"min": 4, "max": 6}, "source_ids": ["S15"]}
+    },
+    {
+      "id": "uranus", "tr_name": "Uranüs", "symbol": "♅", "type": "transpersonal", "classical": false, "discovered": 1781,
+      "sect": {"category": null, "note": "Helenistik/geleneksel sistemde bilinmediği için sect ataması yoktur. Bazı modern yazarlar analojik olarak 'diurnal' önerir ancak bu konsensüs değildir.", "source_ids": ["S4"]},
+      "dignity": {
+        "domicile": {"traditional": null, "modern": ["Aquarius"]},
+        "exaltation": {
+          "traditional": null, "modern_consensus": null, "disputed": true,
+          "modern_proposals": [
+            {"sign": "Scorpio", "source_ids": ["S10", "S11"]},
+            {"sign": "Gemini", "source_ids": ["S13"], "note": "1900'ler başı erken bir öneri, güncel kaynaklarda nadiren tekrarlanır"}
+          ]
+        },
+        "detriment": {"traditional": null, "modern": ["Leo"]},
+        "fall": {
+          "traditional": null, "modern_consensus": null, "disputed": true,
+          "modern_proposals": [{"sign": "Taurus", "source_ids": ["S11"]}]
+        }
+      },
+      "house_associations": {
+        "natural_house_modern": [11], "natural_house_traditional": null,
+        "planetary_joy": null, "joy_note": "Geleneksel sistemde bilinmediği için joy ataması yoktur.",
+        "source_ids": ["S6"]
+      },
+      "astronomical": {"cycle_days": 30687, "cycle_years": 84.0, "can_retrograde": true, "retrograde_frequency": "yılda 1 kez", "retrograde_duration_days": 155, "orb_degrees": {"min": 3, "max": 5}, "sign_duration_years": 7, "source_ids": ["S15"]}
+    },
+    {
+      "id": "neptune", "tr_name": "Neptün", "symbol": "♆", "type": "transpersonal", "classical": false, "discovered": 1846,
+      "sect": {"category": null, "note": "Helenistik/geleneksel sistemde bilinmediği için sect ataması yoktur.", "source_ids": ["S4"]},
+      "dignity": {
+        "domicile": {"traditional": null, "modern": ["Pisces"]},
+        "exaltation": {
+          "traditional": null, "modern_consensus": null, "disputed": true,
+          "modern_proposals": [
+            {"sign": "Leo", "source_ids": ["S10", "S11"]},
+            {"sign": "Cancer", "source_ids": ["S12"]},
+            {"sign": "Aquarius", "source_ids": ["S10"], "note": "Wikipedia'da ayrı bir varyant olarak da geçer (bazı kaynaklarda bu Neptün'ün DÜŞÜŞ'ü, bazısında YÜCELME'si olarak anılır — kaynaklar arası karışıklık mevcuttur)"},
+            {"sign": "Scorpio", "source_ids": ["S13"], "note": "1900'ler başı erken öneri"}
+          ]
+        },
+        "detriment": {"traditional": null, "modern": ["Virgo"]},
+        "fall": {
+          "traditional": null, "modern_consensus": null, "disputed": true,
+          "modern_proposals": [
+            {"sign": "Aquarius", "source_ids": ["S11"]},
+            {"sign": "Capricorn", "source_ids": ["S12"]}
+          ]
+        }
+      },
+      "house_associations": {
+        "natural_house_modern": [12], "natural_house_traditional": null,
+        "planetary_joy": null, "joy_note": "Geleneksel sistemde bilinmediği için joy ataması yoktur.",
+        "source_ids": ["S6"]
+      },
+      "astronomical": {"cycle_days": 60190, "cycle_years": 164.8, "can_retrograde": true, "retrograde_frequency": "yılda 1 kez", "retrograde_duration_days": 160, "orb_degrees": {"min": 3, "max": 5}, "sign_duration_years": 14, "source_ids": ["S15"]}
+    },
+    {
+      "id": "pluto", "tr_name": "Plüton", "symbol": "♇", "type": "transpersonal", "classical": false, "discovered": 1930,
+      "astronomical_status_note": "2006'da IAU tarafından 'cüce gezegen' ilan edildi; bu astronomik sınıflandırma astrolojik kullanımı etkilemez.",
+      "sect": {"category": null, "note": "Helenistik/geleneksel sistemde bilinmediği için sect ataması yoktur.", "source_ids": ["S4"]},
+      "dignity": {
+        "domicile": {"traditional": null, "modern": ["Scorpio"]},
+        "exaltation": {
+          "traditional": null, "modern_consensus": null, "disputed": true,
+          "modern_proposals": [{"sign": "Aries", "source_ids": ["S10", "S11"]}]
+        },
+        "detriment": {"traditional": null, "modern": ["Taurus"]},
+        "fall": {
+          "traditional": null, "modern_consensus": null, "disputed": true,
+          "modern_proposals": [{"sign": "Libra", "source_ids": ["S11"]}]
+        }
+      },
+      "house_associations": {
+        "natural_house_modern": [8], "natural_house_traditional": null,
+        "planetary_joy": null, "joy_note": "Geleneksel sistemde bilinmediği için joy ataması yoktur.",
+        "source_ids": ["S6"]
+      },
+      "astronomical": {"cycle_days": 90560, "cycle_years": 248, "cycle_note": "eliptik yörünge nedeniyle burç başına süre 12-31 yıl arasında değişir", "can_retrograde": true, "retrograde_frequency": "yılda 1 kez", "retrograde_duration_days": 160, "orb_degrees": {"min": 3, "max": 5}, "sign_duration_years": "12-31 (değişken)", "source_ids": ["S15"]}
+    }
+  ],
+  "aspect_types": [
+    {"name_tr": "Kavuşum", "name_en": "Conjunction", "degrees": 0, "nature": "birleştirici/vurgulayıcı", "default_orb": 8},
+    {"name_tr": "Sekstil", "name_en": "Sextile", "degrees": 60, "nature": "destekleyici/fırsat", "default_orb": 4},
+    {"name_tr": "Kare", "name_en": "Square", "degrees": 90, "nature": "gerilim/büyüme dürtüsü", "default_orb": 7},
+    {"name_tr": "Üçgen", "name_en": "Trine", "degrees": 120, "nature": "akıcı/kolay", "default_orb": 7},
+    {"name_tr": "Karşıtlık", "name_en": "Opposition", "degrees": 180, "nature": "kutuplaşma/denge arayışı", "default_orb": 8}
+  ],
+  "dignity_scoring_traditional": {
+    "domicile": 5, "exaltation": 4, "triplicity": 3, "bounds_terms": 2, "face_decan": 1, "peregrine": 0, "detriment": -5, "fall": -4,
+    "source_ids": ["S1"]
+  }
+}
