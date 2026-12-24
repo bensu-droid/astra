@@ -2196,6 +2196,7 @@ const ORB=[3,3,3,3,3,3,3,3,3,3],GAPD=[3,0,25,25,40,120,150,250,250,250],PW=[1,0,
 /* Gün = cihazın yerel takvim günü; jd = o günün yerel öğlesi (dJd). Her gün yerel saat SH'de (20:00) örneklenir.
    Başlangıç: "dün 20:00'de orb dışında, bugün 20:00'de orb içinde" (MS Astro örnekleriyle uyum için, 26 Kas 2026). */
 const RET=[1,5,6]; // gösterilen dönüşler: Ay, Jüpiter, Satürn
+const MOON_TG=[0,1,11,12]; // transit Ay için takip edilen doğum noktaları: Güneş, Ay (yalnızca Ay Dönümü), Yükselen, MC
 const SH=20,SO=(SH-12)/24; // örnek saati ve yerel öğleye göre farkı (gün)
 const pe=jd=>pj(jd+SO);
 const sepL=(l,n,x)=>{let d=Math.abs(l-n.pos2[x.j]);if(d>180)d=360-d;return Math.abs(d-ASP[x.k][1]);};
@@ -2772,8 +2773,11 @@ const sharp=x=>true;
 /* önbellek haritanın kendisinde tutulur: doğum bilgisi değişince yeni harita nesnesi, yeni önbellek */
 function startsOn(n,jd){const c=n.st||(n.st={});if(c[jd])return c[jd];
   const o=evAt(n,jd).filter(x=>sepOf(n,x,jd-1)>ORB[x.i]&&winOf(n,x,jd,true).lo===jd);
-  /* Ay'ın tüm açıları SRC'de yok (tek-örnekli evAt, Ay'ın hızı için güvenilir değil); yoğun taramayla ayrıca eklenir. */
-  TG.forEach(j=>{(j===1?[0]:[0,1,2,3,4]).forEach(k=>{const x={i:1,j,k};if(moonWin(n,x,jd))o.push(Object.assign({orb:0},x));});});
+  /* Ay SRC'de yok (tek-örnekli evAt, Ay'ın hızı için güvenilir değil); yoğun taramayla ayrıca eklenir.
+     Ay her gün birkaç noktaya açı yaptığı için yalnızca belirgin olanlar alınır (24 Ara 2026, Bensu'nun isteği):
+     ışıklar ve açılar (doğum Güneş'i, Yükselen, MC) ile kavuşum, kare, üçgen, karşıt + Ay Dönümü. Sekstil ve diğer gezegenlere açılar çıkarıldı.
+     Dayanak: transit skill'i "ışıklara ve açılara yapılan transitler daha belirgindir"; knowledge/planets/ay.md §8 (transit Ay günün duygusal tonunu verir, kalıcı değildir). */
+  MOON_TG.forEach(j=>{(j===1?[0]:[0,2,3,4]).forEach(k=>{const x={i:1,j,k};if(moonWin(n,x,jd))o.push(Object.assign({orb:0},x));});});
   return c[jd]=o;}
 const isGood=x=>x.k===0||x.k===1||x.k===3;
 function dayScore(n,jd){const ev=startsOn(n,jd),g=ev.filter(isGood).length,b=ev.length-g;return{ev,g,b,w:g-b};}
