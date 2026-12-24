@@ -103,6 +103,11 @@ p{margin:0 0 8px}
 .kesf .k2{background:var(--t2)}.kesf .k2 svg{color:var(--t2i)}
 .kesf .k3{background:var(--t3)}.kesf .k3 svg{color:var(--t3i)}
 .kesf .k4{background:var(--t4)}.kesf .k4 svg{color:var(--t4i)}
+/* transit takvimi: gün tek renk, ok yok */
+.cal .d.tc{display:flex;align-items:center;justify-content:center;height:46px;padding:0;margin:2px}
+.cal .d.tc.cg{color:#137A4A;background:var(--good-bg)}.cal .d.tc.cr{color:#B42A31;background:var(--bad-bg)}
+.cal .d.tc.sel{background:var(--accent);color:var(--on-acc)}
+.lc{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}.lc.g{background:var(--good)}.lc.r{background:var(--bad)}
 /* uzun süreli transitler */
 .ltl{list-style:none;margin:0;padding:0;background:var(--card);border-radius:22px;overflow:hidden}
 .ltr{display:flex;align-items:center;gap:14px;width:100%;min-height:76px;padding:14px 16px;border:0;border-bottom:1px solid var(--rule);background:none;color:var(--ink);text-align:left;cursor:pointer;font:inherit}
@@ -2191,6 +2196,7 @@ const ORB=[3,3,3,3,3,3,3,3,3,3],GAPD=[3,0,25,25,40,120,150,250,250,250],PW=[1,0,
 /* Gün = cihazın yerel takvim günü; jd = o günün yerel öğlesi (dJd). Her gün yerel saat SH'de (20:00) örneklenir.
    Başlangıç: "dün 20:00'de orb dışında, bugün 20:00'de orb içinde" (MS Astro örnekleriyle uyum için, 26 Kas 2026). */
 const RET=[1,5,6]; // gösterilen dönüşler: Ay, Jüpiter, Satürn
+const MOON_TG=[0,1,11,12]; // transit Ay için takip edilen doğum noktaları: Güneş, Ay (yalnızca Ay Dönümü), Yükselen, MC
 const SH=20,SO=(SH-12)/24; // örnek saati ve yerel öğleye göre farkı (gün)
 const pe=jd=>pj(jd+SO);
 const sepL=(l,n,x)=>{let d=Math.abs(l-n.pos2[x.j]);if(d>180)d=360-d;return Math.abs(d-ASP[x.k][1]);};
@@ -2767,11 +2773,20 @@ const sharp=x=>true;
 /* önbellek haritanın kendisinde tutulur: doğum bilgisi değişince yeni harita nesnesi, yeni önbellek */
 function startsOn(n,jd){const c=n.st||(n.st={});if(c[jd])return c[jd];
   const o=evAt(n,jd).filter(x=>sepOf(n,x,jd-1)>ORB[x.i]&&winOf(n,x,jd,true).lo===jd);
-  /* Ay'ın tüm açıları SRC'de yok (tek-örnekli evAt, Ay'ın hızı için güvenilir değil); yoğun taramayla ayrıca eklenir. */
-  TG.forEach(j=>{(j===1?[0]:[0,1,2,3,4]).forEach(k=>{const x={i:1,j,k};if(moonWin(n,x,jd))o.push(Object.assign({orb:0},x));});});
+  /* Ay SRC'de yok (tek-örnekli evAt, Ay'ın hızı için güvenilir değil); yoğun taramayla ayrıca eklenir.
+     Ay her gün birkaç noktaya açı yaptığı için yalnızca belirgin olanlar alınır (24 Ara 2026, Bensu'nun isteği):
+     ışıklar ve açılar (doğum Güneş'i, Yükselen, MC) ile kavuşum, kare, üçgen, karşıt + Ay Dönümü. Sekstil ve diğer gezegenlere açılar çıkarıldı.
+     Dayanak: transit skill'i "ışıklara ve açılara yapılan transitler daha belirgindir"; knowledge/planets/ay.md §8 (transit Ay günün duygusal tonunu verir, kalıcı değildir). */
+  MOON_TG.forEach(j=>{(j===1?[0]:[0,2,3,4]).forEach(k=>{const x={i:1,j,k};if(moonWin(n,x,jd))o.push(Object.assign({orb:0},x));});});
   return c[jd]=o;}
 const isGood=x=>x.k===0||x.k===1||x.k===3;
 function dayScore(n,jd){const ev=startsOn(n,jd),g=ev.filter(isGood).length,b=ev.length-g;return{ev,g,b,w:g-b};}
+/* Takvim günü tek renk (24 Ara 2026): o gün başlayan transitlerden baskın olanın rengi.
+   Renk açı türünden gelir (kavuşum, sekstil, üçgen yeşil; kare, karşıt kırmızı). Ağırlık: transit gezegeni (PW) × natal nokta (TW);
+   Ay'ın PW'si 0 olduğu için takvimde 0,3 sayılır, böylece yalnızca başka transit yoksa rengi Ay belirler. Eşitlikte en ağır tek transitin rengi. */
+const dW=x=>(x.i===1?.3:PW[x.i])*TW[x.j];
+function dayCol(ds){if(!ds||!ds.ev.length)return"";let s=0;ds.ev.forEach(x=>s+=(isGood(x)?1:-1)*dW(x));
+  if(Math.abs(s)<1e-9){const t=ds.ev.slice().sort((a,b)=>dW(b)-dW(a))[0];return isGood(t)?"g":"r";}return s>0?"g":"r";}
 const durTxt=d=>d<35?Math.max(1,Math.round(d))+" gün":d<700?"yaklaşık "+String(Math.round(d/15)/2).replace(".",",")+" ay":"yaklaşık "+String(Math.round(d/182.5)/2).replace(".",",")+" yıl";
 const SRCT={0:"Dikkatiniz ve yaşam enerjiniz bu konuya yöneliyor.",1:"Duygularınız ve ihtiyaçlarınız tazelenir; yeni bir aylık duygusal döngü başlar.",2:"Zihniniz ve iletişiminiz bu konuyla meşgul olur.",3:"İlişkiler, zevk ve değer verdikleriniz gündeme gelir.",4:"Harekete geçme isteğiniz ve sabırsızlığınız artar.",5:"Büyüme, fırsat ve iyimserlik bu alanı genişletir.",6:"Sorumluluk ve sınırlar bu alanda test edilir.",7:"Beklenmedik değişimler ve özgürlük ihtiyacı doğar.",8:"Hayal ve sezgi güçlenir, netlik azalabilir.",9:"Derin bir dönüşüm ve yüzleşme süreci başlar."};
 const aspTx=k=>k===0?"kavuşuyor (aynı noktada, 0° açı).":ASP[k][1]+"° açı ("+ASP[k][0].toLocaleLowerCase("tr")+") yapıyor.";
@@ -2833,18 +2848,18 @@ function renderTakvim(){
 const GR="var(--good)",RD="var(--bad)";
 function monthHtml(t,n){
   const off=(new Date(t.y,t.m,1).getDay()+6)%7,dn=new Date(t.y,t.m+1,0).getDate();let g=WD.map(x=>`<span class="wd">${x}</span>`).join("")+'<span class="out" aria-hidden="true"></span>'.repeat(off);
-  for(let d=1;d<=dn;d++){const jd=dJd(t.y,t.m,d),ds=n?dayScore(n,jd):{g:0,b:0,ev:[]},mk=ds.g&&ds.b?'<span class="both">▲▼</span>':ds.g?'<span class="g">▲</span>':ds.b?'<span class="r">▼</span>':"";
-    g+=`<button class="d${t.d===d?" sel":""}${isTodayYMD(t.y,t.m,d)?" today":""}" data-a="tday" data-v="${d}" aria-label="${d} ${MON[t.m]}${ds.ev.length?", "+ds.ev.length+" transit başlıyor":""}">${d}<span class="s">${mk||"&nbsp;"}</span></button>`;}
-  return `<div class="cal">${g}</div><p class="legend"><span><span class="g">▲</span> uyumlu açı başlıyor</span><span><span class="r">▼</span> zorlu açı başlıyor</span></p><p class="meta sm">Renkli günler, o gün yeni bir transitin başladığı günlerdir; güne dokununca o gün başlayan transitler ve süreleri pencerede açılır.</p></section>`;
+  for(let d=1;d<=dn;d++){const jd=dJd(t.y,t.m,d),ds=n?dayScore(n,jd):{g:0,b:0,ev:[]},c=dayCol(ds);
+    g+=`<button class="d tc${c?" c"+c:""}${t.d===d?" sel":""}${isTodayYMD(t.y,t.m,d)?" today":""}" data-a="tday" data-v="${d}" aria-label="${d} ${MON[t.m]}${c?", "+(c==="g"?"uyumlu":"zorlayıcı")+" açılar baskın":""}">${d}</button>`;}
+  return `<div class="cal">${g}</div><p class="legend"><span><i class="lc g"></i>Uyumlu açılar baskın</span><span><i class="lc r"></i>Zorlayıcı açılar baskın</span></p><p class="meta sm">Gün, o gün başlayan transitlerden ağır basan açıya göre renklenir. Yavaş gezegenler ile Yükselen ve MC’ye yapılan açılar daha ağır sayılır. Güne dokununca o gün başlayan bütün transitler ve süreleri pencerede açılır.</p></section>`;
 }
 function yearHtml(t,n){
   if(!n)return"</section>";const now=new Date();
-  let h=`<p class="legend yleg"><span><i class="yd g"></i>Destekleyici açı başlıyor</span><span><i class="yd r"></i>Zorlayıcı</span></p></section><div class="ygrid">`;
+  let h=`<p class="legend yleg"><span><i class="yd g"></i>Uyumlu açılar baskın</span><span><i class="yd r"></i>Zorlayıcı açılar baskın</span></p></section><div class="ygrid">`;
   for(let m=0;m<12;m++){const dn=new Date(t.y,m+1,0).getDate(),off=(new Date(t.y,m,1).getDay()+6)%7;let pos=0,neg=0,dots='<i class="yd e"></i>'.repeat(off);
-    for(let d=1;d<=dn;d++){const r=dayScore(n,dJd(t.y,m,d));if(r.g)pos++;if(r.b)neg++;
-      const c=r.g&&r.b?"b":r.g?"g":r.b?"r":"n",td=isTodayYMD(t.y,m,d);dots+=`<i class="yd ${c}${td?" td":""}"></i>`;}
+    for(let d=1;d<=dn;d++){const r=dayScore(n,dJd(t.y,m,d)),c=dayCol(r)||"n";if(c==="g")pos++;if(c==="r")neg++;
+      const td=isTodayYMD(t.y,m,d);dots+=`<i class="yd ${c}${td?" td":""}"></i>`;}
     const cur=now.getFullYear()===t.y&&now.getMonth()===m;
-    h+=`<button class="ymc${cur?" cur":""}" data-a="tm" data-v="${m}" aria-label="${MON[m]}: ${pos} gün destekleyici, ${neg} gün zorlayıcı açı başlıyor"><span class="ymh"><b>${MON[m]}</b><small><span class="g">▲ ${pos}</span><span class="r">▼ ${neg}</span></small></span><span class="ydots" aria-hidden="true">${dots}</span></button>`;}
+    h+=`<button class="ymc${cur?" cur":""}" data-a="tm" data-v="${m}" aria-label="${MON[m]}: ${pos} gün uyumlu, ${neg} gün zorlayıcı açılar baskın"><span class="ymh"><b>${MON[m]}</b><small><span class="g"><i class="lc g"></i>${pos}</span><span class="r"><i class="lc r"></i>${neg}</span></small></span><span class="ydots" aria-hidden="true">${dots}</span></button>`;}
   return h+`</div><p class="meta sm" style="margin-top:14px">Bir aya dokununca o ayın takvimi açılır.</p>`;
 }
 
